@@ -1,0 +1,257 @@
+diff --git a/android/src/main/java/expo/modules/location/LocationModule.kt b/android/src/main/java/expo/modules/location/LocationModule.kt
+index 342934adad8bcf2f173bbc77505046ce61780a33..d62bac230122bfc1e1b1b8a4bd147e11d1c6ea20 100644
+--- a/android/src/main/java/expo/modules/location/LocationModule.kt
++++ b/android/src/main/java/expo/modules/location/LocationModule.kt
+@@ -19,7 +19,9 @@ import android.location.Location
+ import android.location.LocationManager
+ import android.os.Build
+ import android.os.Looper
++import android.os.SystemClock
+ import android.util.Log
++import android.view.Surface
+ import androidx.core.app.ActivityCompat
+ import androidx.core.location.LocationManagerCompat
+ import androidx.core.os.bundleOf
+@@ -73,11 +75,12 @@ import java.util.concurrent.ConcurrentHashMap
+ import kotlin.coroutines.resume
+ import kotlin.coroutines.resumeWithException
+ import kotlin.coroutines.suspendCoroutine
+-import kotlin.math.abs
+ 
+ private class LocationWatch(val request: LocationRequest, val callback: LocationCallback)
+ 
+ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
++  @Volatile private var mHeadingLocation: Location? = null
++  private var mHeadingFieldTime: Long = 0L
+   private var mGeofield: GeomagneticField? = null
+   private val mLocationWatches = HashMap<Int, LocationWatch>()
+   private var mPendingLocationRequests = ArrayList<LocationActivityResultListener>()
+@@ -89,7 +92,6 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+   private var mGravity: FloatArray = FloatArray(9)
+   private var mGeomagnetic: FloatArray = FloatArray(9)
+   private var mHeadingId = 0
+-  private var mLastAzimuth = 0f
+   private var mAccuracy = 0
+   private var mLastUpdate: Long = 0
+   private var mGeocoderPaused = false
+@@ -515,6 +517,7 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+       override fun onLocationResult(locationResult: LocationResult) {
+         val location = locationResult.lastLocation
+         if (location != null) {
++          updateHeadingLocation(location)
+           callbacks.onLocationChanged(location)
+         } else if (!isLocationAvailable) {
+           callbacks.onLocationError(LocationUnavailableException())
+@@ -598,34 +601,16 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+     ) {
+       return
+     }
+-    val lastLocation =
+-      locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+-        ?: locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+-
+-    if (lastLocation != null) {
+-      mGeofield = GeomagneticField(
+-        lastLocation.latitude.toFloat(),
+-        lastLocation.longitude.toFloat(),
+-        lastLocation.altitude.toFloat(),
+-        System.currentTimeMillis()
+-      )
+-    } else {
+-      val locationRequest = LocationRequest.Builder(
+-        Priority.PRIORITY_HIGH_ACCURACY,
+-        0L
+-      ).setMaxUpdates(1)
++    locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)?.let(::updateHeadingLocation)
++    locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)?.let(::updateHeadingLocation)
++    if (headingLocation() == null) {
++      val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 0L)
++        .setMaxUpdates(1)
++        .setDurationMillis(HEADING_LOCATION_MAX_AGE_MS)
+         .build()
+-
+       val locationCallback = object : LocationCallback() {
+         override fun onLocationResult(locationResult: LocationResult) {
+-          locationResult.lastLocation?.let {
+-            mGeofield = GeomagneticField(
+-              it.latitude.toFloat(),
+-              it.longitude.toFloat(),
+-              it.altitude.toFloat(),
+-              System.currentTimeMillis()
+-            )
+-          }
++          locationResult.lastLocation?.let(::updateHeadingLocation)
+         }
+       }
+       mLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
+@@ -642,36 +627,49 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+     )
+   }
+ 
+-  private fun sendUpdate() {
+-    val rotationMatrix = FloatArray(9)
+-    val inclinationMatrix = FloatArray(9)
+-    val success = SensorManager.getRotationMatrix(rotationMatrix, inclinationMatrix, mGravity, mGeomagnetic)
+-    if (success) {
+-      val orientation = FloatArray(3)
+-      SensorManager.getOrientation(rotationMatrix, orientation)
+-
+-      // Make sure Delta is big enough to warrant an update
+-      // Currently: 50ms and ~2 degrees of change (android has a lot of useless updates block up the sending)
+-      if (abs(orientation[0] - mLastAzimuth) > DEGREE_DELTA && System.currentTimeMillis() - mLastUpdate > TIME_DELTA) {
+-        mLastAzimuth = orientation[0]
+-        mLastUpdate = System.currentTimeMillis()
+-        val magneticNorth: Float = calcMagNorth(orientation[0])
+-        val trueNorth: Float = calcTrueNorth(magneticNorth)
+-
+-        // Write data to send back to React
+-        val response = HeadingEventResponse(
+-          watchId = mHeadingId,
+-          heading = Heading(
+-            trueHeading = trueNorth,
+-            magHeading = magneticNorth,
+-            accuracy = mAccuracy
+-          )
+-        )
+-        sendEvent(HEADING_EVENT_NAME, response.toBundle())
+-      }
++  private fun updateHeadingLocation(location: Location) {
++    if (location.elapsedRealtimeNanos > (mHeadingLocation?.elapsedRealtimeNanos ?: 0L)) {
++      mHeadingLocation = location
+     }
+   }
+ 
++  private fun headingLocation(): Location? = mHeadingLocation?.takeIf {
++    (SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos) / 1_000_000 < HEADING_LOCATION_MAX_AGE_MS
++  }
++
++  private fun sendUpdate() {
++    val now = SystemClock.elapsedRealtime()
++    if (mHeadingId == 0 || now - mLastUpdate < HEADING_INTERVAL_MS) return
++    mLastUpdate = now
++
++    val matrix = FloatArray(9)
++    if (!SensorManager.getRotationMatrix(matrix, null, mGravity, mGeomagnetic)) return
++    @Suppress("DEPRECATION")
++    val rotation = appContext.currentActivity?.windowManager?.defaultDisplay?.rotation
++    val axes = when (rotation) {
++      Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
++      Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
++      Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
++      else -> null
++    }
++    val oriented = if (axes == null) {
++      matrix
++    } else {
++      FloatArray(9).also { SensorManager.remapCoordinateSystem(matrix, axes.first, axes.second, it) }
++    }
++    val azimuth = SensorManager.getOrientation(oriented, FloatArray(3))[0]
++    val magneticNorth = calcMagNorth(azimuth)
++    val response = HeadingEventResponse(
++      watchId = mHeadingId,
++      heading = Heading(
++        trueHeading = calcTrueNorth(magneticNorth),
++        magHeading = magneticNorth,
++        accuracy = mAccuracy
++      )
++    )
++    sendEvent(HEADING_EVENT_NAME, response.toBundle())
++  }
++
+   internal fun sendLocationResponse(watchId: Int, response: LocationResponse) {
+     val responseBundle = bundleOf()
+     responseBundle.putBundle("location", response.toBundle())
+@@ -685,9 +683,16 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+   }
+ 
+   private fun calcTrueNorth(magNorth: Float): Float {
+-    // Need to request geo location info to calculate true north
+-    val geofield = mGeofield.takeIf { !isMissingForegroundPermissions() } ?: return -1f
+-    return (magNorth + geofield.declination) % 360
++    if (isMissingForegroundPermissions()) return -1f
++    val location = headingLocation() ?: return -1f
++    if (mGeofield == null || mHeadingFieldTime != location.elapsedRealtimeNanos) {
++      mGeofield = GeomagneticField(
++        location.latitude.toFloat(), location.longitude.toFloat(), location.altitude.toFloat(), location.time
++      )
++      mHeadingFieldTime = location.elapsedRealtimeNanos
++    }
++    val declination = mGeofield?.declination ?: return -1f
++    return ((magNorth + declination) % 360 + 360) % 360
+   }
+ 
+   private fun stopHeadingWatch() {
+@@ -700,7 +705,7 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+     mGeomagnetic = FloatArray(9)
+     mGeofield = null
+     mHeadingId = 0
+-    mLastAzimuth = 0f
++    mLastUpdate = 0L
+     mAccuracy = 0
+   }
+ 
+@@ -1088,22 +1093,22 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+     const val GEOFENCING_EVENT_ENTER = 1
+     const val GEOFENCING_EVENT_EXIT = 2
+ 
+-    const val DEGREE_DELTA = 0.0355 // in radians, about 2 degrees
+-    const val TIME_DELTA = 50f // in milliseconds
++    private const val HEADING_INTERVAL_MS = 125L
++    private const val HEADING_LOCATION_MAX_AGE_MS = 120_000L
+   }
+ 
+   override fun onSensorChanged(event: SensorEvent?) {
+     event ?: return
+     if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
+-      mGravity = event.values
++      event.values.copyInto(mGravity, endIndex = 3)
+     } else if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) {
+-      mGeomagnetic = event.values
++      event.values.copyInto(mGeomagnetic, endIndex = 3)
+     }
+     sendUpdate()
+   }
+ 
+   override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+-    mAccuracy = accuracy
++    if (sensor?.type == Sensor.TYPE_MAGNETIC_FIELD) mAccuracy = accuracy
+   }
+ 
+   override fun onActivityResult(activity: Activity?, requestCode: Int, resultCode: Int, data: Intent?) {
+diff --git a/ios/Providers/DeviceHeadingStreamer.swift b/ios/Providers/DeviceHeadingStreamer.swift
+index 802bf57be729df9d564bc4fb6a93f3ccf74837d2..b0c78d2c8626052cfa35c3c50ca1bea6b156de2b 100644
+--- a/ios/Providers/DeviceHeadingStreamer.swift
++++ b/ios/Providers/DeviceHeadingStreamer.swift
+@@ -25,6 +25,9 @@ internal class DeviceHeadingStreamer: BaseStreamer {
+     }
+     let stream = DeviceHeadingStream { continuation in
+       self.continuation = continuation
++      // Core Location needs location updates on this same manager to resolve true north.
++      manager.headingFilter = kCLHeadingFilterNone
++      manager.startUpdatingLocation()
+       manager.startUpdatingHeading()
+     }
+     headingStream = stream
+@@ -33,6 +36,7 @@ internal class DeviceHeadingStreamer: BaseStreamer {
+ 
+   override func stopStreaming() {
+     manager.stopUpdatingHeading()
++    manager.stopUpdatingLocation()
+     continuation?.finish()
+ 
+     headingStream = nil
+@@ -46,7 +50,14 @@ internal class DeviceHeadingStreamer: BaseStreamer {
+   }
+ 
+   func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
++    // The location service can be briefly unable to obtain a fix and will retry.
++    if (error as? CLError)?.code == .locationUnknown {
++      return
++    }
++    manager.stopUpdatingHeading()
++    manager.stopUpdatingLocation()
+     continuation?.finish(throwing: Exceptions.HeadingUnavailableException().causedBy(error))
++    continuation = nil
+     headingStream = nil
+     continuation = nil
+   }

@@ -1,0 +1,14 @@
+{
+  "name": "@noor/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./schema/index.ts" },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "check": "drizzle-kit check",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": { "drizzle-orm": "^0.45.4" },
+  "devDependencies": { "drizzle-kit": "^0.31.11", "typescript": "~6.0.3" }
+}

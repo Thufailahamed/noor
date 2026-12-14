@@ -1,0 +1,66 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noor-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Daily at 03:17 UTC: deletes analytics events past their retention period.
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  // Top level is local development. IDs here are placeholders that only Miniflare uses.
+  "vars": { "ENVIRONMENT": "local", "ALLOWED_ORIGINS": "http://localhost:3000", "QF_ENVIRONMENT": "prelive" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "noor-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../database/migrations"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "local-cache" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-local" }],
+  "ratelimits": [
+    { "name": "AUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "API_LIMITER", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
+  ],
+
+  // Before deploying, create the resources and paste their IDs (docs/DEPLOYMENT.md).
+  // Wrangler does not inherit bindings or vars into environments, so each one repeats them.
+  "env": {
+    "staging": {
+      "vars": { "ENVIRONMENT": "staging", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "prelive" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "noor-staging",
+          "database_id": "REPLACE_WITH_STAGING_D1_ID",
+          "migrations_dir": "../../database/migrations"
+        }
+      ],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_STAGING_KV_ID" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-staging" }],
+      "ratelimits": [
+        { "name": "AUTH_LIMITER", "namespace_id": "2001", "simple": { "limit": 10, "period": 60 } },
+        { "name": "API_LIMITER", "namespace_id": "2002", "simple": { "limit": 300, "period": 60 } }
+      ]
+    },
+    "production": {
+      "vars": { "ENVIRONMENT": "production", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "production" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "noor-production",
+          "database_id": "41551a74-034d-421d-b21a-12c87d0898a5",
+          "migrations_dir": "../../database/migrations"
+        }
+      ],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "f4dad44a63c44888ac724f40267fba38" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-production" }],
+      "ratelimits": [
+        { "name": "AUTH_LIMITER", "namespace_id": "3001", "simple": { "limit": 10, "period": 60 } },
+        { "name": "API_LIMITER", "namespace_id": "3002", "simple": { "limit": 300, "period": 60 } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "key": "english_rwwad",
+    "language": "en",
+    "languageName": "English",
+    "direction": "ltr",
+    "title": "English Translation - Rowwad Translation Center",
+    "version": "1.0.21",
+    "bytes": 1137055,
+    "sha256": "e6bb31573441d11eae1bdf3362a051873e20eb577c227d8500d35c3d14c49b1b"
+  },
+  {
+    "key": "english_saheeh",
+    "language": "en",
+    "languageName": "English",
+    "direction": "ltr",
+    "title": "English Translation - Noor International Center",
+    "version": "1.1.2",
+    "bytes": 1086340,
+    "sha256": "06ea250d8d94cb3689dab38272fa75e1ba71368e130d06c989c89e8b3330d698"
+  },
+  {
+    "key": "french_rashid",
+    "language": "fr",
+    "languageName": "Français",
+    "direction": "ltr",
+    "title": "French Translation - Rachid Maach",
+    "version": "1.0.3",
+    "bytes": 1230835,
+    "sha256": "307ce7e93351748f66906039b492317e9445047f68bf39e5f7b80354a0522b90"
+  },
+  {
+    "key": "spanish_garcia",
+    "language": "es",
+    "languageName": "Español",
+    "direction": "ltr",
+    "title": "Spanish Translation - Isa Garcia",
+    "version": "1.0.2",
+    "bytes": 1194605,
+    "sha256": "61a65de1b0deb502c564512cca931111cd5143981562901cd052a5801d94f6ff"
+  },
+  {
+    "key": "portuguese_nasr",
+    "language": "pt",
+    "languageName": "Português",
+    "direction": "ltr",
+    "title": "Portuguese Translation - Helmi Nasr",
+    "version": "1.4.1",
+    "bytes": 1181582,
+    "sha256": "4532fbed41069a967026536f7037a68d2aedc7635958d34835d4aca81a2e62da"
+  },
+  {
+    "key": "german_rwwad",
+    "language": "de",
+    "languageName": "Deutsch",
+    "direction": "ltr",
+    "title": "German Translation - Rowwad Translation Center",
+    "version": "1.0.16",
+    "bytes": 1047149,
+    "sha256": "32853fd4e4e265c69c67f8c55dacfc7fd6927ce0cd5d4a995e572fd8b1be4ee4"
+  },
+  {
+    "key": "turkish_rwwad",
+    "language": "tr",
+    "languageName": "Türkçe",
+    "direction": "ltr",
+    "title": "Turkish Translation - Rowwad Translation Center",
+    "version": "1.0.4",
+    "bytes": 927064,
+    "sha256": "5e6f61412e1af020d1e1fbed465f23ab439ed641e9a95f75c5694ebb96904443"
+  },
+  {
+    "key": "indonesian_affairs",
+    "language": "id",
+    "languageName": "Bahasa Indonesia",
+    "direction": "ltr",
+    "title": "Indonesian Translation - Ministry of Religious Affairs",
+    "version": "1.0.1",
+    "bytes": 1280523,
+    "sha256": "e00ebe4c3fc8ef682d193c85a24c827d854436b69988335846ff81798e3bd35c"
+  },
+  {
+    "key": "urdu_junagarhi",
+    "language": "ur",
+    "languageName": "اردو",
+    "direction": "rtl",
+    "title": "Urdu Translation - Muhammad Junagarhi",
+    "version": "1.1.3",
+    "bytes": 5844836,
+    "sha256": "be5f5d1523d8b05c23c121480b74607d128d428586439312f219fc36729b7638"
+  },
+  {
+    "key": "hindi_omari",
+    "language": "hi",
+    "languageName": "हिन्दी",
+    "direction": "ltr",
+    "title": "Hindi Translation - Azizul Haq Al-Omari",
+    "version": "1.1.5",
+    "bytes": 3212678,
+    "sha256": "e17817d69c51658b64e87e11d2cc7f71491448a4edd6442a9ce0eeae3967d73d"
+  },
+  {
+    "key": "bengali_rwwad",
+    "language": "bn",
+    "languageName": "বাংলা",
+    "direction": "ltr",
+    "title": "Bengali Translation - Rowwad Translation Center",
+    "version": "1.1.4",
+    "bytes": 2854433,
+    "sha256": "1d4d22699bbb06e7a937d2f188aa3fd939b70c77b2d59ca7ed79bfe865078d38"
+  },
+  {
+    "key": "tamil_omar",
+    "language": "ta",
+    "languageName": "தமிழ்",
+    "direction": "ltr",
+    "title": "Tamil Translation - Omar Sharif",
+    "version": "1.0.4",
+    "bytes": 3541418,
+    "sha256": "eabe45358ef39e2fa712b9e5f7f48f050a8fca5e8bcd58a07606a073dc2ccdc0"
+  },
+  {
+    "key": "sinhalese_mahir",
+    "language": "si",
+    "languageName": "සිංහල",
+    "direction": "ltr",
+    "title": "Sinhalese Translation - Rowwad Translation Center",
+    "version": "1.0.6",
+    "bytes": 2444821,
+    "sha256": "279d4ffae403523447e838510c42fde531101f87e57721e870b2c821fb2d793e"
+  },
+  {
+    "key": "malayalam_kunhi",
+    "language": "ml",
+    "languageName": "മലയാളം",
+    "direction": "ltr",
+    "title": "Malayalam Translation - Abdul Hamid Haidar and Kunhi Muhammad",
+    "version": "1.0.3",
+    "bytes": 4191502,
+    "sha256": "38aa67860c1d02ed0a0e2796bc37f0748758ff4ac0fe4c7b959e83f25905899a"
+  },
+  {
+    "key": "persian_ih",
+    "language": "fa",
+    "languageName": "فارسی",
+    "direction": "rtl",
+    "title": "Persian Translation - Rowwad Translation Center",
+    "version": "1.1.3",
+    "bytes": 1617826,
+    "sha256": "cb156a3f4032d40175ad9e1e57ae2784da2ffe3c87d923264622e04b6f126b46"
+  },
+  {
+    "key": "chinese_suliman",
+    "language": "zh",
+    "languageName": "中文",
+    "direction": "ltr",
+    "title": "Chinese Translation - Muhammad Suleiman",
+    "version": "1.0.8",
+    "bytes": 793778,
+    "sha256": "3af9e8edcd0da4a8e2da4139d4810ab044bf3c497222b76990af3f298d963dca"
+  },
+  {
+    "key": "swahili_rwwad",
+    "language": "sw",
+    "languageName": "Kiswahili",
+    "direction": "ltr",
+    "title": "Swahili Translation - Rowad Translation Center",
+    "version": "1.0.5",
+    "bytes": 850385,
+    "sha256": "de23a8ee3492f9def766af73f769b89b03765dfd9a89f13565de4d3d06807e00"
+  },
+  {
+    "key": "hausa_gummi",
+    "language": "ha",
+    "languageName": "Hausa",
+    "direction": "ltr",
+    "title": "Hausa Translation - Abu Bakr Jumi",
+    "version": "1.2.2",
+    "bytes": 1254929,
+    "sha256": "aed7bfa95b36ebb58eca7b2cec51f543cf24ac706b7c3a972959562b1f9c54df"
+  }
+]

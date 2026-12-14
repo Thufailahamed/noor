@@ -1,0 +1,36 @@
+{
+  "name": "@noor/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "wrangler deploy --dry-run --outdir dist --env=\"\"",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --env staging",
+    "analytics:report": "wrangler d1 execute DB --remote --env production --file ../../database/queries/analytics.sql",
+    "analytics:report:local": "wrangler d1 execute DB --local --file ../../database/queries/analytics.sql",
+    "db:seed:local": "wrangler d1 execute DB --local --file ../../database/seeds/reference.sql",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.18.0",
+    "@noor/database": "workspace:*",
+    "@noor/quran-content": "workspace:*",
+    "@noor/validation": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "~1.10.4",
+    "@cloudflare/workers-types": "~5.20261203.1",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.171.0"
+  }
+}

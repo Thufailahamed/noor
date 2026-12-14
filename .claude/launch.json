@@ -1,0 +1,51 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@noor/api",
+        "exec",
+        "wrangler",
+        "dev",
+        "--port",
+        "8788"
+      ],
+      "port": 8788
+    },
+    {
+      "name": "admin",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev:admin"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "metro",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev:mobile"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@noor/api",
+        "exec",
+        "wrangler",
+        "dev",
+        "--config",
+        "../../apps/site/wrangler.jsonc",
+        "--port",
+        "8790"
+      ],
+      "port": 8790
+    }
+  ]
+}

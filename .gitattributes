@@ -1,0 +1,2 @@
+# Canonical files: never convert line endings or encoding.
+packages/quran-content/data/* -text

@@ -1,0 +1,36 @@
+{
+  "name": "noor",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @noor/api --filter @noor/admin run dev",
+    "dev:api": "pnpm --filter @noor/api run dev",
+    "dev:admin": "pnpm --filter @noor/admin run dev",
+    "dev:mobile": "pnpm --filter @noor/mobile run dev",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "build": "pnpm -r run build",
+    "translations:build": "node packages/quran-content/scripts/translations.mjs build",
+    "translations:check": "node packages/quran-content/scripts/translations.mjs check",
+    "translations:publish": "node packages/quran-content/scripts/translations.mjs publish",
+    "db:generate": "pnpm --filter @noor/database run generate",
+    "db:check": "pnpm --filter @noor/database run check",
+    "db:migrate:local": "pnpm --filter @noor/api run db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @noor/api run db:migrate:remote",
+    "db:seed:local": "pnpm --filter @noor/api run db:seed:local",
+    "analytics:report": "pnpm --filter @noor/api run analytics:report",
+    "analytics:report:local": "pnpm --filter @noor/api run analytics:report:local",
+    "deploy:staging": "pnpm --filter @noor/api run deploy:staging",
+    "deploy:production": "pnpm --filter @noor/api run deploy:production"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.74.0",
+    "vitest": "^4.1.0"
+  }
+}
