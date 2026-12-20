@@ -266,7 +266,7 @@ export function PrintStudioScreen() {
               </Stack>
             )}
             <Row wrap gap={space.xs}>
-              <Button size="sm" icon="document-text-outline" label="Build PDF" loading={Boolean(renderStatus && renderStatus.includes('…')) && (Boolean(renderDoc) || uploadedPages.length > 0)} disabled={Boolean(renderDoc) ? false : uploadedPages.length === 0} onPress={() => void renderPdf(renderProject, uploadedPages)} />
+              <Button size="sm" icon="document-text-outline" label="Build PDF" loading={Boolean(renderStatus && renderStatus.includes('…')) && (Boolean(renderDoc) || uploadedPages.length > 0)} disabled={renderDoc ? false : uploadedPages.length === 0} onPress={() => void renderPdf(renderProject, uploadedPages)} />
               <Button size="sm" variant="outline" label="Cancel" onPress={() => { setRenderProject(null); setRenderDoc(null); setRenderStatus(null); setUploadedPages([]); }} />
             </Row>
           </Surface>

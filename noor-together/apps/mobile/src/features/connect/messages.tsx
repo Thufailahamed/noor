@@ -130,7 +130,7 @@ export function ChatScreen() {
   };
   useEffect(() => {
     if (!offline && queue.length) void retryQueue();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [offline, queue.length]);
 
   // Mark incoming messages delivered and read (server respects the reader's read-receipt preference).

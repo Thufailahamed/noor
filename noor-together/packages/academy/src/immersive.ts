@@ -442,7 +442,7 @@ export function storyBranchReport(
   const endings = new Set<string>();
   const deadEnds = new Set<string>();
   const seenStates = new Set<string>();
-  let stack: StorySession[] = [createStorySession(def)];
+  const stack: StorySession[] = [createStorySession(def)];
   let processed = 0;
   while (stack.length && processed < 10_000) {
     const session = stack.pop()!;

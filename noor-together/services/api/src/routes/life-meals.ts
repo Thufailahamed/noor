@@ -123,7 +123,7 @@ export function lifeMealRoutes(app: Hono<AppEnv>) {
     const args: unknown[] = [c.get('coupleId'), c.get('userId')];
     if (q.collection) { where.push('EXISTS (SELECT 1 FROM recipe_collection_items rci WHERE rci.recipe_id=r.id AND rci.collection_key=?)'); args.push(q.collection); }
     if (q.q) { where.push('(r.title LIKE ? OR COALESCE(r.description,\'\') LIKE ? OR COALESCE(r.cuisine,\'\') LIKE ?)'); args.push(`%${q.q}%`, `%${q.q}%`, `%${q.q}%`); }
-    if (q.meal) { where.push("r.meal_slots LIKE ?"); args.push(`%\"${q.meal}\"%`); }
+    if (q.meal) { where.push("r.meal_slots LIKE ?"); args.push(`%"${q.meal}"%`); }
     if (q.favorite === '1') { where.push('EXISTS (SELECT 1 FROM life_recipe_favorites f WHERE f.recipe_id=r.id AND f.user_id=?)'); args.push(c.get('userId')); }
     const rows = await all<RecipeRow>(c.env, `SELECT r.* FROM recipes r WHERE ${where.join(' AND ')} ORDER BY CASE r.visibility WHEN 'system' THEN 0 ELSE 1 END, r.title LIMIT ?`, ...args, q.limit);
     return c.json({ items: await Promise.all(rows.map((r) => recipeDto(c.env, r, c.get('userId')))), collections: await all(c.env, 'SELECT key,title,description,cover_key FROM recipe_collections ORDER BY position') });
