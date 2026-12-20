@@ -133,7 +133,7 @@ export const prayerIntelEn = {
   gpAbout5: 'Adhkar, Suhoor and Iftar windows on the globe are app settings for reminders. They are not rulings. For questions of practice, follow your local scholars and mosque.',
   gpAbout6: 'Everything is calculated on your device, offline. Your location is never sent to calculate these times, and the globe never shows people.',
   gpAbout7: 'Times are checked against an independent calculator in the app’s tests. The method notes list where each method’s angles come from.',
-  gpAboutSources: 'Method parameters follow adhan-js and the published method lists of each authority.',
+  gpAboutSources: 'Method parameters follow adhan-js and the published method lists of each authority. The offline city list comes from city-timezones (MIT).',
 
   // Settings
   gpProfileTitle: 'Method for the globe',
@@ -347,7 +347,7 @@ export const prayerIntelAr: Record<keyof typeof prayerIntelEn, string> = {
   gpAbout5: 'فترات الأذكار والسحور والإفطار على الكرة إعدادات في التطبيق للتذكير وليست أحكامًا. وفي مسائل العمل اتبع علماء بلدك ومسجدك.',
   gpAbout6: 'كل شيء يُحسب على جهازك دون اتصال. لا يُرسل موقعك لحساب هذه الأوقات، ولا تعرض الكرة أشخاصًا أبدًا.',
   gpAbout7: 'تُقارن الأوقات بحاسبة مستقلة في اختبارات التطبيق، وتذكر ملاحظات الطرق مصدر زوايا كل طريقة.',
-  gpAboutSources: 'تتبع معاملات الطرق مكتبة adhan-js وقوائم الطرق المنشورة لكل جهة.',
+  gpAboutSources: 'تتبع معاملات الطرق مكتبة adhan-js وقوائم الطرق المنشورة لكل جهة. قائمة المدن المحفوظة مأخوذة من city-timezones (MIT).',
 
   gpProfileTitle: 'طريقة الكرة',
   gpModeReference: 'المرجع',

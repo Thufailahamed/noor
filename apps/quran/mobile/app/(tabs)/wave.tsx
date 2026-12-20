@@ -103,6 +103,7 @@ function Globe() {
   const prayerScene = useGlobalPrayerScene({
     utc: Math.floor(now.getTime() / 20_000) * 20_000,
     reduced,
+    busy: () => control.touching || !!control.target || Math.abs(control.vx) + Math.abs(control.vy) > 0.15,
     enabled: prayerOn && !inspection?.data && !offscreen,
     low: prefs.quality === 'low',
   });

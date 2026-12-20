@@ -23,6 +23,15 @@ public release. The wider process is in [../CONTENT_GOVERNANCE.md](../CONTENT_GO
 - Quran text opens in the existing reader, from the existing verified text. Wave contains no Quran text.
 - Dates of seasons are calculated and can differ from a local announcement; the screens say so.
 
+## Rules for the global prayer views (Phase 3)
+
+- The globe shows calculated times only. It never shows people, counts worshippers or says an adhan is being called.
+- A prayer's calculated start, its interval and an app window (adhkar, Suhoor, Iftar, reminders) are kept apart in code
+  and in words; app windows are labelled "an app setting, not a ruling".
+- Where a time comes from a high-latitude rule or a neighbouring day, the screen says so.
+- The person's own method is never changed by the globe; the globe's method is chosen separately.
+- Hadith are cited with their collection and number; nothing is paraphrased as a promise of reward.
+
 ## Awaiting review
 
 | Item | Where | Question for the reviewer | Reviewer and date |
@@ -36,3 +45,13 @@ public release. The wider process is in [../CONTENT_GOVERNANCE.md](../CONTENT_GO
 | "May Allah accept it" after a session | `waveDone` | Is it fitting when the app cannot know what was done? | |
 | The word "wave" and the idea of worshipping quietly "together" | Throughout | Could it be misunderstood? | |
 | Arabic wording of the whole module | `waveAr` | Is it natural and correct? It has not been read by a native reviewer. | |
+| Explanation of how prayer times are calculated, polar handling and limits | `gpAbout1`–`gpAbout7` | Is the description of each time and of the high-latitude and nearest-day rules accurate? | |
+| Last third of the night hadith reference (al-Bukhari 1145, Muslim 758) | `gpTahajjudHadith` | Is the wording faithful to the hadith and the citation right? | |
+| Regional method parameters (JAKIM, KEMENAG, UOIF, Russia, Gulf) | `intel/methods.ts`, `PRAYER_METHODS.md` | Are the angles current for each authority? Should precautionary minutes be added? | |
+| Nearest-day rule where the sun does not rise or set | `prayer.ts`, `gpNotePolar*` | Is aqrab al-ayyam an acceptable default, and is the wording right? | |
+| Automatic high-latitude rule (seventh above 48°, middle below) | `prayer.ts`, `grid.ts` | Is this default acceptable for the global picture? | |
+| Adhkar windows (Fajr–sunrise or Fajr–Dhuhr; Asr–Maghrib, Asr–Isha or Maghrib–Isha) | `experiences.ts`, `gpMorning*`, `gpEvening*` | Are these readings acceptable as app settings? | |
+| Al-Kahf window and reminders (Thursday after Maghrib, Friday 09:00) | `experiences.ts`, `gpKahf*` | Are the wording and times acceptable? | |
+| After-prayer reminder wording | `notifPostSalah*`, `gpPostSalah*` | Is it free of any claim that the prayer was prayed? | |
+| Ramadan pre-Fajr reminder, described as "a reminder only, not a fasting rule" | `gpSuhoorPrecaution*` | Is the wording right? | |
+| Arabic wording of the prayer views | `prayerIntelAr` in `src/i18n-prayer-intel.ts` | Is it natural and correct? | |

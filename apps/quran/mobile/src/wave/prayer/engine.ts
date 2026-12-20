@@ -97,10 +97,12 @@ export interface SceneOptions {
   reduced: boolean;
   enabled?: boolean;
   low?: boolean;
+  /** True while a finger is on the globe or it is still moving: a new picture then waits, so no frame is dropped. */
+  busy?: () => boolean;
 }
 
 /** The globe data for the calculated prayer layers, refreshed at the rates above. */
-export function useGlobalPrayerScene({ utc, playing = false, override, reduced, enabled = true, low = false }: SceneOptions): {
+export function useGlobalPrayerScene({ utc, playing = false, override, reduced, enabled = true, low = false, busy }: SceneOptions): {
   data: GlobeData | undefined;
   scene: PrayerScene | null;
   field: GlobalField | null;
@@ -126,6 +128,8 @@ export function useGlobalPrayerScene({ utc, playing = false, override, reduced, 
   );
   const [scene, setScene] = useState<PrayerScene | null>(null);
   const scratch = useRef({});
+  const isBusy = useRef(busy);
+  isBusy.current = busy;
   // Pictures are made from a rounded instant, so the once-a-second clocks on screen do not remake them.
   const step = playing ? 1 : 20_000;
   const instant = Math.floor(utc / step) * step;
@@ -135,13 +139,20 @@ export function useGlobalPrayerScene({ utc, playing = false, override, reduced, 
       setScene(null);
       return;
     }
-    // After the current frame, so a touch that is under way is never held up.
-    const timer = setTimeout(() => {
+    // After the current frame, and never while the globe is being turned: a picture costs tens of milliseconds
+    // of the one JS thread that also runs touch and rendering.
+    let timer: ReturnType<typeof setTimeout>;
+    const run = () => {
+      if (isBusy.current?.()) {
+        timer = setTimeout(run, 300);
+        return;
+      }
       const made = composeScene(field, instant, view, scratch.current);
       stats.composeMs = made.composeMs;
       stats.lastCompose = Date.now();
       setScene(made);
-    }, 0);
+    };
+    timer = setTimeout(run, 0);
     return () => clearTimeout(timer);
   }, [field, instant, view, enabled]);
   const data = useMemo<GlobeData | undefined>(() => (scene && enabled ? { field: scene.field, overlays: scene.overlays } : undefined), [scene, enabled]);

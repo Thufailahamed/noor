@@ -24,6 +24,15 @@ Wave reads the prayer place already set in the app, to work out times on the dev
 is one of fourteen broad regions, only after `shareRegion` is turned on. The coordinate and the city are not part of any
 service contract or globe data type.
 
+## Global prayer views (Phase 3)
+
+The prayer layer, the region sheet, the city explorer, the Tahajjud sanctuary and the worship reminders are calculated on
+the device from astronomy and the app's offline list of 2,264 places. No coordinate, city, time or setting is sent to
+calculate them, and nothing about them is sent afterwards. Tapping a point on the globe never asks for or uses the
+device's location. Recent and favourite cities (at most twelve each) are kept in `noor-wave-v1` and removed with all
+Wave data. "Use as my place" in the city explorer changes the app's prayer place, as choosing a city in prayer settings
+does. The globe shows calculated times only: no person, count of people or live adhan is shown.
+
 ## What a later phase may send
 
 `POLICIES` in `src/wave/services/contracts.ts` lists every field each service may send. A change there is a privacy

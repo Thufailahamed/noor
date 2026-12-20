@@ -29,7 +29,7 @@ function Explorer() {
   const [control] = useState(
     () => new Camera(settings.autoFocus && place ? { latitude: Math.round(place.latitude), longitude: Math.round(place.longitude) } : { latitude: 18, longitude: 39.8 }),
   );
-  const { data, scene, computing, view } = useGlobalPrayerScene({ utc, playing, reduced, low: prefs.quality === 'low' });
+  const { data, scene, computing, view } = useGlobalPrayerScene({ utc, playing, reduced, low: prefs.quality === 'low', busy: () => control.touching || !!control.target || Math.abs(control.vx) + Math.abs(control.vy) > 0.15 });
   const anchor = useExploredTime((s) => s.anchor);
   const clock = useMemo(() => ({ now: () => exploredAt(useExploredTime.getState()), running: playing }), [playing, anchor]);
   // Leaving the explorer returns the globe everywhere to live time.

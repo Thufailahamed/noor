@@ -35,7 +35,7 @@ function Tahajjud() {
   const [control] = useState(() => new Camera(place ? { latitude: Math.round(place.latitude), longitude: Math.round(place.longitude) } : { latitude: 18, longitude: 39.8 }));
   const scrollLock = useRef<(value: boolean) => void>(() => {});
   const lock = useCallback((value: boolean) => scrollLock.current(value), []);
-  const { data, scene } = useGlobalPrayerScene({ utc: minute * 60_000, reduced, override: OVERRIDE, low: prefs.quality === 'low' });
+  const { data, scene } = useGlobalPrayerScene({ utc: minute * 60_000, reduced, override: OVERRIDE, low: prefs.quality === 'low', busy: () => control.touching || !!control.target });
   const night = useMemo(() => (place ? nightAt(place, new Date(minute * 60_000), prayer, (d) => placeDay(place, d)) : null), [place, prayer, minute]);
   const locale = language === 'ar' ? 'ar-EG' : 'en-GB';
   const clock = (d: Date) => digits(formatTime(d, locale, place?.tz), arabic);

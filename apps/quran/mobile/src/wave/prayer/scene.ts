@@ -140,7 +140,9 @@ export function composeScene(field: GlobalField, utc: number, view: PrayerView, 
     pixels[o + 2] = Math.round(color[2] * k);
     pixels[o + 3] = Math.round(255 * k);
   };
-  const grey: [number, number, number] = [150, 160, 176];
+  const grey: [number, number, number] = [190, 200, 215];
+  // Places where the sun does not rise or set get rings of light and shade, so they read without relying on colour.
+  const polar = (cell: number) => put(cell, grey, Math.floor(cell / cols / 2) % 2 ? 0.26 : 0.12);
   let inside = 0;
   let approaching = 0;
   const places = worldCities();
@@ -169,7 +171,7 @@ export function composeScene(field: GlobalField, utc: number, view: PrayerView, 
     signedSince(field, utc, EVENT.lastThird, 0, b);
     for (let cell = 0; cell < cells; cell++) {
       if (field.flags[cell]! & (FLAG.polarDay | FLAG.polarNight)) {
-        put(cell, grey, 0.07);
+        polar(cell);
         continue;
       }
       const i = which[cell]!;
@@ -206,12 +208,13 @@ export function composeScene(field: GlobalField, utc: number, view: PrayerView, 
       const v = a[cell]!;
       const length = b[cell]!;
       if (!(v === v) || !(length === length)) {
-        if (field.flags[cell]! & (FLAG.polarDay | FLAG.polarNight)) put(cell, grey, 0.07);
+        if (field.flags[cell]! & (FLAG.polarDay | FLAG.polarNight)) polar(cell);
         continue;
       }
       if (!view.regions) continue;
       const pos = v < 0 ? v + 1440 : v;
-      if (pos < length) put(cell, color, 0.36 + 0.3 * Math.exp(-pos / 15));
+      // The far edge, where the window closes, fades over its last minutes instead of ending in grid steps.
+      if (pos < length) put(cell, color, (0.36 + 0.3 * Math.exp(-pos / 15)) * Math.min(1, (length - pos) / 14));
       else if (approach && pos >= 1440 - approach) put(cell, soft, 0.24 * (1 - (1440 - pos) / approach) + 0.06);
     }
     for (const place of places) {

@@ -144,7 +144,10 @@ describe('global prayer picture', () => {
     const december = computeField(GRID.medium, Date.UTC(2026, 11, 21, 0), REFERENCE_PROFILE);
     const scene = composeScene(december, Date.UTC(2026, 11, 21, 0), view());
     const north = cellAt(december.spec, 85, 0).index;
-    expect(scene.field.pixels[north * 4 + 3]).toBe(Math.round(255 * 0.07));
+    expect([Math.round(255 * 0.26), Math.round(255 * 0.12)]).toContain(scene.field.pixels[north * 4 + 3]);
+    // Ringed: cells down a column alternate in strength.
+    const column = Array.from({ length: 6 }, (_, i) => scene.field.pixels[(north + i * december.spec.cols) * 4 + 3]);
+    expect(new Set(column).size).toBe(2);
     // Some cell somewhere carries the last-third colour.
     const [r, g, b] = [0x9a, 0x7c, 0xff];
     let violet = 0;
