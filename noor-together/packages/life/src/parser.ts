@@ -104,7 +104,7 @@ export function parseWhenPhrase(input: string, now: number, timeZone: string): {
   const todayIso = localDateString(now, timeZone);
   let date: string | null = null;
   let time: string | null = null;
-  let matched: string[] = [];
+  const matched: string[] = [];
   const consume = (regex: RegExp, handler: (m: RegExpExecArray) => void) => {
     const m = regex.exec(text);
     if (!m) return false;
@@ -299,7 +299,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   });
 
   // 1. Reminder -------------------------------------------------------------
-  const reminderMatch = /^(?:remind me to|remind me|reminder\s*[:\-]|set (?:a )?reminder (?:to|for)|don'?t let me forget to)\s+(.+)$/i.exec(text);
+  const reminderMatch = /^(?:remind me to|remind me|reminder\s*[:-]|set (?:a )?reminder (?:to|for)|don'?t let me forget to)\s+(.+)$/i.exec(text);
   if (reminderMatch) {
     const body = reminderMatch[1]!.trim();
     const { when, rest } = parseWhenPhrase(body, ctx.now, ctx.timeZone);
@@ -318,7 +318,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 2. Expense ---------------------------------------------------------------
-  const expenseMatch = /^(?:record|log|add(?: an)? expense(?: of)?|spent|expense\s*[:\-])\s+(.+)$/i.exec(text);
+  const expenseMatch = /^(?:record|log|add(?: an)? expense(?: of)?|spent|expense\s*[:-])\s+(.+)$/i.exec(text);
   if (expenseMatch) {
     const body = expenseMatch[1]!.trim();
     const money = parseMoneyPhrase(body, defaultCurrency);
@@ -335,7 +335,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
         interpretation: `Expense: ${currencyAmount} for ${description} (${category.replaceAll('_', ' ')}) on ${formatDateLabel(date)} — saved privately unless you choose shared.`,
       });
     }
-    if (/^(?:expense\s*[:\-])/i.test(text)) {
+    if (/^(?:expense\s*[:-])/i.test(text)) {
       const { when, rest } = parseWhenPhrase(body, ctx.now, ctx.timeZone);
       return make({
         kind: 'expense', title: capitalize(rest || body), confidence: 0.55, ambiguous: true, requiresConfirmation: true,
@@ -347,7 +347,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 3. Shopping items --------------------------------------------------------
-  const shoppingMatch = /^(?:add|put|pick up|buy)\s+(.+?)\s+(?:to|on|in)\s+(?:the\s+)?(groceries|grocery list|shopping list|groceries list|supermarket list|list)(?:\s*[:\-]\s*(.+))?$/i.exec(text);
+  const shoppingMatch = /^(?:add|put|pick up|buy)\s+(.+?)\s+(?:to|on|in)\s+(?:the\s+)?(groceries|grocery list|shopping list|groceries list|supermarket list|list)(?:\s*[:-]\s*(.+))?$/i.exec(text);
   if (shoppingMatch) {
     const rawItems = shoppingMatch[1]!.trim();
     const items = parseShoppingList(rawItems);
@@ -374,7 +374,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 4. Task ------------------------------------------------------------------
-  const taskMatch = /^(?:create (?:a )?task to|add (?:a )?task to|new task\s*[:\-]|task\s*[:\-]|todo\s*[:\-])\s*(.+)$/i.exec(text);
+  const taskMatch = /^(?:create (?:a )?task to|add (?:a )?task to|new task\s*[:-]|task\s*[:-]|todo\s*[:-])\s*(.+)$/i.exec(text);
   if (taskMatch) {
     const body = taskMatch[1]!.trim();
     const { when, rest } = parseWhenPhrase(body, ctx.now, ctx.timeZone);
@@ -390,7 +390,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 5. Calendar event --------------------------------------------------------
-  const eventMatch = /^(?:add|schedule|create(?: an?)?(?: calendar)? event(?: for|:)?|event\s*[:\-])\s+(.+)$/i.exec(text);
+  const eventMatch = /^(?:add|schedule|create(?: an?)?(?: calendar)? event(?: for|:)?|event\s*[:-])\s+(.+)$/i.exec(text);
   if (eventMatch && !/\bto project\b/i.test(text)) {
     const body = eventMatch[1]!.trim();
     const { when, rest } = parseWhenPhrase(body, ctx.now, ctx.timeZone);
@@ -414,7 +414,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 6. Meal plan -------------------------------------------------------------
-  const explicitMeal = /^meal(?: plan)?\s*[:\-]\s*(.+)$/i.exec(text);
+  const explicitMeal = /^meal(?: plan)?\s*[:-]\s*(.+)$/i.exec(text);
   const planForSlot = /^plan\s+(.+?)\s+for\s+(breakfast|lunch|dinner|suhoor|iftar|snack)(?:\s+on\s+(.+))?$/i.exec(text);
   if (explicitMeal || planForSlot) {
     let mealTitle = explicitMeal ? explicitMeal[1]!.trim() : planForSlot![1]!.trim();
@@ -464,7 +464,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
       });
     }
   }
-  const goalMatch = /^(?:create (?:a )?goal to|add (?:a )?goal(?: to)?|goal\s*[:\-])\s+(.+)$/i.exec(text);
+  const goalMatch = /^(?:create (?:a )?goal to|add (?:a )?goal(?: to)?|goal\s*[:-])\s+(.+)$/i.exec(text);
   if (goalMatch) {
     const body = goalMatch[1]!.trim();
     const { when, rest } = parseWhenPhrase(body, ctx.now, ctx.timeZone);
@@ -478,7 +478,7 @@ export function parseQuickCapture(input: string, ctx: QuickCaptureContext): Quic
   }
 
   // 9. Note ------------------------------------------------------------------
-  const noteMatch = /^(?:note\s*[:\-]|remember(?: that)?|write down|note that)\s*(.+)$/i.exec(text);
+  const noteMatch = /^(?:note\s*[:-]|remember(?: that)?|write down|note that)\s*(.+)$/i.exec(text);
   if (noteMatch) {
     const title = capitalize(noteMatch[1]!.trim());
     return make({

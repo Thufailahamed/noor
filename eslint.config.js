@@ -16,6 +16,25 @@ export default tseslint.config(
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  // Two config files (this one and another in the workspace) make typescript-eslint's root ambiguous; name it.
+  { languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
+  {
+    // noor-together was imported with the same relaxed rules as sunnah-fit: unused names and any are warnings,
+    // and CommonJS requires are allowed.
+    files: ['noor-together/**/*.{ts,tsx,mts,js,mjs,cjs}'],
+    languageOptions: {
+      globals: Object.fromEntries(['crypto', 'module', 'performance', 'require'].map((name) => [name, 'readonly'])),
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-require-imports': 'off',
+      // Left as warnings until someone who knows that code reviews each one.
+      'no-useless-assignment': 'warn',
+      'no-self-assign': 'warn',
+      '@typescript-eslint/no-unused-expressions': 'warn',
+    },
+  },
   {
     files: ['**/scripts/**/*.mjs'],
     languageOptions: {

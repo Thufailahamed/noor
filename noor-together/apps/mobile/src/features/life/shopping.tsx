@@ -207,7 +207,7 @@ export function LifeShoppingModeScreen() {
       // Stay queued and retry next time the screen becomes active or the user presses sync.
     } finally { flushing.current = false; setSyncing(false); }
   };
-  useEffect(() => { if (!offline && queue.length) void flush(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [offline, queue.length]);
+  useEffect(() => { if (!offline && queue.length) void flush(); }, [offline, queue.length]);
   const data = local ?? detail.data;
   if (lists.isLoading && !data) return <LifeLoading />;
   if (!data) return <Screen title="Shopping mode"><LifeError message={errorText(detail.error)} onRetry={() => void detail.refetch()} /></Screen>;

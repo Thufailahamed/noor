@@ -142,7 +142,7 @@ export function StoryPlayerScreen({ kind = 'story' }: { kind?: 'story' | 'simula
       setSession(initial);
       latest.current = initial;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [story]);
 
   const step = useCallback((choiceId?: string) => {
@@ -169,7 +169,7 @@ export function StoryPlayerScreen({ kind = 'story' }: { kind?: 'story' | 'simula
     if (!autoPlay || paused || isDecision || !node || node.kind === 'story_end' || node.kind === 'reflection') return;
     const t = setTimeout(() => step(), 4200);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [autoPlay, paused, session?.nodeId, isDecision]);
 
   const journal = useAction(async (body: string) => api.academy.createJournal({ title: `Story reflection — ${story?.title ?? ''}`, body }), {

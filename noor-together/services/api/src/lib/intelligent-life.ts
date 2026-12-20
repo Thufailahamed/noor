@@ -336,7 +336,7 @@ async function executePlannedActions(env: Env, ctx: ExecuteContext & { actions: 
   // Existing steps may have been created for pending confirmation; align by position.
   const existingSteps = await all<{ id: string; position: number; status: string }>(env, 'SELECT id,position,status FROM automation_execution_steps WHERE execution_id=? ORDER BY position', executionId);
   for (const [index, action] of actions.entries()) {
-    let step = existingSteps.find((s) => s.position === index);
+    const step = existingSteps.find((s) => s.position === index);
     const stepId = step?.id ?? uid();
     if (!step) {
       await run(env, 'INSERT INTO automation_execution_steps (id,execution_id,position,action_type,status,requires_confirmation,undo_supported,undo_data,created_at) VALUES (?,?,?,?,\'pending\',?,?, \'{}\',?)',

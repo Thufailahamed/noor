@@ -231,7 +231,7 @@ export function lifeCalendarRoutes(app: Hono<AppEnv>) {
       const cal = await first<{ id: string }>(env, 'SELECT id FROM calendars WHERE id=? AND couple_id=? AND owner_id=? AND deleted_at IS NULL', input.calendarId, coupleId, userId);
       if (!cal) throw new ApiError(400, 'validation_failed', 'That calendar is not yours');
     }
-    let nextVisibility = input.visibility ?? (row.visibility as string);
+    const nextVisibility = input.visibility ?? (row.visibility as string);
     if (input.invitePartner && nextVisibility === 'private') throw new ApiError(400, 'validation_failed', 'Private events cannot be shared by invitation');
     if (input.recurrence !== undefined) {
       if (input.recurrence === null) {

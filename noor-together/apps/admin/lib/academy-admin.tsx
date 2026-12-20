@@ -108,7 +108,7 @@ export function AcademyStudio() {
       if (s.items.length && !selectedStoryKey) setSelectedStoryKey(s.items[0]!.key);
       if (w.items.length && !selectedWorkshopKey) setSelectedWorkshopKey(w.items[0]!.key);
     }, (e: Error) => setError(e.message));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
   useEffect(loadAll, [loadAll]);
 
@@ -120,7 +120,7 @@ export function AcademyStudio() {
       if (!storyJson) setStoryJson(JSON.stringify({ ...d.story, status: 'draft', reviewStatus: 'draft' }, null, 2));
       setStoryValidation(null);
     }, (e: Error) => setError(e.message)).finally(() => setBusy(''));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
   useEffect(() => { if (selectedStoryKey) loadStory(selectedStoryKey); }, [selectedStoryKey, loadStory]);
 

@@ -875,7 +875,7 @@ export function lifeExperienceRoutes(app: Hono<AppEnv>) {
       const goal = sharedSavings.find((g) => g.id === selectedGoalId);
       if (goal) selectedSavings = { goalId: goal.id, name: goal.name ?? 'Shared savings goal', progressBasisPoints: Number(goal.target_minor) > 0 ? Math.round((Number(goal.saved_minor) * 10_000) / Number(goal.target_minor)) : 0, note: 'Shared goal progress only. No private balances are displayed.' };
     }
-    let noticeboard: Array<{ id: string; title: string }> = [];
+    const noticeboard: Array<{ id: string; title: string }> = [];
     const reminderIds = Array.isArray(objectLayout.noticeboardReminderIds) ? objectLayout.noticeboardReminderIds.map(String).slice(0, 5) : [];
     for (const reminderId of reminderIds) {
       const rem = await first<{ id: string; title: string; owner_id: string }>(env, 'SELECT id,title,owner_id FROM life_reminders WHERE id=? AND couple_id=? AND status=\'active\'', reminderId, coupleId);
