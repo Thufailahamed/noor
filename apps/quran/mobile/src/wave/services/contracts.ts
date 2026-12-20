@@ -57,7 +57,7 @@ export interface CallOptions {
 export interface ServicePolicy {
   auth: 'none' | 'account';
   /** The only personal fields that may leave the device. */
-  sends: readonly ('wave-id' | 'region-bucket' | 'dua-template' | 'circle-content' | 'circle-name')[];
+  sends: readonly ('wave-id' | 'region-bucket' | 'participation-mode' | 'session-length' | 'dua-template' | 'circle-content' | 'circle-name')[];
   /** Reads repeat safely. Writes repeat only with the same request id. */
   retry: 'safe' | 'idempotent' | 'never';
   offline: 'works' | 'last-known' | 'unavailable';
@@ -114,8 +114,11 @@ export interface NotificationService {
 
 // Over the network ----------------------------------------------------
 
+/**
+ * Superseded in Phase 4 by ../presence (participation, identity and realtime), which has idempotent joins, leases and
+ * screen-free sessions. Kept so the Phase 1 adapters and fixtures still type-check.
+ */
 export interface PresenceService {
-  /** Phase 4. Joins the anonymous count. The token lives only as long as the session and is not linked to an account. */
   join(input: { waveId: WaveId; region: RegionBucket | null }, options?: CallOptions): Reply<{ token: string; heartbeatMs: number }>;
   heartbeat(token: string, options?: CallOptions): Reply<null>;
   leave(token: string, options?: CallOptions): Reply<null>;
@@ -174,7 +177,9 @@ export interface LocalServices {
 }
 
 export const POLICIES: Readonly<Record<keyof RemoteServices, ServicePolicy>> = {
-  presence: { auth: 'none', sends: ['wave-id', 'region-bucket'], retry: 'never', offline: 'unavailable' },
+  // Anonymous participation token, never the account token. The chosen session length is sent so the server can end
+  // a screen-free session on time; it is kept only while the session is active.
+  presence: { auth: 'none', sends: ['wave-id', 'region-bucket', 'participation-mode', 'session-length'], retry: 'idempotent', offline: 'unavailable' },
   snapshots: { auth: 'none', sends: ['wave-id'], retry: 'safe', offline: 'unavailable' },
   regions: { auth: 'none', sends: ['wave-id'], retry: 'safe', offline: 'unavailable' },
   duas: { auth: 'none', sends: ['dua-template'], retry: 'idempotent', offline: 'unavailable' },

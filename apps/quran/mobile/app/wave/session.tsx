@@ -17,6 +17,8 @@ import { useWave } from '../../src/wave/store';
 import { IDENTITY, sky, wave } from '../../src/wave/tokens';
 import type { WaveDefinition, WaveSession } from '../../src/wave/types';
 import { Confirm, Empty, Row, W, WaveButton, WaveIconButton, WavePage } from '../../src/wave/ui';
+import { mayBeCounted, useParticipationStore as useParticipation } from '../../src/wave/presence';
+import { ParticipationLine, PresenceCounter } from '../../src/wave/presence/components';
 
 const leave = () => (router.canGoBack() ? router.back() : router.replace('/wave'));
 
@@ -32,7 +34,7 @@ function Session() {
         </Empty>
       </WavePage>
     );
-  return isRunning(view.status) ? <Running view={view} wave={w} /> : <Complete session={session} view={view} wave={w} />;
+  return isRunning(view.status) ? <Running view={view} wave={w} session={session} /> : <Complete session={session} view={view} wave={w} />;
 }
 
 const TICKS = 60;
@@ -54,8 +56,10 @@ function Dial({ progress, accent, size, children }: { progress: number | null; a
   );
 }
 
-function Running({ view, wave: w }: { view: SessionView; wave: WaveDefinition }) {
+function Running({ view, wave: w, session }: { view: SessionView; wave: WaveDefinition; session: WaveSession }) {
   const t = useT();
+  const participation = useParticipation();
+  const counted = participation.localSessionId === session.id && mayBeCounted(participation.state) && participation.state !== 'ending';
   const insets = useSafeAreaInsets();
   const { rtl } = useWaveDirection();
   const clockText = useClock();
@@ -86,7 +90,7 @@ function Running({ view, wave: w }: { view: SessionView; wave: WaveDefinition })
           <WaveIconButton icon={rtl ? 'arrow-forward' : 'arrow-back'} label={t('back')} onPress={leave} />
           <Row gap={6}>
             <W as="meta" color={wave.ivory}>
-              {t('waveSessionPrivate')}
+              {t(counted ? 'presenceCounted' : 'waveSessionPrivate')}
             </W>
           </Row>
         </Row>
@@ -104,6 +108,8 @@ function Running({ view, wave: w }: { view: SessionView; wave: WaveDefinition })
               </W>
             </View>
           </Dial>
+          <ParticipationLine localSessionId={session.id} />
+          {counted ? <PresenceCounter compact /> : null}
         </View>
         <View style={[styles.actions, { gap: spacing.sm }]}>
           {w.content.kind === 'none' ? null : <WaveButton label={t(w.contentLabel)} onPress={() => open(w)} />}
@@ -137,6 +143,8 @@ function Complete({ session, view, wave: w }: { session: WaveSession; view: Sess
   const clockText = useClock();
   const insets = useSafeAreaInsets();
   const saved = useWave((s) => s.history.some((r) => r.id === session.id));
+  // Confirmed by the server for this session at some point. Joining alone never counts as "was counted".
+  const wasCounted = useParticipation((p) => p.session !== null && (p.localSessionId === session.id || (p.localSessionId === null && p.session.startedAt - p.skew >= session.startedAt - 60_000)) && p.state !== 'failed');
   // Cleared as the page goes away, whichever way it is left, so it never flashes an empty page first.
   useEffect(
     () => () => {
@@ -165,6 +173,11 @@ function Complete({ session, view, wave: w }: { session: WaveSession; view: Sess
         {saved ? (
           <W as="support" color={wave.ivory}>
             {t('waveDoneSaved')}
+          </W>
+        ) : null}
+        {wasCounted ? (
+          <W as="support" color={wave.ivory}>
+            {t('presenceDoneCounted')}
           </W>
         ) : null}
       </View>

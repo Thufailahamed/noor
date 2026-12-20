@@ -15,6 +15,7 @@ import { waveEnabled } from './flags';
 import { useClock, useFill, useScheduler, useSessionView, useWaveDirection, useWaveHydrated } from './hooks';
 import { isRunning } from './session';
 import { useWave } from './store';
+import { defaultVisibility, joinPublicly, useParticipationStore, usePresenceAvailable } from './presence';
 
 const KAHF = 18;
 const enabled = waveEnabled('quranIntegration');
@@ -80,6 +81,62 @@ export function KahfInvitation({ surah }: { surah: number }) {
   );
 }
 
+/**
+ * A quiet offer at the head of a surah to join the Global Quran Wave while reading, shown only when shared presence
+ * is open, no session is running, and it was not dismissed today. Joining keeps the page, the bookmarks and any
+ * recitation exactly as they are; it starts a session and the anonymous count, nothing else. What is read is never
+ * sent. Reading without joining needs nothing at all.
+ */
+export function QuranWaveInvitation({ surah }: { surah: number }) {
+  const t = useT();
+  const p = usePalette();
+  const { row, align } = useWaveDirection();
+  const now = useNow(60_000);
+  const place = useStore((s) => s.place);
+  const ready = useWaveHydrated();
+  const open = usePresenceAvailable();
+  const running = useWave((s) => s.session !== null && s.session.endedAt === null);
+  const today = placeDay(place, now);
+  const dismissed = useWave((s) => s.dismissed['global-quran'] === today);
+  const kahf = useKahfInvitation(surah);
+  if (!enabled || !ready || !open || running || dismissed || kahf) return null;
+  const join = () => {
+    const w = waveById('global-quran')!;
+    const session = useWave.getState().start(w.id, w.defaultDuration);
+    const visibility = defaultVisibility();
+    void joinPublicly({ wave: w.id, minutes: w.defaultDuration, localSessionId: session.id, visibility: visibility === 'private' ? 'global' : visibility });
+  };
+  return (
+    <View style={[styles.invite, { borderColor: p.border }]}>
+      <View style={{ flexDirection: row, alignItems: 'flex-start', gap: 8 }}>
+        <View style={{ flex: 1 }}>
+          <T variant="label" style={{ textAlign: align }}>
+            {t('presenceReaderTitle')}
+          </T>
+          <T variant="caption" secondary style={{ textAlign: align }}>
+            {t('presenceReaderBody')}
+          </T>
+        </View>
+        <Pressable onPress={() => useWave.getState().dismiss('global-quran', today)} accessibilityRole="button" accessibilityLabel={t('waveInviteLater')} hitSlop={10} style={styles.close}>
+          <Ionicons name="close" size={18} color={p.textSecondary} />
+        </Pressable>
+      </View>
+      <View style={{ flexDirection: row, flexWrap: 'wrap', alignItems: 'center', gap: 4 }}>
+        <Pressable onPress={join} accessibilityRole="button" accessibilityLabel={`${t('presenceReaderTitle')}. ${t('presenceReaderJoin')}`} style={({ pressed }) => [styles.action, pressed && { opacity: 0.6 }]}>
+          <T variant="label" color={p.accent}>
+            {t('presenceReaderJoin')}
+          </T>
+        </Pressable>
+        <Pressable onPress={() => router.push({ pathname: '/wave/waves/[id]', params: { id: 'global-quran' } })} accessibilityRole="button" style={({ pressed }) => [styles.action, pressed && { opacity: 0.6 }]}>
+          <T variant="caption" secondary style={{ fontFamily: fonts.semibold }}>
+            {t('presenceReaderOpen')}
+          </T>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 /** Whether the readers show the status line, so a page can make room for it. */
 export const useReaderWave = () => useWave((s) => enabled && s.session !== null && s.session.endedAt === null);
 
@@ -96,6 +153,7 @@ function Status() {
   const { row } = useWaveDirection();
   const { session, view } = useSessionView();
   const wave = session ? waveById(session.waveId) : undefined;
+  const counted = useParticipationStore((x) => session !== null && x.localSessionId === session.id && (x.state === 'active-foreground' || x.state === 'active-screen-free' || x.state === 'reconnecting'));
   // A finished session clears itself when reading: the page must not be interrupted by a completion screen.
   useEffect(() => {
     if (session && session.endedAt !== null) useWave.getState().clearSession();
@@ -111,10 +169,10 @@ function Status() {
       <Pressable
         onPress={() => router.push('/wave/session')}
         accessibilityRole="button"
-        accessibilityLabel={`${t('waveReturn')}. ${say('waveReaderStatus', { name: t(wave.name), time })}`}
+        accessibilityLabel={`${t('waveReturn')}. ${say('waveReaderStatus', { name: t(wave.name), time })}${counted ? `. ${t('presenceCounted')}` : ''}`}
         style={[styles.statusMain, { flexDirection: row }]}
       >
-        <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: p.accent }} />
+        {counted ? <Ionicons name="globe-outline" size={13} color={p.accent} /> : <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: p.accent }} />}
         <T variant="caption" maxFontSizeMultiplier={LINE_SCALE} numberOfLines={1} style={{ flexShrink: 1 }}>
           {t(wave.name)}
         </T>

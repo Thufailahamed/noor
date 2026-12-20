@@ -12,7 +12,7 @@ import { PickerSheet, type Picker } from '../../src/reader-pickers';
 import { useQuran } from '../../src/quran';
 import { useRecitation } from '../../src/recitation';
 import { useStore, useT } from '../../src/store';
-import { KahfInvitation, ReaderWaveStatus } from '../../src/wave/reader';
+import { KahfInvitation, QuranWaveInvitation, ReaderWaveStatus } from '../../src/wave/reader';
 import { useTranslation } from '../../src/translations';
 import { LATIN_LANGUAGES, openReader, shareAyah, useLayout, useScript, useWords } from '../../src/reader';
 import { AyahActionSheet, ReaderSettingsSheet, ReaderThemeProvider, type AyahTarget } from '../../src/reader-ui';
@@ -243,6 +243,7 @@ function SurahReader() {
               <T numberOfLines={1} adjustsFontSizeToFit style={styles.surahName}>{info.nameArabic}</T>
             </View>
             <KahfInvitation surah={surah} />
+            <QuranWaveInvitation surah={surah} />
             {script.failed ? (
               <T variant="caption" secondary style={{ textAlign: 'center' }}>
                 {t('scriptFallback')}

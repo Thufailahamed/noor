@@ -209,6 +209,11 @@ export const waveSummarySchema = z.object({ wave: waveId, participants: z.number
 export type WaveSummary = z.infer<typeof waveSummarySchema>;
 
 export const globalSummarySchema = z.object({
+  /**
+   * Whether anyone at all is participating. Lets the app tell "no one yet" from "a few" without a small number.
+   * Worldwide only: it is never given for a wave or a region.
+   */
+  anyone: z.boolean(),
   /** Distinct people with an active public session, under the counting rules. */
   participants: publicCount,
   /** Active public sessions. One person on two devices is two sessions and one participant. */
@@ -247,7 +252,7 @@ export const presenceDeltaSchema = z.object({
 });
 export type PresenceDelta = z.infer<typeof presenceDeltaSchema>;
 
-export const EMPTY_GLOBAL: GlobalSummary = { participants: null, sessions: null, foreground: null, screenFree: null };
+export const EMPTY_GLOBAL: GlobalSummary = { anyone: false, participants: null, sessions: null, foreground: null, screenFree: null };
 
 /** Applies a delta, or returns null when it does not follow from the snapshot held. */
 export function applyPresenceDelta(held: PresenceSnapshot, delta: PresenceDelta): PresenceSnapshot | null {

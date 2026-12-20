@@ -36,6 +36,8 @@ describe('privacy policy', () => {
   it('shows nothing at all below the worldwide threshold', () => {
     const p = publish(counts({ participants: 9, sessions: 9, waves: { 'global-quran': 9 }, regions: { 'south-asia': 9 }, cells: { 'south-asia|quran': 9 } }), DEFAULT_CONFIG);
     expect(p.global.participants).toBeNull();
+    expect(p.global.anyone).toBe(true);
+    expect(publish(emptyCounts(), DEFAULT_CONFIG).global.anyone).toBe(false);
     expect(p.waves).toEqual([]);
     expect(p.regions).toEqual([]);
   });
@@ -213,7 +215,7 @@ describe('snapshots and deltas', () => {
     version,
     asOf: NOW + version,
     status: 'ok',
-    global: { participants: 100, sessions: 110, foreground: 60, screenFree: 50 },
+    global: { anyone: true, participants: 100, sessions: 110, foreground: 60, screenFree: 50 },
     waves: [{ wave: 'global-quran', participants: 40 }],
     regions: [{ region: 'south-asia', centroid: [23, 78], resolution: 'region', participants: 40, categories: [], intensity: 0.3 }],
     ...patch,
@@ -222,7 +224,7 @@ describe('snapshots and deltas', () => {
   it('round-trips a delta', () => {
     const a = snap(1);
     const b = snap(2, {
-      global: { participants: 120, sessions: 130, foreground: 70, screenFree: 60 },
+      global: { anyone: true, participants: 120, sessions: 130, foreground: 70, screenFree: 60 },
       regions: [{ region: 'middle-east', centroid: [27, 45], resolution: 'region', participants: 25, categories: [], intensity: 0.28 }],
     });
     const delta = diffPresence(a, b);

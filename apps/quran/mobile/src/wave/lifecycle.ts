@@ -4,6 +4,7 @@ import { AppState, Platform, Vibration } from 'react-native';
 import { strings } from '../i18n';
 import { useStore } from '../store';
 import { waveEnabled } from './flags';
+import { watchPresence } from './presence';
 import { endsAt } from './session';
 import { useWave } from './store';
 import type { WaveSession } from './types';
@@ -62,7 +63,9 @@ export function watchWave(): () => void {
   const stopHydration = useWave.persist.onFinishHydration(ready);
   if (hydrated) ready();
   const app = AppState.addEventListener('change', (state) => state === 'active' && settle());
+  const stopPresence = watchPresence();
   return () => {
+    stopPresence();
     unsubscribe();
     stopHydration();
     app.remove();

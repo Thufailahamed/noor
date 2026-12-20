@@ -116,6 +116,7 @@ export function publish(counts: Counts, config: PresenceConfig, previouslyShown:
   // Foreground and screen free add up to sessions, so both are shown or neither.
   const phasesOk = counts.foreground >= t.global && counts.screenFree >= t.global;
   const global: GlobalSummary = {
+    anyone: counts.participants > 0,
     participants: globalOk ? roundCount(counts.participants) : null,
     sessions: visible(counts.sessions),
     foreground: phasesOk ? visible(counts.foreground) : null,

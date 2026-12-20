@@ -44,7 +44,7 @@ export const emptySnapshot = (version: number, now: number, status: PresenceSnap
   version,
   asOf: now,
   status,
-  global: { participants: null, sessions: null, foreground: null, screenFree: null },
+  global: { anyone: false, participants: null, sessions: null, foreground: null, screenFree: null },
   waves: [],
   regions: [],
 });

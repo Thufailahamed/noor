@@ -9,6 +9,9 @@ import { useOpenContent } from '../../../src/wave/actions';
 import { waveById } from '../../../src/wave/catalog';
 import { useAvailabilityText, useFill, useNumber, useScheduler, useSessionView } from '../../../src/wave/hooks';
 import { Presence, useBegin, useReminder } from '../../../src/wave/parts';
+import { isPublicWave } from '@noor/validation';
+import { defaultVisibility, usePresenceAvailable, type Visibility } from '../../../src/wave/presence';
+import { VisibilityChoice } from '../../../src/wave/presence/components';
 import { canJoin } from '../../../src/wave/schedule';
 import { waveScreen } from '../../../src/wave/screen';
 import { isRunning } from '../../../src/wave/session';
@@ -49,6 +52,9 @@ function WaveDetails({ wave: w }: { wave: WaveDefinition }) {
   const availability = useScheduler().availability(w, now);
   const when = useAvailabilityText()(availability, now, true);
   const [minutes, setMinutes] = useState<DurationOption>(w.defaultDuration);
+  const [visibility, setVisibility] = useState<Visibility>(defaultVisibility);
+  const presenceOpen = usePresenceAvailable();
+  const publicOffered = presenceOpen && isPublicWave(w.id);
   const reminder = useReminder(w.id);
   const open = useOpenContent();
   const { begin, dialog } = useBegin();
@@ -59,7 +65,10 @@ function WaveDetails({ wave: w }: { wave: WaveDefinition }) {
   const footer = here ? (
     <WaveButton label={t('waveReturn')} onPress={() => router.push('/wave/session')} />
   ) : joinable ? (
-    <WaveButton label={t('waveJoin')} onPress={() => begin(w, minutes)} />
+    <WaveButton
+      label={t(publicOffered && visibility !== 'private' ? 'presenceBeginPublicly' : publicOffered ? 'presenceBeginPrivately' : 'waveJoin')}
+      onPress={() => begin(w, minutes, undefined, publicOffered ? visibility : 'private')}
+    />
   ) : w.remindBefore !== null ? (
     <WaveButton icon={reminder.on ? 'notifications' : 'notifications-outline'} label={t(reminder.on ? 'waveReminderOn' : 'waveRemind')} onPress={reminder.toggle} />
   ) : (
@@ -116,13 +125,19 @@ function WaveDetails({ wave: w }: { wave: WaveDefinition }) {
       </View>
 
       <View>
-        <SectionTitle>{t('wavePrivacy')}</SectionTitle>
-        <View style={{ gap: 6, marginTop: 8 }}>
-          <W as="card">{t('wavePrivateSession')}</W>
-          <W as="support" color={tokens.secondary}>
-            {t('wavePrivateSessionBody')}
-          </W>
-        </View>
+        <SectionTitle>{t(publicOffered ? 'presenceHowTitle' : 'wavePrivacy')}</SectionTitle>
+        {publicOffered ? (
+          <View style={{ marginTop: 8 }}>
+            <VisibilityChoice wave={w.id} value={visibility} onChange={setVisibility} />
+          </View>
+        ) : (
+          <View style={{ gap: 6, marginTop: 8 }}>
+            <W as="card">{t('wavePrivateSession')}</W>
+            <W as="support" color={tokens.secondary}>
+              {t('wavePrivateSessionBody')}
+            </W>
+          </View>
+        )}
       </View>
 
       <View style={{ gap: 6 }}>
