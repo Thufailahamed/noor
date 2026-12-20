@@ -12,3 +12,5 @@ export * from './prayer';
 export * from './ramadan';
 export * from './resources';
 export * from './dua-meanings';
+export * from './intel';
+export * from './world-cities';
