@@ -22,6 +22,7 @@
  *     than one. Cloudflare overwrites that header at the edge, so this does nothing against a deployed worker.
  */
 import { performance } from 'node:perf_hooks';
+import { randomUUID } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
 const args = Object.fromEntries(
@@ -90,7 +91,7 @@ async function call(method, path, { token, body, i } = {}) {
 
 function listener(i) {
   // Node's WebSocket accepts headers; locally each listener gets its own address, like a separate phone.
-  const ws = new WebSocket(`${BASE.replace(/^http/, 'ws')}/api/v1/wave/realtime`, local ? { headers: { 'cf-connecting-ip': ip(1_000_000 + i) } } : undefined);
+  const ws = new globalThis.WebSocket(`${BASE.replace(/^http/, 'ws')}/api/v1/wave/realtime`, local ? { headers: { 'cf-connecting-ip': ip(1_000_000 + i) } } : undefined);
   const l = { ws, snapshot: null, firstAt: null, messages: 0, bytes: 0, gaps: 0, opened: performance.now(), watchers: [] };
   ws.addEventListener('open', () => ws.send(JSON.stringify({ t: 'hello', protocol: 1, channels: ['global', 'regions', 'waves', 'status'], version: null })));
   ws.addEventListener('message', (e) => {
@@ -181,7 +182,7 @@ await pool(PARTICIPANTS, async (i) => {
     token: identities[i],
     i,
     body: {
-      requestId: crypto.randomUUID(),
+      requestId: randomUUID(),
       wave: WAVES[i % WAVES.length],
       mode: regional ? 'region' : 'global',
       region: regional ? REGIONS[i % REGIONS.length] : null,
