@@ -1,0 +1,116 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Metro bundles local assets through a static require. */
+import type { ImageSourcePropType } from 'react-native';
+
+/** Photos for dua collections (`c-<id>`) and chapters (`<id>`), found through Openverse. See assets/duas/CREDITS.md. */
+export const DUA_PHOTOS: Record<string, ImageSourcePropType> = {
+  "adhan-mosque": require('../assets/duas/adhan-mosque.jpg'),
+  "after-prayer": require('../assets/duas/after-prayer.jpg'),
+  "anger": require('../assets/duas/anger.jpg'),
+  "bad-dream": require('../assets/duas/bad-dream.jpg'),
+  "c-day-night": require('../assets/duas/c-day-night.jpg'),
+  "c-food": require('../assets/duas/c-food.jpg'),
+  "c-forgiveness": require('../assets/duas/c-forgiveness.jpg'),
+  "c-hardship": require('../assets/duas/c-hardship.jpg'),
+  "c-health": require('../assets/duas/c-health.jpg'),
+  "c-home": require('../assets/duas/c-home.jpg'),
+  "c-knowledge": require('../assets/duas/c-knowledge.jpg'),
+  "c-nature": require('../assets/duas/c-nature.jpg'),
+  "c-prayer": require('../assets/duas/c-prayer.jpg'),
+  "c-quranic": require('../assets/duas/c-quranic.jpg'),
+  "c-travel": require('../assets/duas/c-travel.jpg'),
+  "clothes": require('../assets/duas/clothes.jpg'),
+  "dhikr": require('../assets/duas/dhikr.jpg'),
+  "difficulty": require('../assets/duas/difficulty.jpg'),
+  "distress": require('../assets/duas/distress.jpg'),
+  "eating": require('../assets/duas/eating.jpg'),
+  "evening": require('../assets/duas/evening.jpg'),
+  "family": require('../assets/duas/family.jpg'),
+  "farewell": require('../assets/duas/farewell.jpg'),
+  "fasting": require('../assets/duas/fasting.jpg'),
+  "fear": require('../assets/duas/fear.jpg'),
+  "gratitude": require('../assets/duas/gratitude.jpg'),
+  "guidance": require('../assets/duas/guidance.jpg'),
+  "home": require('../assets/duas/home.jpg'),
+  "hospitality": require('../assets/duas/hospitality.jpg'),
+  "in-prayer": require('../assets/duas/in-prayer.jpg'),
+  "istighfar": require('../assets/duas/istighfar.jpg'),
+  "journey": require('../assets/duas/journey.jpg'),
+  "knowledge": require('../assets/duas/knowledge.jpg'),
+  "moments": require('../assets/duas/moments.jpg'),
+  "moon": require('../assets/duas/moon.jpg'),
+  "morning": require('../assets/duas/morning.jpg'),
+  "pain": require('../assets/duas/pain.jpg'),
+  "people": require('../assets/duas/people.jpg'),
+  "protection": require('../assets/duas/protection.jpg'),
+  "purification": require('../assets/duas/purification.jpg'),
+  "quranic": require('../assets/duas/quranic.jpg'),
+  "sick": require('../assets/duas/sick.jpg'),
+  "sleep": require('../assets/duas/sleep.jpg'),
+  "waking": require('../assets/duas/waking.jpg'),
+  "weather": require('../assets/duas/weather.jpg'),
+  "wellbeing": require('../assets/duas/wellbeing.jpg'),
+  "witr-istikhara": require('../assets/duas/witr-istikhara.jpg'),
+};
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+export interface PhotoCredit {
+  file: string;
+  title: string;
+  author: string;
+  licence: string;
+  licenceUrl: string;
+  page: string;
+}
+
+export const DUA_PHOTO_CREDITS: PhotoCredit[] = [
+  { file: "adhan-mosque", title: "Le minaret et la mosqu\u00e9e Kalon (Boukhara, Ouzb\u00e9kistan)", author: "dalbera", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/72746018@N00/5658826884" },
+  { file: "after-prayer", title: "~special gift from my mom n my aunt~", author: "PhareannaH[berhabuk]", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/12461962@N03/2513456937" },
+  { file: "anger", title: "Sweden / Sk\u00f6vde - jetty at the calm lake H\u00e5llsdammen", author: "solarthermienator", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/27537793@N08/2731853295" },
+  { file: "bad-dream", title: "Waning crescent", author: "Christian Gloor", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/76738608@N08/49805575732" },
+  { file: "c-day-night", title: "sunrise landscape", author: "aminekaytoni", licence: "Public Domain Mark", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/", page: "https://www.flickr.com/photos/144184357@N06/33244527475" },
+  { file: "c-food", title: "Dates, anyone?", author: "jemasmith", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/26085795@N02/3894562684" },
+  { file: "c-forgiveness", title: "A prayer space in a Muslim house includes a traditional prayer rug, the Qur'an (holy book), and prayer beads.", author: "annemarieangelo", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/95698871@N00/5326186184" },
+  { file: "c-hardship", title: "end of snow", author: "Christian Collins", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/17094005@N00/33562854031" },
+  { file: "c-health", title: "herbal tea infusion", author: "Charkrem", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/10069023@N00/5322989133" },
+  { file: "c-home", title: "Cozy living room in Forest Side Hotel, Grasmere", author: "Masa Sakano", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/42548354@N04/8588348191" },
+  { file: "c-knowledge", title: "library books", author: "timetrax23", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/25754837@N00/376152628" },
+  { file: "c-nature", title: "Rainbow Landscape", author: "Bonnie Moreland", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", page: "https://stocksnap.io/photo/rainbow-landscape-8F4GHECPTG" },
+  { file: "c-prayer", title: "Masjid Sultan Mosque Interior - Singapore", author: "bvi4092", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/13445173@N06/25227700353" },
+  { file: "c-quranic", title: "Quran 1", author: "Themeplus", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/85217387@N04/10299733755" },
+  { file: "c-travel", title: "Looking down", author: "ldifranza", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/28921973@N00/19140434681" },
+  { file: "clothes", title: "clothes hanger, San Tin, Hong Kong", author: "deardavidyan", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/20990774@N08/2286537832" },
+  { file: "dhikr", title: "Grass in fog and morning dew", author: "florianric", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/34163332@N06/7931327670" },
+  { file: "difficulty", title: "Two hikers on a narrow mountain path", author: "Horia Varlan", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/10361931@N06/5014278432" },
+  { file: "distress", title: "Rain Window 3", author: "pfly", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/24934185@N00/59796322" },
+  { file: "eating", title: "Bread Table at Five Points Restaurant", author: "Chun's Pictures", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/23203692@N03/4915994989" },
+  { file: "evening", title: "Rockaway Sunset Sky", author: "romainguy", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", page: "https://www.flickr.com/photos/24046097@N00/6249263074" },
+  { file: "family", title: "Dying Of The Light (Rossall Beach), Blackpool", author: "flatworldsedge", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/53196512@N07/5288001046" },
+  { file: "farewell", title: "Delhi Airport Terminals 1A, 1B", author: "seaview99", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/85296574@N00/178035022" },
+  { file: "fasting", title: "Ramadan Lantern Free", author: "coolfox14", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", page: "https://sketchfab.com/3d-models/4a143fc43a234425a1b912df89dac355" },
+  { file: "fear", title: "Lighthouse, Storm Lake, Iowa #lighthouse #stormlake #iowa 176/365 #project365 #365", author: "Scott McLeod", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/93393982@N00/27589709090" },
+  { file: "gratitude", title: "Wheat Field", author: "jeff_golden", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/46868900@N00/3662156128" },
+  { file: "guidance", title: "Milky way near Mammoth Hot Springs", author: "YellowstoneNPS", licence: "Public Domain Mark", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/", page: "https://www.flickr.com/photos/80223459@N05/14788638453" },
+  { file: "home", title: "Two Doors: Green & Red", author: "David H. Chu", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/17685860@N00/8345185891" },
+  { file: "hospitality", title: "local bites cafe arabic coffee", author: "goodiesfirst", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/49215102@N00/11389700526" },
+  { file: "in-prayer", title: "Prayer Rug", author: "Keith Roper", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/13612135@N05/5026007353" },
+  { file: "istighfar", title: "Just love the magnified veins on this one @olympusuk #omdem5markii #raindrops #leaf #60mmf2_8 #omdem5markii", author: "Mirrorlessview", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/65530720@N02/34637125051" },
+  { file: "journey", title: "Desert Road", author: "wwarby", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/26782864@N00/9638435181" },
+  { file: "knowledge", title: "Library books", author: "CCAC North Library", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/29817792@N08/4131076475" },
+  { file: "moments", title: "Fresh cup of tea", author: "DarkAura", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/81194226@N07/7740077532" },
+  { file: "moon", title: "5% Illuminated Waxing Crescent Moon with Aldebaran at the lower-left.", author: "StephenGA", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", page: "https://www.flickr.com/photos/97839409@N00/47741122312" },
+  { file: "morning", title: "dawn-sunset-sunrise-hill", author: "pixellaphoto", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", page: "https://www.flickr.com/photos/137643065@N06/23698302294" },
+  { file: "pain", title: "IMG_0031 candle light", author: "kainr", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/23401759@N00/3472759011" },
+  { file: "people", title: "Handshake", author: "quinn.anya", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/53326337@N00/14635357121" },
+  { file: "protection", title: "fortress walls, bright sunshine", author: "marneejill", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/7675787@N06/15914124881" },
+  { file: "purification", title: "Ablution Fountain - Mosque of Muhammad Ali Pasha, Cairo Citadel", author: "twiga_swala", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/21013862@N08/2272363409" },
+  { file: "quranic", title: "Quran 4", author: "Themeplus", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", page: "https://www.flickr.com/photos/85217387@N04/10299748996" },
+  { file: "sick", title: "Tulips in a flower vase surrounded in grass", author: "photosteve101", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/42931449@N07/7560433296" },
+  { file: "sleep", title: "Devil's River Night Sky Star", author: "joncutrer", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/47121680@N00/17041463867" },
+  { file: "waking", title: "Morning skies", author: "Vince Alongi", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/90963248@N00/2492885788" },
+  { file: "weather", title: "Rain Clouds", author: "Kumaravel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/49694447@N00/6008330191" },
+  { file: "wellbeing", title: "Shoshone National Forest, Sunlight Creek Trail: Wildernerness boundary", author: "YellowstoneNPS", licence: "Public Domain Mark", licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/", page: "https://www.flickr.com/photos/80223459@N05/51443163437" },
+  { file: "witr-istikhara", title: "Bahrain Grant Mosque (Night view)", author: "Jacobs - Creative Bees", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", page: "https://www.flickr.com/photos/28874293@N07/5204307573" },
+];
+
+export const collectionPhoto = (id: string) => DUA_PHOTOS[`c-${id}`];
+export const chapterPhoto = (id: string) => DUA_PHOTOS[id];

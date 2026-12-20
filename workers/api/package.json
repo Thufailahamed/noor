@@ -17,7 +17,6 @@
     "deploy:production": "wrangler deploy --env production"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.18.0",
     "@noor/database": "workspace:*",
     "@noor/quran-content": "workspace:*",
     "@noor/validation": "workspace:*",

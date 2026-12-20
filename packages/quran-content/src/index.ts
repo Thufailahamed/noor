@@ -13,3 +13,5 @@ export * from './translations';
 export * from './journey';
 export * from './mushaf';
 export * from './words';
+
+export * from './immersive';

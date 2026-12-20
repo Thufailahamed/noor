@@ -481,3 +481,90 @@ export const progressRecords = sqliteTable(
     index('progress_user_version_idx').on(t.userId, t.version),
   ],
 );
+
+export const immersiveAssetLicenses = sqliteTable('immersive_asset_licenses', {
+  id: id(),
+  source: text('source').notNull(),
+  creator: text('creator').notNull(),
+  license: text('license').notNull(),
+  attribution: text('attribution').notNull(),
+  acquiredAt: integer('acquired_at').notNull(),
+  verifiedAt: integer('verified_at'),
+  commercial: integer('commercial', { mode: 'boolean' }).notNull().default(false),
+  redistribution: integer('redistribution', { mode: 'boolean' }).notNull().default(false),
+});
+
+const reviewStates = ['draft', 'review', 'approved', 'published', 'archived'] as const;
+
+export const immersiveThemes = sqliteTable('immersive_themes', {
+  id: id(),
+  name: text('name').notNull(),
+  collection: text('collection').notNull(),
+  state: text('state', { enum: reviewStates }).notNull().default('draft'),
+  premium: integer('premium', { mode: 'boolean' }).notNull().default(false),
+  featured: integer('featured', { mode: 'boolean' }).notNull().default(false),
+  publishedAt: integer('published_at'),
+}, (t) => [index('immersive_themes_public_idx').on(t.state, t.publishedAt)]);
+
+export const immersiveAssets = sqliteTable('immersive_theme_assets', {
+  id: id(),
+  themeId: text('theme_id').notNull().references(() => immersiveThemes.id, { onDelete: 'cascade' }),
+  licenseId: text('license_id').notNull().references(() => immersiveAssetLicenses.id),
+  objectKey: text('object_key').notNull(),
+  kind: text('kind', { enum: ['poster', 'loop-720', 'loop-1080'] }).notNull(),
+  mime: text('mime', { enum: ['image/webp', 'image/jpeg', 'image/png', 'video/mp4'] }).notNull(),
+  sha256: text('sha256').notNull(),
+  bytes: integer('bytes').notNull(),
+  silentVerifiedAt: integer('silent_verified_at'),
+}, (t) => [
+  uniqueIndex('immersive_asset_variant_idx').on(t.themeId, t.kind),
+  uniqueIndex('immersive_asset_object_idx').on(t.objectKey),
+  check('immersive_asset_bytes_check', sql`${t.bytes} BETWEEN 1 AND 20000000`),
+]);
+
+export const immersiveTopics = sqliteTable('immersive_topics', {
+  id: id(),
+  title: text('title').notNull(),
+  language: text('language').notNull(),
+  state: text('state', { enum: reviewStates }).notNull().default('draft'),
+  /** Private approval evidence. Never returned to the app. */
+  reviewedBy: text('reviewed_by'),
+  reviewedAt: integer('reviewed_at'),
+  reviewReference: text('review_reference'),
+}, (t) => [index('immersive_topics_public_idx').on(t.state, t.language)]);
+
+export const immersiveTopicPassages = sqliteTable('immersive_topic_passages', {
+  topicId: text('topic_id').notNull().references(() => immersiveTopics.id, { onDelete: 'cascade' }),
+  ordinal: integer('ordinal').notNull(),
+  surah: integer('surah').notNull(),
+  from: integer('from_ayah').notNull(),
+  to: integer('to_ayah').notNull(),
+}, (t) => [
+  primaryKey({ columns: [t.topicId, t.ordinal] }),
+  check('immersive_topic_passage_check', sql`${t.surah} BETWEEN 1 AND 114 AND ${t.from} BETWEEN 1 AND ${t.to} AND ${t.to} <= 286`),
+]);
+
+/** Grants refer to exact recordings and pack versions, with evidence in the shared license registry. */
+export const studioRecitationGrants = sqliteTable('immersive_studio_recitation_grants', {
+  reciter: integer('reciter').notNull(),
+  surah: integer('surah').notNull(),
+  sha256: text('sha256').notNull(),
+  bytes: integer('bytes').notNull(),
+  licenseId: text('license_id').notNull().references(() => immersiveAssetLicenses.id),
+}, (t) => [
+  primaryKey({ columns: [t.reciter, t.surah] }),
+  check('studio_recitation_size_check', sql`${t.bytes} BETWEEN 1 AND 50000000`),
+  check('studio_recitation_reference_check', sql`${t.surah} BETWEEN 1 AND 114 AND ${t.reciter} > 0`),
+]);
+
+export const studioTranslationGrants = sqliteTable('immersive_studio_translation_grants', {
+  translationKey: text('translation_key').notNull(),
+  sha256: text('sha256').notNull(),
+  licenseId: text('license_id').notNull().references(() => immersiveAssetLicenses.id),
+}, (t) => [primaryKey({ columns: [t.translationKey, t.sha256] })]);
+
+export const immersiveUserPreferences = sqliteTable('immersive_user_preferences', {
+  userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
+  preferences: text('preferences').notNull(),
+  updatedAt: updatedAt(),
+});

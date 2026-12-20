@@ -1,5 +1,6 @@
 export * from './alerts';
 export * from './adhkar';
+export * from './duas';
 export * from './allah-names';
 export * from './cities';
 export * from './days';
@@ -10,3 +11,4 @@ export * from './location';
 export * from './prayer';
 export * from './ramadan';
 export * from './resources';
+export * from './dua-meanings';

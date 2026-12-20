@@ -1,0 +1,38 @@
+{
+  "name": "@sunnahfit/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "pnpm --filter @sunnahfit/database seed:generate && vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:seed:local": "pnpm --filter @sunnahfit/database seed:generate && wrangler d1 execute DB --local --file=../../packages/database/seeds/local.generated.sql",
+    "db:reset:local": "node -e \"require('node:fs').rmSync('.wrangler/state/v3/d1',{recursive:true,force:true})\" && pnpm db:migrate:local && pnpm db:seed:local"
+  },
+  "dependencies": {
+    "@sunnahfit/ai": "workspace:*",
+    "@sunnahfit/config": "workspace:*",
+    "@sunnahfit/database": "workspace:*",
+    "@sunnahfit/fitness": "workspace:*",
+    "@sunnahfit/islamic": "workspace:*",
+    "@sunnahfit/nutrition": "workspace:*",
+    "@sunnahfit/personalization": "workspace:*",
+    "@sunnahfit/shared": "workspace:*",
+    "@sunnahfit/validation": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.3",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "~1.10.4",
+    "@cloudflare/workers-types": "~5.20261203.1",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.176.0"
+  }
+}

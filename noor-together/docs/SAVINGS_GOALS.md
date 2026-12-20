@@ -1,0 +1,8 @@
+# Savings Goals
+
+- Reuses extended `savings_goals` linked 1:1 to a `shared_goals` row (kind `savings`) so goals share milestones/links infrastructure. Fields: name, target_minor > 0, saved_minor ≥ 0, currency, target date, planned monthly minor, illustration key, visibility private/shared, owner, notes, status active/achieved/paused/archived, version.
+- Contributions (`savings_contributions`) are manual integer minor-unit records with optional negative adjustment; saved_minor is reconciled atomically with each contribution and cannot go below zero. Initial recorded savings create an opening contribution.
+- Shared goals let either spouse record contributions; private goals are owner-only. Contribution in a different currency is rejected rather than silently converted. Realtime publishes `savings.goal.updated` ID-only; shared contributions add a neutral inbox item.
+- Visual progress: 12 skins (house, suitcase, garden, road, tree, jar, Umrah, Hajj, car, education, business, emergency umbrella) rendered procedurally in `OurLifeArt` based purely on manually recorded percentage; no real money and no religious merit claims.
+- Projection calculator (`POST /life/savings/projection`): target, current, monthly contribution, target date; default zero return; optional user-entered hypothetical monthly return in basis points clearly labelled as assumption; returns months to target, estimated completion date, required monthly contribution, projected at target date, formula lines and up to 5 scenarios. No investment/product recommendations.
+- Mobile screen includes contribution history, projection assumptions/formulas/scenarios and clear disclaimers that NOOR does not hold/transfer/invest money.

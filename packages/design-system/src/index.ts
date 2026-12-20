@@ -100,6 +100,26 @@ export const night: Palette = {
   shadow: 'rgba(0, 0, 0, 0.6)',
 };
 
+/** Deep teal with a bright green accent, for the Home screen and the tab bar. */
+export const teal: Palette = {
+  background: '#003232',
+  surface: '#0D3C3C',
+  surfaceElevated: '#134444',
+  surfaceMuted: '#194646',
+  primary: '#00A360',
+  onPrimary: '#FFFFFF',
+  accent: '#00A360',
+  accentSoft: '#E5D0AC',
+  text: '#FFFFFF',
+  textSecondary: '#A3BABA',
+  border: '#1C4D4D',
+  heroFrom: '#0D3C3C',
+  heroTo: '#0F4A48',
+  onHero: '#FFFFFF',
+  onHeroSecondary: '#B5C9C9',
+  shadow: 'rgba(0, 0, 0, 0.28)',
+};
+
 /** Font family names, as registered with the platform font loader. */
 export const fonts = {
   // Bold rounded headings; the serif italic stays for quoted translations and reflections.

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><radialGradient id="bg" cx="512" cy="430" r="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#17684F"/><stop offset="0.6" stop-color="#0B3E30"/><stop offset="1" stop-color="#04211A"/></radialGradient>
+    <pattern id="geo" width="128" height="128" patternUnits="userSpaceOnUse"><g fill="none" stroke="#E6C482" stroke-width="3"><rect x="36" y="36" width="56" height="56"/><rect x="36" y="36" width="56" height="56" transform="rotate(45 64 64)"/><path d="M0,0 L24,24 M128,0 L104,24 M0,128 L24,104 M128,128 L104,104"/></g></pattern>
+    <radialGradient id="fade" cx="512" cy="512" r="560" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    <mask id="patmask"><rect width="1024" height="1024" fill="url(#fade)"/></mask>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="830">
+      <stop offset="0" stop-color="#FBEAC0"/><stop offset="0.35" stop-color="#E6C482"/><stop offset="0.75" stop-color="#C79A52"/><stop offset="1" stop-color="#9E6F2E"/>
+    </linearGradient>
+    <linearGradient id="goldH" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="774" y2="0">
+      <stop offset="0" stop-color="#A97A36"/><stop offset="0.5" stop-color="#F1D69A"/><stop offset="1" stop-color="#A97A36"/>
+    </linearGradient>
+    <linearGradient id="niche" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="790">
+      <stop offset="0" stop-color="#1E7A5C"/><stop offset="1" stop-color="#0B3E30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="592" cy="520" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF0C8" stop-opacity="0.75"/><stop offset="0.3" stop-color="#F0CF86" stop-opacity="0.28"/><stop offset="1" stop-color="#E8C27A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1CC"/>
+    </radialGradient>
+    <mask id="cres"><rect width="1024" height="1024" fill="#fff"/><circle cx="574" cy="552" r="122" fill="#000"/></mask>
+    <clipPath id="inner"><path d="M358,780 V508 A254,254 0 0 1 512,274.5 A254,254 0 0 1 666,508 V780 Z"/></clipPath>
+</defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#geo)" opacity="0.10" mask="url(#patmask)"/>
+  <path d="M358,780 V508 A254,254 0 0 1 512,274.5 A254,254 0 0 1 666,508 V780 Z" fill="url(#niche)"/>
+  <g clip-path="url(#inner)">
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <g stroke="#FFE7AE" stroke-opacity="0.13" stroke-width="10" stroke-linecap="round">
+      <path d="M592,520 L380,780 M592,520 L470,790 M592,520 L560,790 M592,520 L650,790"/>
+    </g>
+    <circle cx="430" cy="380" r="7" fill="#FFF1CC" opacity="0.8"/>
+    <circle cx="470" cy="330" r="4.5" fill="#FFF1CC" opacity="0.6"/>
+    <circle cx="640" cy="410" r="5" fill="#FFF1CC" opacity="0.7"/>
+  </g>
+  <path d="M322,792 V508 A290,290 0 0 1 512,236 A290,290 0 0 1 702,508 V792" fill="none" stroke="url(#gold)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M358,780 V508 A254,254 0 0 1 512,274.5 A254,254 0 0 1 666,508 V780" fill="none" stroke="#E6C482" stroke-opacity="0.55" stroke-width="7"/>
+  <path d="M512,236 C500,214 500,196 512,172 C524,196 524,214 512,236 Z" fill="url(#gold)"/>
+  <circle cx="512" cy="156" r="12" fill="url(#gold)"/>
+  <rect x="262" y="782" width="500" height="36" rx="18" fill="url(#goldH)"/>
+  <rect x="312" y="834" width="400" height="18" rx="9" fill="url(#goldH)" opacity="0.8"/>
+  <circle cx="508" cy="598" r="148" fill="url(#gold)" mask="url(#cres)"/>
+  <path d="M400,560 A118,118 0 0 0 470,700" fill="none" stroke="#FFF4D6" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+  <path transform="translate(600 512)" fill="url(#spark)" d="M0,-74 C7,-24 24,-7 74,0 C24,7 7,24 0,74 C-7,24 -24,7 -74,0 C-24,-7 -7,-24 0,-74 Z"/>
+  <path transform="translate(600 512) rotate(45)" fill="#FFF4D6" opacity="0.7" d="M0,-34 C4,-10 10,-4 34,0 C10,4 4,10 0,34 C-4,10 -10,4 -34,0 C-10,-4 -4,-10 0,-34 Z"/>
+</svg>

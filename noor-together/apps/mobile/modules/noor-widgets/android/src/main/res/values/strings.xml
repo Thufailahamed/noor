@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_our_pet">Our Pet</string>
+  <string name="widget_our_pet_description">Your shared companion. Pet, feed or play from here.</string>
+  <string name="widget_love_notes">Love Notes</string>
+  <string name="widget_love_notes_description">The latest note from your spouse. Hidden until you allow it.</string>
+  <string name="widget_love_canvas">Love Canvas</string>
+  <string name="widget_love_canvas_description">A drawing from your spouse. Tap to draw back.</string>
+  <string name="widget_together_since">Together Since</string>
+  <string name="widget_together_since_description">Years, months and days together.</string>
+  <string name="widget_thinking_of_you">Thinking of You</string>
+  <string name="widget_thinking_of_you_description">Send a hug, a flower or a smile in one tap.</string>
+  <string name="widget_prayer_times">Prayer Times</string>
+  <string name="widget_prayer_times_description">Next prayer and today\'s schedule. Works offline for three days.</string>
+  <string name="widget_our_tasks">Our Tasks</string>
+  <string name="widget_our_tasks_description">Today\'s shared tasks. Tick one off from here.</string>
+</resources>

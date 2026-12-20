@@ -100,6 +100,9 @@ This is a working summary, not legal advice. Read the current terms at
   suggested count and a hadith reference (`packages/lifestyle/src/adhkar.ts`). The wording was entered by
   hand from the cited collections and is **pending review by a qualified scholar**; the app says so on every
   adhkar screen. Nothing marks it reviewed yet.
+- Meanings in the other translation languages (`dua-meanings.json`) are machine translations of our English
+  meanings, shown when that translation edition is chosen. They are **not reviewed**: a native speaker and a
+  qualified scholar must check each language before release.
 - Event descriptions and fasting reasons (`events.ts`) cite their sources and carry the same review status.
 
 ## Prayer times, qibla and the Hijri calendar
@@ -145,5 +148,5 @@ Each link was opened on 2026-12-09; NOOR is not affiliated with them.
 
 ## Not yet in place
 
-Source approval workflow, scholar review tools, AI evaluation
-suite, rendering review.
+General content review, AI evaluation, and production rendering review. Immersive themes and
+reviewed topic mappings have a separate editorial workflow documented in [NOOR Immersive](IMMERSIVE.md).

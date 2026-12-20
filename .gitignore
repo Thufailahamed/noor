@@ -12,7 +12,14 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 expo-env.d.ts
-apps/mobile/ios/
-apps/mobile/android/
+apps/quran/mobile/ios/
+apps/quran/mobile/android/
 .DS_Store
 .translations/
+apps/quran/mobile/modules/*/android/build/
+apps/quran/mobile/modules/*/android/.gradle/
+noor-together/apps/mobile/ios/
+noor-together/apps/mobile/android/
+noor-together/apps/mobile/modules/*/android/build/
+noor-together/apps/mobile/modules/*/android/.gradle/
+.pnpm-store/

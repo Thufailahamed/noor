@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "source": "NOOR Together original in-house art (apps/mobile/assets)",
+ "assets": [
+  {
+   "name": "pet-snow-curious.png",
+   "bytes": 17535,
+   "sha256": "795650634372825b",
+   "size": [
+    223,
+    240
+   ]
+  },
+  {
+   "name": "pet-snow-playing.png",
+   "bytes": 17209,
+   "sha256": "33f85f68617a7965",
+   "size": [
+    227,
+    240
+   ]
+  },
+  {
+   "name": "pet-snow-garden.png",
+   "bytes": 17105,
+   "sha256": "85c6f1e670aa0c85",
+   "size": [
+    223,
+    240
+   ]
+  },
+  {
+   "name": "pet-snow-sitting.png",
+   "bytes": 16340,
+   "sha256": "643e97599ef099b3",
+   "size": [
+    205,
+    240
+   ]
+  },
+  {
+   "name": "pet-snow-resting.png",
+   "bytes": 15558,
+   "sha256": "b23a922849291145",
+   "size": [
+    206,
+    240
+   ]
+  },
+  {
+   "name": "pet-snow-sleeping.png",
+   "bytes": 14118,
+   "sha256": "c03e17bb998dc4dd",
+   "size": [
+    240,
+    192
+   ]
+  },
+  {
+   "name": "pet-snow-eating.png",
+   "bytes": 17582,
+   "sha256": "0d36b0eac547b3ad",
+   "size": [
+    240,
+    225
+   ]
+  },
+  {
+   "name": "pet-maple-curious.png",
+   "bytes": 19874,
+   "sha256": "02379e447a76df54",
+   "size": [
+    222,
+    240
+   ]
+  },
+  {
+   "name": "pet-maple-playing.png",
+   "bytes": 19329,
+   "sha256": "20940c9e9b75206d",
+   "size": [
+    228,
+    240
+   ]
+  },
+  {
+   "name": "pet-maple-garden.png",
+   "bytes": 19069,
+   "sha256": "11c53615ac1a937f",
+   "size": [
+    221,
+    240
+   ]
+  },
+  {
+   "name": "pet-maple-sitting.png",
+   "bytes": 19120,
+   "sha256": "2d9d755c6c37fb78",
+   "size": [
+    192,
+    240
+   ]
+  },
+  {
+   "name": "pet-maple-resting.png",
+   "bytes": 18746,
+   "sha256": "bb3621cf720672b2",
+   "size": [
+    191,
+    240
+   ]
+  },
+  {
+   "name": "pet-maple-sleeping.png",
+   "bytes": 18288,
+   "sha256": "cb0792448f01711e",
+   "size": [
+    240,
+    178
+   ]
+  },
+  {
+   "name": "pet-maple-eating.png",
+   "bytes": 22373,
+   "sha256": "6428795ce5c78d75",
+   "size": [
+    240,
+    220
+   ]
+  },
+  {
+   "name": "pet-mist-curious.png",
+   "bytes": 15952,
+   "sha256": "195321f406afd9f4",
+   "size": [
+    222,
+    240
+   ]
+  },
+  {
+   "name": "pet-mist-playing.png",
+   "bytes": 15637,
+   "sha256": "658e2251fe5f9d7b",
+   "size": [
+    228,
+    240
+   ]
+  },
+  {
+   "name": "pet-mist-garden.png",
+   "bytes": 15954,
+   "sha256": "411f80aa659b6268",
+   "size": [
+    226,
+    240
+   ]
+  },
+  {
+   "name": "pet-mist-sitting.png",
+   "bytes": 16963,
+   "sha256": "bb8b7a377b629f53",
+   "size": [
+    203,
+    240
+   ]
+  },
+  {
+   "name": "pet-mist-resting.png",
+   "bytes": 16637,
+   "sha256": "3cab58ee415b8ddf",
+   "size": [
+    203,
+    240
+   ]
+  },
+  {
+   "name": "pet-mist-sleeping.png",
+   "bytes": 15060,
+   "sha256": "089d3d12e7ad4e30",
+   "size": [
+    240,
+    181
+   ]
+  },
+  {
+   "name": "pet-mist-eating.png",
+   "bytes": 18867,
+   "sha256": "c1d1836e94f63a12",
+   "size": [
+    240,
+    219
+   ]
+  },
+  {
+   "name": "pet-honey-curious.png",
+   "bytes": 16647,
+   "sha256": "34e349e88c6341ed",
+   "size": [
+    240,
+    222
+   ]
+  },
+  {
+   "name": "pet-honey-playing.png",
+   "bytes": 17063,
+   "sha256": "304158c2244d46da",
+   "size": [
+    240,
+    227
+   ]
+  },
+  {
+   "name": "pet-honey-garden.png",
+   "bytes": 17715,
+   "sha256": "8f0144d0ea7335a9",
+   "size": [
+    240,
+    224
+   ]
+  },
+  {
+   "name": "pet-honey-sitting.png",
+   "bytes": 20308,
+   "sha256": "46ec68af41223685",
+   "size": [
+    240,
+    240
+   ]
+  },
+  {
+   "name": "pet-honey-resting.png",
+   "bytes": 19970,
+   "sha256": "7ed0f6dbce225f1e",
+   "size": [
+    240,
+    239
+   ]
+  },
+  {
+   "name": "pet-honey-sleeping.png",
+   "bytes": 15173,
+   "sha256": "12ecae64f2ef0fc9",
+   "size": [
+    240,
+    168
+   ]
+  },
+  {
+   "name": "pet-honey-eating.png",
+   "bytes": 18623,
+   "sha256": "81056f90ac3c12d7",
+   "size": [
+    240,
+    198
+   ]
+  },
+  {
+   "name": "env-nook.jpg",
+   "bytes": 53188,
+   "sha256": "5ba9a9aaf23780d2",
+   "size": [
+    720,
+    360
+   ]
+  },
+  {
+   "name": "env-terrace.jpg",
+   "bytes": 57310,
+   "sha256": "5932ceb98aa55778",
+   "size": [
+    720,
+    360
+   ]
+  }
+ ]
+}

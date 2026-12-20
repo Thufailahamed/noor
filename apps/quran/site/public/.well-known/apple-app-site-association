@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["8N24UFL9JY.app.alnoor.mobile"],
+        "components": [
+          { "/": "/ayah/*" },
+          { "/": "/surah/*" },
+          { "/": "/circles/join" }
+        ]
+      }
+    ]
+  }
+}

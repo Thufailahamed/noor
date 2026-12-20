@@ -1,0 +1,1 @@
+ALTER TABLE `immersive_theme_assets` ADD `silent_verified_at` integer;

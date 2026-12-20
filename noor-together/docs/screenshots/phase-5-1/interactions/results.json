@@ -1,0 +1,117 @@
+{
+  "build-together": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "build-together.webp"
+  },
+  "escape-room": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "escape-room.webp"
+  },
+  "treasure-hunt": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "treasure-hunt.webp"
+  },
+  "garden-together": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "garden-together.webp"
+  },
+  "match-together": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "match-together.webp"
+  },
+  "word-builder": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "word-builder.webp"
+  },
+  "cozy-bowling": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "cozy-bowling.webp"
+  },
+  "tic-tac-toe": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "tic-tac-toe.webp"
+  },
+  "cooking-together": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "cooking-together.webp"
+  },
+  "mini-golf": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "mini-golf.webp"
+  },
+  "connect-four": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "connect-four.webp"
+  },
+  "islamic-trivia": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "islamic-trivia.webp"
+  },
+  "daily-mini": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "daily-mini.webp"
+  },
+  "date-roulette": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "date-roulette.webp"
+  },
+  "puzzle": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "puzzle.webp"
+  },
+  "bingo": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "bingo.webp"
+  },
+  "word-association": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "word-association.webp"
+  },
+  "secret-message": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "secret-message.webp"
+  },
+  "guess-answer": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "guess-answer.webp"
+  },
+  "more-likely": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "more-likely.webp"
+  },
+  "cozy-cafe": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "cozy-cafe.webp"
+  },
+  "dream-home": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "dream-home.webp"
+  },
+  "our-story": {
+    "acceptedSequence": 1,
+    "device": "iPhone 17 Pro",
+    "screenshot": "our-story.webp"
+  }
+}

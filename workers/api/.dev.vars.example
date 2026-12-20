@@ -9,8 +9,6 @@ GOOGLE_REDIRECT_URI=http://localhost:8788/api/v1/auth/google/callback
 # Space separated. New apps: the scopes below. Older credentials: content
 # content.hadith.read and content.answers.read are optional: without them only Hadith and Q&A are unavailable.
 QF_SCOPE="content.quran.read content.audio.read content.sync.read content.tafsirs.read content.hadith.read content.answers.read"
-# AI Study. From https://platform.claude.com. Leave empty to keep AI Study unavailable.
-ANTHROPIC_API_KEY=
 
 # RevenueCat v2 server key with customer_information:subscriptions:read.
 REVENUECAT_API_KEY=

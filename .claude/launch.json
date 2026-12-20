@@ -41,11 +41,58 @@
         "wrangler",
         "dev",
         "--config",
-        "../../apps/site/wrangler.jsonc",
+        "../../apps/quran/site/wrangler.jsonc",
         "--port",
         "8790"
       ],
       "port": 8790
+    },
+    {
+      "name": "together-api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "noor-together/services/api/node_modules/wrangler/bin/wrangler.js",
+        "dev",
+        "--config",
+        "noor-together/services/api/wrangler.jsonc",
+        "--port",
+        "8791"
+      ],
+      "port": 8791
+    },
+    {
+      "name": "together-admin",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "noor-together/apps/admin/node_modules/next/dist/bin/next",
+        "dev",
+        "noor-together/apps/admin",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "together-metro",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "noor-together/apps/mobile/node_modules/expo/bin/cli",
+        "start",
+        "noor-together/apps/mobile",
+        "--port",
+        "8082"
+      ],
+      "port": 8082
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "apps/web/server.mjs"
+      ],
+      "port": 3030
     }
   ]
 }

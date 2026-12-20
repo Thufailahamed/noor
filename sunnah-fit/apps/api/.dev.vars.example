@@ -1,0 +1,41 @@
+# Optional server-only secrets for `wrangler dev`. Copy to `.dev.vars` if needed.
+# Local defaults live in wrangler.jsonc and require no paid secrets.
+# Never commit `.dev.vars` or paste real credentials into EXPO_PUBLIC_* variables.
+
+# Phase 3 — authentication (required in production; local falls back to a dev-only pepper)
+# Generate with: openssl rand -hex 32
+AUTH_SECRET=
+
+# Phase 3 — transactional email (Resend HTTP API). Local dev uses EMAIL_PROVIDER=dev.
+EMAIL_PROVIDER=dev
+EMAIL_PROVIDER_API_KEY=
+RESEND_API_KEY=
+EMAIL_FROM_ADDRESS=Sunnah Fit <no-reply@sunnahfit.example>
+
+# Phase 3 — Google Sign-In (see docs/development/GOOGLE_AUTH_SETUP.md)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_IOS_CLIENT_ID=
+GOOGLE_ANDROID_CLIENT_ID=
+GOOGLE_WEB_CLIENT_ID=
+
+# Phase 3 — Sign in with Apple (see docs/development/APPLE_AUTH_SETUP.md)
+APPLE_CLIENT_ID=
+APPLE_TEAM_ID=
+APPLE_KEY_ID=
+APPLE_PRIVATE_KEY=
+APPLE_BUNDLE_ID=
+
+# Future AI providers (mock provider is used by default)
+GEMINI_API_KEY=
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+AI_DEFAULT_PROVIDER=mock
+AI_DEFAULT_MODEL=mock-coach-v1
+
+# Future billing / integrations
+REVENUECAT_WEBHOOK_AUTH=
+REVENUECAT_API_KEY=
+POSTHOG_API_KEY=
+SENTRY_DSN=
+FCM_SERVER_KEY=

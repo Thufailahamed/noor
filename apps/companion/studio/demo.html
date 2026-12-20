@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu · NOOR Companion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ee;font:15px/1.5 system-ui;color:#183c32;display:grid;min-height:100svh;place-items:center;padding:20px}
+main{width:min(100%,500px)}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:600 46px Georgia;margin:0 0 12px}
+small{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;font-weight:bold}
+iframe{width:100%;aspect-ratio:1.1;display:block;border:none;border-radius:32px;box-shadow:0 18px 40px -16px #503d1940}
+section{margin:20px 0 12px}
+button,select{appearance:none;padding:11px 15px;background:#fffdf8;border:1px solid #ded9c9;border-radius:16px;cursor:pointer;font:inherit;font-weight:600;color:inherit;flex:1}
+button{background:#1a5847;color:white;border:0}
+button[aria-pressed=true]{background:#af722c}
+p{color:#53695f;min-height:45px}
+</style>
+<main>
+<header><h1>Lulu</h1><small>Noor Companion</small></header>
+<iframe title="Interactive 3D lamb"></iframe>
+<section>
+<select aria-label="Outfit" id="accessory"><option value="scarf">Jade scarf</option><option value="flower">Flower</option><option value="cap">Velvet cap</option><option value="none">Natural</option></select>
+<select aria-label="Place" id="environment"><option value="garden">Garden</option><option value="oasis">Oasis</option><option value="mountain">Mountain</option><option value="seaside">Seaside</option><option value="festival">Festive</option></select>
+<select aria-label="Light" id="phase"><option value="day">Day</option><option value="dusk">Sunset</option><option value="night">Night</option><option value="dawn">Dawn</option></select>
+</section>
+<footer><button data-play="waving">Wave</button><button data-play="celebrating">Hop</button><button data-play="stretching">Stretch</button><button id="rotate" aria-pressed="false">Rotate</button></footer>
+<p>Tap twice for a hop, stroke Lulu to help her settle, or try the lantern and journal. Turn on Rotate and drag to see her from every side.</p>
+</main>
+<script>
+const frame=document.querySelector('iframe')
+frame.srcdoc=SOURCE
+const player=frame.contentWindow
+frame.onload=()=>player.configure({journal:true})
+for(const el of document.querySelectorAll('select'))el.onchange=()=>player.configure({[el.id]:el.value})
+for(const el of document.querySelectorAll('[data-play]'))el.onclick=()=>player.react(el.dataset.play)
+const rotate=document.querySelector('#rotate')
+rotate.onclick=()=>{
+ const preview=rotate.getAttribute('aria-pressed')==='false'
+ rotate.setAttribute('aria-pressed',String(preview))
+ player.configure({preview})
+}
+</script>
+</html>

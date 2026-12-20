@@ -19,7 +19,7 @@
  * copies may only be built through Content Sync.
  */
 import { z } from 'zod';
-import { completeTimings, type Reciter, type RecitationSync, type SurahAudio } from './audio';
+import { completeTimings, verifiedWordTimings, type TimingRow, type Reciter, type RecitationSync, type SurahAudio } from './audio';
 import { ContentError, type Ayah, type AyahQuery, type Page, type QuranContentProvider, type Surah } from './provider';
 import {
   HADITH_PER_PAGE,
@@ -135,6 +135,7 @@ const timestampSchema = z.object({
   verse_key: z.string(),
   timestamp_from: z.number(),
   timestamp_to: z.number(),
+  segments: z.unknown().optional(),
 });
 
 const chapterAudioSchema = z.object({
@@ -165,6 +166,7 @@ const segmentRecord = z.object({
   verse_key: z.string().nullish(),
   timestamp_from: z.number(),
   timestamp_to: z.number(),
+  segments: z.unknown().optional(),
 });
 
 const surahInfoSchema = z.object({
@@ -393,9 +395,9 @@ export class QuranFoundationProvider implements QuranContentProvider {
       const t = timestampSchema.safeParse(row);
       if (!t.success) return [];
       const [chapter, ayah] = t.data.verse_key.split(':').map(Number);
-      return [{ ayah: chapter === surah ? ayah! : 0, from: t.data.timestamp_from, to: t.data.timestamp_to }];
+      return [{ ayah: chapter === surah ? ayah! : 0, from: t.data.timestamp_from, to: t.data.timestamp_to, segments: t.data.segments }];
     });
-    return { url: audio_file.audio_url, timings: completeTimings(surah, rows) };
+    return timedAudio(surah, audio_file.audio_url, rows);
   }
 
   async syncRecitation(reciter: number, syncToken?: string): Promise<RecitationSync> {
@@ -425,25 +427,25 @@ export class QuranFoundationProvider implements QuranContentProvider {
 
   private async recitationSnapshot(reciter: number): Promise<Record<string, SurahAudio>> {
     const { records } = await this.get(`/resources/snapshots/chapter_recitations/${reciter}`, {}, snapshotSchema);
-    const urls = new Map<number, string>();
-    const rows = new Map<number, { ayah: number; from: number; to: number }[]>();
+    const files = new Map<number, z.infer<typeof fileRecord>>();
+    const rows = new Map<number, TimingRow[]>();
     for (const record of records) {
       if (record.record_type === 'chapter_audio_file') {
         const file = fileRecord.safeParse(record);
         if (!file.success) throw new ContentError('invalid_response', 'Unexpected audio file record');
-        urls.set(file.data.chapter_id, file.data.audio_url);
+        files.set(file.data.chapter_id, file.data);
       } else if (record.record_type === 'audio_segment') {
         const s = segmentRecord.safeParse(record);
         // A bad timing row must not block downloads: its surah just ends up without complete timings.
         const ayah = s.success ? segmentAyah(s.data) : null;
         if (!s.success || ayah === null) continue;
         const list = rows.get(s.data.chapter_id) ?? [];
-        list.push({ ayah, from: s.data.timestamp_from, to: s.data.timestamp_to });
+        list.push({ ayah, from: s.data.timestamp_from, to: s.data.timestamp_to, segments: s.data.segments });
         rows.set(s.data.chapter_id, list);
       }
     }
     return Object.fromEntries(
-      [...urls].map(([surah, url]) => [String(surah), { url, timings: completeTimings(surah, rows.get(surah) ?? []) }]),
+      [...files].map(([surah, file]) => [String(surah), timedAudio(surah, file.audio_url, rows.get(surah) ?? [])]),
     );
   }
 
@@ -680,4 +682,10 @@ function toAyah(verse: z.infer<typeof verseSchema>): Ayah {
       text: t.text,
     })),
   };
+}
+
+function timedAudio(surah: number, url: string, rows: TimingRow[]): SurahAudio {
+  const timings = completeTimings(surah, rows);
+  const wordTimings = timings ? verifiedWordTimings(rows, timings) : undefined;
+  return { url, timings, ...(wordTimings && { wordTimings }) };
 }

@@ -1,0 +1,46 @@
+{
+  "name": "sunnah-fit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sunnah Fit by SynapX — AI-powered fitness, nutrition, wellness and lifestyle platform for Muslims worldwide.",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=@sunnahfit/api --filter=@sunnahfit/admin --filter=@sunnahfit/website",
+    "dev:mobile": "pnpm --filter @sunnahfit/mobile dev",
+    "dev:api": "pnpm --filter @sunnahfit/api dev",
+    "dev:admin": "pnpm --filter @sunnahfit/admin dev",
+    "dev:website": "pnpm --filter @sunnahfit/website dev",
+    "db:generate": "pnpm --filter @sunnahfit/database generate",
+    "db:migrate:local": "pnpm --filter @sunnahfit/api db:migrate:local",
+    "db:seed:local": "pnpm --filter @sunnahfit/api db:seed:local",
+    "db:reset:local": "pnpm --filter @sunnahfit/api db:reset:local",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "turbo run test",
+    "test:api": "pnpm --filter @sunnahfit/api test",
+    "build": "turbo run build",
+    "build:mobile": "pnpm --filter @sunnahfit/mobile build",
+    "build:api": "pnpm --filter @sunnahfit/api build",
+    "build:admin": "pnpm --filter @sunnahfit/admin build",
+    "build:website": "pnpm --filter @sunnahfit/website build",
+    "assets:generate": "node scripts/generate-brand-assets.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.34.5",
+    "turbo": "^2.11.17",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.74.0",
+    "vitest": "^4.1.0"
+  }
+}

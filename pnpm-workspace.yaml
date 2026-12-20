@@ -1,8 +1,13 @@
 packages:
-  - apps/*
+  - apps/web
+  - apps/quran/*
+  - apps/companion
   - workers/*
   - packages/*
   - database
+  - noor-together/apps/*
+  - noor-together/packages/*
+  - noor-together/services/*
 
 allowBuilds:
   esbuild: true

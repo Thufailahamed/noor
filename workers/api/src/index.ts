@@ -4,16 +4,17 @@ import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
 import type { AppEnv, Env } from './env';
 import { ApiError, clientIp, rateLimit } from './http';
-import { ai } from './routes/ai';
 import { auth } from './routes/auth';
 import { circlesRoute } from './routes/circles';
 import { events, pruneAnalytics } from './routes/events';
+import { immersiveEditor } from './routes/immersive-editor';
+import { immersive } from './routes/immersive';
 import { progress } from './routes/progress';
 import { quran } from './routes/quran';
 import { reader } from './routes/reader';
 import { subscriptions } from './routes/subscriptions';
 
-const app = new Hono<AppEnv>();
+export const app = new Hono<AppEnv>();
 
 app.use('*', async (c, next) => {
   c.set('requestId', c.req.header('cf-ray') ?? crypto.randomUUID());
@@ -66,10 +67,11 @@ app.get('/health', async (c) => {
   });
 });
 
-app.route('/api/v1/ai', ai);
 app.route('/api/v1/auth', auth);
 app.route('/api/v1/circles', circlesRoute);
 app.route('/api/v1/events', events);
+app.route('/api/v1/immersive', immersive);
+app.route('/api/v1/immersive/editor', immersiveEditor);
 app.route('/api/v1/progress', progress);
 app.route('/api/v1/quran', quran);
 app.route('/api/v1/reader', reader);

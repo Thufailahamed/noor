@@ -1,0 +1,11 @@
+{
+  "name": "@noor/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test test.mjs"
+  }
+}

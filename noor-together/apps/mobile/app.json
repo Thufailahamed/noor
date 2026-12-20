@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "NOOR Together",
+    "slug": "noor-together",
+    "scheme": "noortogether",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.noor.together",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "NOOR Together uses the microphone only when you choose to record a private voice letter or voice reflection."
+      },
+      "appleTeamId": "253GSYPTWX"
+    },
+    "android": {
+      "package": "app.noor.together",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "backgroundColor": "#34453B"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-apple-authentication",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "backgroundColor": "#34453B",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "NOOR Together uses the photo you choose for your profile.",
+          "cameraPermission": false,
+          "microphonePermission": "NOOR Together uses the microphone only when you choose to record a private voice letter or voice reflection."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "NOOR Together uses the microphone only when you choose to record a private voice letter or voice reflection."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#C5A476"
+        }
+      ],
+      "./plugins/with-noor-widgets"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

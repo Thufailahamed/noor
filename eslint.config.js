@@ -11,7 +11,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/next-env.d.ts',
       '**/worker-configuration.d.ts',
-      'apps/mobile/expo-env.d.ts',
+      'apps/quran/mobile/expo-env.d.ts',
     ],
   },
   js.configs.recommended,
@@ -21,6 +21,14 @@ export default tseslint.config(
     languageOptions: {
       globals: Object.fromEntries(
         ['AbortSignal', 'Buffer', 'URL', 'console', 'fetch', 'process', 'setTimeout'].map((name) => [name, 'readonly']),
+      ),
+    },
+  },
+  {
+    files: ['apps/quran/site/public/**/*.js'],
+    languageOptions: {
+      globals: Object.fromEntries(
+        ['IntersectionObserver', 'cancelAnimationFrame', 'document', 'performance', 'requestAnimationFrame', 'setTimeout', 'window'].map((name) => [name, 'readonly']),
       ),
     },
   },

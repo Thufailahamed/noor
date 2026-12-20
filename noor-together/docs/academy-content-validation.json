@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "phase": "10.2",
+  "generatedAt": "2026-12-19T12:36:15.374Z",
+  "valid": true,
+  "counts": {
+    "paths": 20,
+    "courses": 20,
+    "publishedCourses": 15,
+    "draftCourses": 5,
+    "authoredLessons": 170,
+    "lessons": 130,
+    "draftLessons": 40,
+    "sources": 9,
+    "scenarios": 26,
+    "dailyLessons": 40,
+    "programs": 18,
+    "worksheets": 23,
+    "skills": 15,
+    "stories": 20,
+    "publishedStories": 4,
+    "simulations": 12,
+    "workshops": 2,
+    "characters": 12,
+    "couples": 6,
+    "environments": 20
+  },
+  "errors": [],
+  "warnings": [
+    "when-messages-are-misunderstood: draft chapter has no nodes yet: ch2",
+    "two-different-families: draft chapter has no nodes yet: ch2",
+    "the-busy-week: draft chapter has no nodes yet: ch2",
+    "a-place-to-call-home: draft chapter has no nodes yet: ch2",
+    "the-long-distance-evening: draft chapter has no nodes yet: ch2",
+    "a-meaningful-apology: draft chapter has no nodes yet: ch2",
+    "supporting-a-dream: draft chapter has no nodes yet: ch2",
+    "becoming-parents: draft chapter has no nodes yet: ch2",
+    "the-family-gathering: draft chapter has no nodes yet: ch2",
+    "a-quiet-moment: draft chapter has no nodes yet: ch2",
+    "the-savings-goal: draft chapter has no nodes yet: ch2",
+    "a-new-beginning: draft chapter has no nodes yet: ch2",
+    "small-acts-of-kindness: draft chapter has no nodes yet: ch2",
+    "growing-together: draft chapter has no nodes yet: ch2",
+    "the-difficult-conversation: draft chapter has no nodes yet: ch2",
+    "a-lifetime-of-memories: draft chapter has no nodes yet: ch2"
+  ],
+  "sources": [
+    {
+      "id": "quran-30-21",
+      "type": "quran",
+      "reference": "Qur'an 30:21",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "quran-4-19",
+      "type": "quran",
+      "reference": "Qur'an 4:19",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "quran-4-21",
+      "type": "quran",
+      "reference": "Qur'an 4:21",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "quran-2-228",
+      "type": "quran",
+      "reference": "Qur'an 2:228",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "quran-42-38",
+      "type": "quran",
+      "reference": "Qur'an 42:38",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "quran-49-10",
+      "type": "quran",
+      "reference": "Qur'an 49:10",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "hadith-tirmidhi-kindness",
+      "type": "hadith",
+      "reference": "Paraphrase of the well-known narration that the best of people are those best to their families; numbering varies by edition — verify in a checked edition before quoting as a citation.",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "src-gottman-general",
+      "type": "professional",
+      "reference": "Organisation-level reference (no specific paper claimed)",
+      "reviewStatus": "verification_pending",
+      "lastVerified": null
+    },
+    {
+      "id": "src-original-editorial",
+      "type": "original",
+      "reference": "Original NOOR Together educational writing, editorially reviewed",
+      "reviewStatus": "editorial_approved",
+      "lastVerified": "2026-12-19"
+    }
+  ],
+  "courses": [
+    {
+      "key": "foundations-of-a-muslim-marriage",
+      "pathKey": "foundations",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 10
+    },
+    {
+      "key": "communicate-with-compassion",
+      "pathKey": "communication",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 10
+    },
+    {
+      "key": "navigating-disagreements",
+      "pathKey": "conflict",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 10
+    },
+    {
+      "key": "financial-harmony",
+      "pathKey": "financial-harmony",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 10
+    },
+    {
+      "key": "building-a-peaceful-home",
+      "pathKey": "peaceful-home",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 10
+    },
+    {
+      "key": "preparing-for-marriage",
+      "pathKey": "preparing",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "the-newlywed-journey",
+      "pathKey": "newlywed",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "emotional-intelligence-in-marriage",
+      "pathKey": "emotional-intelligence",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "love-affection-appreciation",
+      "pathKey": "appreciation",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "family-and-in-law-relationships",
+      "pathKey": "family-inlaws",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "preparing-for-parenthood",
+      "pathKey": "parenthood-prep",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "long-distance-marriage",
+      "pathKey": "long-distance",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "marriage-during-difficult-times",
+      "pathKey": "difficult-times",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "career-ambition-and-marriage",
+      "pathKey": "career-marriage",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "building-a-lifelong-marriage",
+      "pathKey": "lifelong",
+      "reviewStatus": "editorial_approved",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "islamic-rights-and-responsibilities",
+      "pathKey": "rights",
+      "reviewStatus": "draft",
+      "religiousReview": "verification_pending",
+      "professionalReview": "not_required",
+      "lessons": 8
+    },
+    {
+      "key": "marital-intimacy-and-wellbeing",
+      "pathKey": "intimacy-wellbeing",
+      "reviewStatus": "draft",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "islamic-parenting-academy",
+      "pathKey": "islamic-parenting",
+      "reviewStatus": "draft",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    },
+    {
+      "key": "growing-in-faith-together",
+      "pathKey": "faith-together",
+      "reviewStatus": "draft",
+      "religiousReview": "verification_pending",
+      "professionalReview": "not_required",
+      "lessons": 8
+    },
+    {
+      "key": "healthy-relationships-and-personal-safety",
+      "pathKey": "safety",
+      "reviewStatus": "draft",
+      "religiousReview": "verification_pending",
+      "professionalReview": "verification_pending",
+      "lessons": 8
+    }
+  ],
+  "paths": [
+    {
+      "key": "foundations",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "preparing",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "newlywed",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "communication",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "emotional-intelligence",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "conflict",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "appreciation",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "rights",
+      "status": "draft",
+      "sensitive": false
+    },
+    {
+      "key": "financial-harmony",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "peaceful-home",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "family-inlaws",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "intimacy-wellbeing",
+      "status": "draft",
+      "sensitive": true
+    },
+    {
+      "key": "parenthood-prep",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "islamic-parenting",
+      "status": "draft",
+      "sensitive": false
+    },
+    {
+      "key": "long-distance",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "difficult-times",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "faith-together",
+      "status": "draft",
+      "sensitive": false
+    },
+    {
+      "key": "career-marriage",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "lifelong",
+      "status": "published",
+      "sensitive": false
+    },
+    {
+      "key": "safety",
+      "status": "draft",
+      "sensitive": true
+    }
+  ],
+  "workspaces": [
+    {
+      "key": "our-shared-vision",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "steps": 8
+    },
+    {
+      "key": "money-conversation-reset",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "steps": 2
+    }
+  ],
+  "narratives": [
+    {
+      "key": "the-unspoken-expectation",
+      "kind": "story",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 16,
+      "reachableNodes": 16,
+      "totalChoices": 5,
+      "reachableChoices": 5,
+      "endings": [
+        "end"
+      ],
+      "paths": 4,
+      "maxDepth": 14
+    },
+    {
+      "key": "a-difficult-day",
+      "kind": "story",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 14,
+      "reachableNodes": 14,
+      "totalChoices": 5,
+      "reachableChoices": 5,
+      "endings": [
+        "end"
+      ],
+      "paths": 4,
+      "maxDepth": 12
+    },
+    {
+      "key": "the-unexpected-expense",
+      "kind": "story",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 14,
+      "reachableNodes": 14,
+      "totalChoices": 4,
+      "reachableChoices": 4,
+      "endings": [
+        "end"
+      ],
+      "paths": 4,
+      "maxDepth": 12
+    },
+    {
+      "key": "our-first-ramadan",
+      "kind": "story",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 14,
+      "reachableNodes": 14,
+      "totalChoices": 5,
+      "reachableChoices": 5,
+      "endings": [
+        "end"
+      ],
+      "paths": 2,
+      "maxDepth": 12
+    },
+    {
+      "key": "when-messages-are-misunderstood",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "two-different-families",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "the-busy-week",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "a-place-to-call-home",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "the-long-distance-evening",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "a-meaningful-apology",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "supporting-a-dream",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "becoming-parents",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "the-family-gathering",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "a-quiet-moment",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "the-savings-goal",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "a-new-beginning",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "small-acts-of-kindness",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "growing-together",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "the-difficult-conversation",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "a-lifetime-of-memories",
+      "kind": "story",
+      "status": "draft",
+      "reviewStatus": "draft",
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "draft chapter has no nodes yet: ch2"
+      ],
+      "totalNodes": 7,
+      "reachableNodes": 7,
+      "totalChoices": 2,
+      "reachableChoices": 2,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 6
+    },
+    {
+      "key": "sim-active-listening",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-appreciation",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-household",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-finances",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-boundaries",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-stressed-spouse",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-clarify",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-apology",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-career",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-routines",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-expectations",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    },
+    {
+      "key": "sim-difficult-conversation",
+      "kind": "simulation",
+      "status": "published",
+      "reviewStatus": "editorial_approved",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "totalNodes": 9,
+      "reachableNodes": 9,
+      "totalChoices": 3,
+      "reachableChoices": 3,
+      "endings": [
+        "end"
+      ],
+      "paths": 1,
+      "maxDepth": 7
+    }
+  ]
+}

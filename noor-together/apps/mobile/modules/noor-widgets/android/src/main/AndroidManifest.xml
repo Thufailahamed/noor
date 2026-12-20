@@ -1,0 +1,36 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application>
+    <activity android:name="app.noor.together.widgets.WidgetConfigureActivity" android:exported="true" android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.NoActionBar" android:excludeFromRecents="true">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+    </activity>
+    <receiver android:name="app.noor.together.widgets.PetReceiver" android:exported="false" android:label="@string/widget_our_pet">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_our_pet" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.NotesReceiver" android:exported="false" android:label="@string/widget_love_notes">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_love_notes" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.CanvasReceiver" android:exported="false" android:label="@string/widget_love_canvas">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_love_canvas" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.SinceReceiver" android:exported="false" android:label="@string/widget_together_since">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_together_since" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.AffectionReceiver" android:exported="false" android:label="@string/widget_thinking_of_you">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_thinking_of_you" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.PrayerReceiver" android:exported="false" android:label="@string/widget_prayer_times">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prayer_times" />
+    </receiver>
+    <receiver android:name="app.noor.together.widgets.TasksReceiver" android:exported="false" android:label="@string/widget_our_tasks">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_our_tasks" />
+    </receiver>
+  </application>
+</manifest>

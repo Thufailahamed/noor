@@ -1,7 +1,20 @@
 # Development status
 
-Last updated 2026-12-09. A feature counts as complete only with UI, backend where needed, persistence,
-permissions, error states and passing tests.
+Last updated 2026-12-17. A feature counts as complete only with UI, backend where needed, persistence,
+permissions, error states and passing tests. Store submission steps and owner inputs are in
+[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+## December 17, 2026 changes
+
+- **Islamic habit tracking** is built in `apps/quran/mobile`: 150+ title-only suggestions across 16 categories, custom
+  habits, daily/weekly/monthly schedules, target counts, local reminders, 30-day history, consistency and
+  streaks. Stored on device in the existing SQLite-backed store, synced through the account progress endpoint
+  (`habit` and `habitdays` record kinds; tested merge/validation), reachable from Journey, Home and the Habits
+  screens. Library titles await qualified scholar review and are labelled in-app.
+- **Account data export** screen action: signed-in users share a JSON copy of their server data from Account.
+- **Release configuration**: version 1.0.0, iOS build 1 / Android version code 1, iOS encryption exemption flag,
+  conditional Android upload-keystore signing, and `SYSTEM_ALERT_WINDOW` removed from the release manifest.
+- Habits tests raise the mobile suite to 83 tests (12 files); workspace typecheck, lint and tests pass.
 
 ## Verified
 
@@ -116,7 +129,7 @@ the Arabic layout of these screens.
 | Area | State |
 | --- | --- |
 | API: auth, sessions, export, deletion | Built and tested. No email verification or reset. |
-| Accounts and sync | Mobile sign up, sign in, sign out and deletion. Syncs bookmarks, the last reading position, reflections (as notes) and progress: Hifz, khatam plans, daily activity (so streaks survive a new phone), ayahs read, fasts, milestones and goals; tokens are in the Keychain or Keystore. Progress sync is a three-way merge in `apps/mobile/src/progress-sync.ts` (a change beats a deletion, khatam marks are combined, a day's counts take the larger of each device's, so two devices reading on the same day count the higher, not the sum) over `GET`/`POST /api/v1/progress`, which refuses stale writes. Merge logic and API tested; deployed to production 2026-12-09 (routes answer and require sign-in). The app's network side has not been run in the simulator or with a signed-in account against production. Downloads, reader and prayer settings are not synced. No data export screen. Checked against a local API only; reflection sync is covered by planner tests, not yet run against an API. |
+| Accounts and sync | Mobile sign up, sign in, sign out and deletion. Syncs bookmarks, the last reading position, reflections (as notes) and progress: Hifz, khatam plans, daily activity (so streaks survive a new phone), ayahs read, fasts, milestones and goals; tokens are in the Keychain or Keystore. Progress sync is a three-way merge in `apps/quran/mobile/src/progress-sync.ts` (a change beats a deletion, khatam marks are combined, a day's counts take the larger of each device's, so two devices reading on the same day count the higher, not the sum) over `GET`/`POST /api/v1/progress`, which refuses stale writes. Merge logic and API tested; deployed to production 2026-12-09 (routes answer and require sign-in). The app's network side has not been run in the simulator or with a signed-in account against production. Downloads, reader and prayer settings are not synced. No data export screen. Checked against a local API only; reflection sync is covered by planner tests, not yet run against an API. |
 | API: bookmarks, collections, notes, position, history | Built and tested. Mobile syncs bookmarks, position and notes (reflections). |
 | API: entitlements and quotas | Built and tested. AI explanations consume quota. |
 | API: purchases | Not built (`501`). |
@@ -165,6 +178,29 @@ Not checked: the word-by-word and Indo-Pak routes against Quran Foundation (fiel
 `words=true`, `word_fields=text_uthmani`, `fields=text_indopak`), Indo-Pak rendering in Amiri Quran, the mushaf
 on Android, tablets and landscape on a device, and Arabic layout of the new screens. A qualified reviewer must
 check the mushaf pages and the Indo-Pak text with the rest of the Quran rendering below.
+
+## NOOR Wave, Phase 1 (2026-12-20)
+
+Added: a sixth tab, Wave, with the preview globe, 25 waves, private sessions, the reader link, seasons, a private journey,
+settings and seven globe themes. Dua Ripples, Lantern Circles and premium themes are previews that say what does not work
+yet. Everything stays on the device; there is no Wave server. See [wave/README.md](wave/README.md).
+
+| Check | Result |
+| --- | --- |
+| Typecheck and lint | Pass |
+| Unit tests | 136 pass in 13 files (83 existed before, all still pass) |
+| Production JavaScript export, iOS and Android | Pass. Sample data absent, also with its switch left on |
+| Bundle size | iOS 9.32 to 9.56 MB, Android 9.32 to 9.56 MB (+2.6%); assets 27.4 to 31.1 MB, mostly the 3.1 MB globe clip |
+| iPhone 17 Pro simulator, development build | Opened the five earlier tabs, both readers and the Wave screens listed in wave/README.md, except circle pages of a saved circle. Session start, pause, restore after the app was killed, screen-free and end; globe drag, centre and full view; parts of it in Arabic and at a large accessibility text size |
+
+Not checked: Android in any form, a physical device, native release builds, VoiceOver and TalkBack by ear, delivery of Wave
+notifications, reduced motion on screen, the app running with Wave switched off (only its logic and its export), the
+Friday Al-Kahf invitation on screen, frame rate, battery and startup time.
+
+Found during the check: `expo-sqlite` saves can land out of order on iOS, which lost a session that had just begun.
+Wave now orders its saves (`src/wave/storage.ts`). The older stores that use the same storage directly do not.
+
+Before release: the review in [wave/RELIGIOUS_REVIEW.md](wave/RELIGIOUS_REVIEW.md). No Wave wording has been reviewed.
 
 ## Release blocker
 

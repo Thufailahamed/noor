@@ -1,0 +1,20 @@
+{
+  "name": "@noor-together/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noor-together/academy": "workspace:*",
+    "@noor-together/types": "workspace:*",
+    "@noor-together/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

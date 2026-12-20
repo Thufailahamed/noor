@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["NoorStudioModule"] },
+  "android": { "modules": ["app.noor.studio.NoorStudioModule"] }
+}

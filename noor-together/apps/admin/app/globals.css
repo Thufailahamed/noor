@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+/* Mirrors packages/design-tokens. */
+@theme {
+  --color-cream: #f4efe6;
+  --color-surface: #fffdf9;
+  --color-forest: #34453b;
+  --color-charcoal: #292e2b;
+  --color-sage: #dde6dd;
+  --color-rose: #f3e0de;
+  --color-muted: #5e6660;
+  --color-line: #ded5c5;
+  --color-danger: #9c3b33;
+}
+body { background: var(--color-cream); color: var(--color-charcoal); }
+:focus-visible { outline: 3px solid #75592c; outline-offset: 2px; }

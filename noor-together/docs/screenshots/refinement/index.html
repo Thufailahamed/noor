@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NOOR Together • Simulator review</title>
+<style>body{margin:0 auto;max-width:1770px;background:#f7f8fa;color:#19243e;font:16px system-ui;padding:24px}h1{font:40px Georgia;margin:10px 0}nav{position:sticky;top:0;padding:12px 0;background:#f7f8fa;display:flex;gap:10px;overflow:auto}button,select{font:inherit;background:white;color:#203050;border:1px solid #ced4dd;padding:10px 14px;border-radius:12px;white-space:nowrap}button[aria-pressed=true]{background:#304bc4;color:white}main{display:flex;gap:18px;flex-wrap:wrap}figure{margin:0;flex:1 1 285px;max-width:402px}img{width:100%;border-radius:22px}figcaption{margin:10px 0;font-weight:600}</style>
+<h1>NOOR Together</h1><p>iPhone 17 Pro · Development build · Select a screen and open any capture at full resolution.</p>
+<nav><select aria-label="Screen"><option value="home">Home</option><option value="connect">Connect</option><option value="play">Play</option><option value="journey">Journey</option><option value="profile">Profile</option><option value="home-store">Furniture</option><option value="deen-overview">Our Deen</option><option value="memories-overview">Memories</option><option value="future-goals">Shared goals</option><option value="future-calendar">Calendar</option><option value="store-premium">Plus</option><option value="settings-appearance">Appearance</option></select><button aria-pressed="true">Four themes</button><button aria-pressed="false">Before and after</button></nav>
+<main></main><script>
+const titles={"home":"Home","connect":"Connect","play":"Play","journey":"Journey","profile":"Profile","home-store":"Furniture","deen-overview":"Our Deen","memories-overview":"Memories","future-goals":"Shared goals","future-calendar":"Calendar","store-premium":"Plus","settings-appearance":"Appearance"},themes={"ocean-light":"Azure Blue • Light","ocean-dark":"Azure Blue • Dark","rose-light":"Blossom Pink • Light","rose-dark":"Blossom Pink • Dark"},select=document.querySelector('select'),buttons=document.querySelectorAll('button')
+function render(compare){
+const name=select.value;
+buttons[1].disabled=Object.keys(titles).indexOf(name)>4
+compare=compare&&!buttons[1].disabled
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(compare))))
+document.querySelector('main').innerHTML=Object.entries(compare?{before:'Before','ocean-light':'After'}:themes).map(([key,label])=>{const file=key+'-'+name+'.webp';return '<figure><figcaption>'+label+'</figcaption><a href="'+file+'"><img alt="'+titles[name]+' '+label+'" src="'+file+'"></a></figure>'}).join('')
+}
+select.onchange=()=>render(buttons[1].getAttribute('aria-pressed')==='true')
+buttons.forEach((b,i)=>b.onclick=()=>render(Boolean(i)))
+render(false)
+</script></html>

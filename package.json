@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.21.0",
   "engines": { "node": ">=22" },
   "scripts": {
+    "dev:web": "node --watch apps/web/server.mjs",
     "dev": "pnpm --parallel --filter @noor/api --filter @noor/admin run dev",
     "dev:api": "pnpm --filter @noor/api run dev",
     "dev:admin": "pnpm --filter @noor/admin run dev",

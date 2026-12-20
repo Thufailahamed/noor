@@ -1,0 +1,8 @@
+/ios/
+/android/
+dist/
+studio/preview.html
+studio/raw.glb
+
+/modules/*/android/build/
+/modules/*/android/.gradle/

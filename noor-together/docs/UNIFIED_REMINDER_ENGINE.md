@@ -1,0 +1,9 @@
+# Unified Reminder Engine
+
+- Single `life_reminders` table covering calendar, task, household, shopping, meal, bill, savings, maintenance, document, travel, date, family and review categories. Supports one-time and recurring (daily/weekly/monthly/yearly with interval/count/until), time zone, snooze, pause/resume, dismiss, complete, cancellation and version.
+- Preferences: `life_reminder_preferences` per user/category with enabled flag and optional quiet hours; falls back to existing user `quiet_start`/`quiet_end` settings.
+- Delivery: hourly Cloudflare Cron Trigger invokes `sendLifeReminders` (no per-user always-on processes). It batches up to 250 due reminders, respects active couple membership and active owner membership, skips disabled categories (pauses after skipping), and defers during quiet hours to the end of the quiet window instead of sending or dropping.
+- Duplicate prevention: `life_reminder_deliveries UNIQUE(reminder_id, user_id, scheduled_for)` claimed with `INSERT OR IGNORE` and `changes` check; overlapping cron invocations cannot send twice. One-time reminders become completed; recurring reminders advance to the next local wall-clock occurrence across DST. Quiet-hours deferral writes a skipped_quiet log and reschedules.
+- Notifications use neutral category `life_reminder` lock-screen text (“A gentle reminder”) and route to `/future/reminders`.
+- Daily housekeeping cron calls `ensureLifeSystemReminders` for document renewal and maintenance due items, idempotent by source type/id.
+- Limits: delivery recovery is at-least-once for the in-app notification row but deduplicated by the delivery ledger; push depends on existing Expo configuration; snooze is fixed/relative at API; no mobile local notification scheduling implementation beyond server delivery in this pass.

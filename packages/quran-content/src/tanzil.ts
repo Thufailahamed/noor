@@ -118,3 +118,9 @@ export const QURAN_FONT = {
   version: '1.003',
   sha256: 'e2a47644762d16bdfb6d33e0d8db8c6ff30beae84150ef5a705316bbd829455c',
 } as const;
+
+/** Alternative Naskh face for Immersive, SIL OFL 1.1, full bundled Tanzil glyph coverage. */
+export const IMMERSIVE_NASKH_FONT = {
+  family: 'NoorNotoNaskh',
+  sha256: '67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f',
+} as const;

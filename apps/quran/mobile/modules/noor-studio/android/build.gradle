@@ -1,0 +1,16 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.noor'
+version = '0.1.0'
+
+android {
+  namespace 'app.noor.studio'
+}
+
+dependencies {
+  // Match expo-audio and expo-video in this SDK.
+  implementation 'androidx.media3:media3-transformer:1.9.1'
+}

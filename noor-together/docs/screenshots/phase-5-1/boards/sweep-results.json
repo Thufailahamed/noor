@@ -1,0 +1,136 @@
+[
+  {
+    "game": "know-me",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "would-you-rather",
+    "status": "existing invited skipped"
+  },
+  {
+    "game": "more-likely",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "guess-answer",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "islamic-trivia",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "memory-match",
+    "status": "captured active board",
+    "created": false
+  },
+  {
+    "game": "drawing",
+    "status": "captured active board",
+    "created": false
+  },
+  {
+    "game": "dream-home",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "date-roulette",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "our-story",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "secret-message",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "bingo",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "word-association",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "puzzle",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "daily-mini",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "connect-four",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "mini-golf",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "cooking-together",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "tic-tac-toe",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "cozy-bowling",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "word-builder",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "match-together",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "garden-together",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "treasure-hunt",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "escape-room",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "cozy-cafe",
+    "status": "captured active board",
+    "created": true
+  },
+  {
+    "game": "build-together",
+    "status": "captured active board",
+    "created": true
+  }
+]

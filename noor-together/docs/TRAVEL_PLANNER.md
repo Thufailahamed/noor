@@ -1,0 +1,9 @@
+# Travel Planner
+
+- Trips: title, destination, start/end dates, travelers labels, estimated budget/currency, transport/accommodation notes, cover art, emergency contacts (trip-member visible), notes, status (`planning`, `confirmed_by_user`, `completed`, `cancelled`), private/shared visibility. App never claims a reservation was made and never books anything.
+- Members: owner accepted; shared trip invites spouse (activity + neutral notification), spouse accepts/declines. Private trips owner-only.
+- Itinerary (`trip_itinerary_items`): day date, start/end time, title, description, location, activity type, transport notes, duration, estimated cost/currency, meal plan, reservation reference link, attachments JSON, calendar event link, position. Reorder endpoint updates positions within a day; optional `addToCalendar` creates a shared/private calendar event consistent with trip visibility.
+- Packing lists: 7 seeded templates (weekend, international, beach, family, Umrah, Hajj, business) with editable item categories/quantities/notes; create shared or individual lists from template or custom; individual lists filtered server-side to their owner; item pack/unpack records packer/time.
+- Reservation references are user-entered strings, visible only to authorized trip viewers; saved places and emergency contacts are user-entered; no maps/geocoding provider is used.
+- Budget: estimated category lines (`trip_budget_items`) plus actual spend calculated only from explicitly shared transactions linked via `trip_expense_links` in the trip currency. Private expenses linked by one spouse are never included in the shared trip total. API returns budget summary; mobile shows estimated vs actual shared.
+- Limits: PDF/CSV trip export not built, no currency conversion in trip actual totals (different-currency linked expenses excluded), no map tiles or geocoding, no offline itinerary cache specifically (general screen cache only).

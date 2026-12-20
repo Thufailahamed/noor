@@ -1,0 +1,43 @@
+{
+  "name": "@noor-together/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "wrangler deploy --dry-run --outdir dist --env=\"\"",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:seed:local": "wrangler d1 execute DB --local --file ../../database/seeds/reference.sql && wrangler d1 execute DB --local --file ../../database/seeds/questions.sql && wrangler d1 execute DB --local --file ../../database/seeds/connection_content.sql && wrangler d1 execute DB --local --file ../../database/seeds/phase41_content.sql && wrangler d1 execute DB --local --file ../../database/seeds/deen_content.sql && wrangler d1 execute DB --local --file ../../database/seeds/deen_v2_content.sql && wrangler d1 execute DB --local --file ../../database/seeds/memories.sql && wrangler d1 execute DB --local --file ../../database/seeds/creative_studio.sql && wrangler d1 execute DB --local --file ../../database/seeds/our_life.sql && wrangler d1 execute DB --local --file ../../database/seeds/intelligent_life.sql && wrangler d1 execute DB --local --file ../../database/seeds/academy_content.sql && wrangler d1 execute DB --local --file ../../database/seeds/immersive_content.sql",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production"
+  },
+  "dependencies": {
+    "@noor-together/academy": "workspace:*",
+    "@noor-together/background-jobs": "workspace:*",
+    "@noor-together/game-engine": "workspace:*",
+    "@noor-together/notifications": "workspace:*",
+    "@noor-together/realtime": "workspace:*",
+    "@noor-together/shared-utils": "workspace:*",
+    "@noor-together/types": "workspace:*",
+    "@noor-together/validation": "workspace:*",
+    "@noor-together/widgets": "workspace:*",
+    "hono": "^4.13.0",
+    "zod": "^4.6.7",
+    "@noor-together/deen": "workspace:*",
+    "@noor-together/creative": "workspace:*",
+    "@noor-together/memories": "workspace:*",
+    "@noor-together/life": "workspace:*",
+    "@noor/lifestyle": "workspace:*",
+    "@noor/quran-content": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "~1.10.4",
+    "@cloudflare/workers-types": "~5.20261203.1",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.171.0"
+  }
+}

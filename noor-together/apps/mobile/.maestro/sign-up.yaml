@@ -1,0 +1,32 @@
+# New account through onboarding, creating a couple space and an invitation code.
+# Needs the local API running and a fresh EMAIL each time:
+#   maestro test -e EMAIL=e2e1@example.test -e PASSWORD='a throwaway test passphrase' .maestro/sign-up.yaml
+appId: app.noor.together
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- tapOn: "Get started"
+- tapOn: "Skip for now"
+- tapOn: "Display name"
+- inputText: "Test Person"
+- tapOn: "Email"
+- inputText: ${EMAIL}
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn: "Create account"
+- assertVisible: "Check your email"
+- tapOn: "Skip for now"
+- assertVisible: "About you"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- tapOn: "Create our space"
+- tapOn: "Create invitation"
+- assertVisible: "Waiting for your spouse to enter the code."
+- tapOn: "Invite later"
+- tapOn: "Not now"
+- tapOn: "Continue"
+- tapOn: "Enter"
+- assertVisible: "Home"

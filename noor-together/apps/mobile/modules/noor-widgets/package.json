@@ -1,0 +1,10 @@
+{
+  "name": "noor-widgets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bridge between NOOR Together and its native WidgetKit / Glance widgets",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "author": "NOOR Together",
+  "homepage": "https://noor.app"
+}

@@ -1,6 +1,6 @@
 # NOOR
 
-Your Intelligent Quran Companion. This repository holds the mobile app, admin app and Cloudflare API.
+Your Intelligent Quran Companion. This repository holds the Quran app (`apps/quran`), the companion app (`apps/companion`) and the shared API, packages and database.
 
 **Status:** early foundation. It is not ready for users. See [docs/DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md).
 
@@ -8,8 +8,10 @@ Your Intelligent Quran Companion. This repository holds the mobile app, admin ap
 
 | Path | Contents |
 | --- | --- |
-| `apps/mobile` | Expo (React Native) app |
-| `apps/admin` | Next.js admin app (status page only) |
+| `apps/quran/mobile` | Expo (React Native) app |
+| `apps/quran/admin` | Next.js admin app (status page only) |
+| `apps/quran/site` | Marketing site |
+| `apps/companion` | NOOR Companion Expo app |
 | `workers/api` | Hono API on Cloudflare Workers |
 | `packages/quran-content` | Content provider interface and Quran Foundation adapter |
 | `packages/validation` | Request schemas shared by clients and API |
@@ -52,7 +54,7 @@ pnpm translations:publish --local
 ```
 
 Mobile app (Arabic reading works with no server; to download translations, copy
-`apps/mobile/.env.example` to `apps/mobile/.env`):
+`apps/quran/mobile/.env.example` to `apps/quran/mobile/.env`):
 
 ```bash
 pnpm dev:mobile
@@ -68,4 +70,5 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 [Plan](docs/IMPLEMENTATION_PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Database](docs/DATABASE_SCHEMA.md) · [API](docs/API_DOCUMENTATION.md) · [Security](docs/SECURITY.md) ·
-[Deployment](docs/DEPLOYMENT.md) · [Content governance](docs/CONTENT_GOVERNANCE.md)
+[Deployment](docs/DEPLOYMENT.md) · [Content governance](docs/CONTENT_GOVERNANCE.md) ·
+[NOOR Wave](docs/wave/README.md)

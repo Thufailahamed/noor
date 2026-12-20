@@ -17,8 +17,8 @@ export interface Env {
   QF_CLIENT_ID?: string;
   QF_CLIENT_SECRET?: string;
   QF_SCOPE?: string;
-  /** Without it, AI Study answers 503. */
-  ANTHROPIC_API_KEY?: string;
+  IMMERSIVE_EDITOR_IDS?: string;
+  IMMERSIVE_REVIEWER_IDS?: string;
   REVENUECAT_API_KEY?: string;
   REVENUECAT_PROJECT_ID?: string;
   REVENUECAT_PRODUCTS?: string;

@@ -9,8 +9,8 @@ INSERT INTO subscription_plans (id, tier, name, billing_period, reference_price_
   ('free', 'free', 'Free', 'none', 0, 1),
   ('plus_month', 'plus', 'NOOR Plus', 'month', 399, 1),
   ('plus_year', 'plus', 'NOOR Plus', 'year', 2999, 1),
-  ('premium_month', 'premium', 'NOOR Premium', 'month', 799, 1),
-  ('premium_year', 'premium', 'NOOR Premium', 'year', 5999, 1),
+  ('premium_month', 'premium', 'NOOR Premium', 'month', 299, 1),
+  ('premium_year', 'premium', 'NOOR Premium', 'year', 2999, 1),
   ('family_month', 'family', 'NOOR Family', 'month', 1299, 1),
   ('family_year', 'family', 'NOOR Family', 'year', 9999, 1)
 ON CONFLICT (id) DO NOTHING;

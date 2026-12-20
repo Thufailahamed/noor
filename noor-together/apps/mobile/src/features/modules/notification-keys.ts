@@ -1,0 +1,1 @@
+export const categories = ['invitation', 'daily_question', 'partner_answer', 'love_note', 'mood', 'game_invite', 'game_turn', 'anniversary', 'goal', 'calendar', 'memory', 'home', 'deen', 'subscription', 'account'] as const;

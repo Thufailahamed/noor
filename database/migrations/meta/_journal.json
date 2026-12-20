@@ -43,6 +43,34 @@
       "when": 1796828516530,
       "tag": "0005_google_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797321069844,
+      "tag": "0006_immersive_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797322302673,
+      "tag": "0007_immersive_silent_loops",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797330661026,
+      "tag": "0008_immersive_studio_rights",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797331755173,
+      "tag": "0009_immersive_preferences",
+      "breakpoints": true
     }
   ]
 }

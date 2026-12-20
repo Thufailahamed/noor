@@ -131,6 +131,11 @@ export const ANALYTICS_EVENTS = [
   'circle_juz_completed',
   'ramadan_checked_in',
   'share_card_shared',
+  'immersive_opened',
+  'immersive_theme_applied',
+  'immersive_journey_started',
+  'immersive_journey_completed',
+  'immersive_theme_downloaded',
 ] as const;
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
 
@@ -178,7 +183,7 @@ export const analyticsBatchSchema = z
 export type AnalyticsEvent = z.infer<typeof analyticsEventSchema>;
 export type AnalyticsBatch = z.infer<typeof analyticsBatchSchema>;
 
-export const PROGRESS_KINDS = ['hifz', 'plan', 'day', 'read', 'fast', 'milestone', 'goals'] as const;
+export const PROGRESS_KINDS = ['hifz', 'plan', 'day', 'read', 'fast', 'milestone', 'goals', 'habit', 'habitdays'] as const;
 export type ProgressKind = (typeof PROGRESS_KINDS)[number];
 
 /** Largest stored value, as JSON. A khatam plan's read marks are about 1.6 KB. */

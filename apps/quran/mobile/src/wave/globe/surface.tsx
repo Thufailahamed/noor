@@ -1,0 +1,164 @@
+import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
+import { totalMemory } from 'expo-device';
+import { useEffect, useRef } from 'react';
+import { StyleSheet } from 'react-native';
+import type { Camera } from './camera';
+import type { GlobeRendererProps } from './contract';
+import type { RenderingPreferences } from '../types';
+import { choose, Monitor, type Tier } from './quality';
+import { createScene } from './scene';
+import { loadMaps } from './assets';
+import type { Cluster } from './layers';
+export interface SurfaceProps extends GlobeRendererProps {
+  viewport?: { width: number; height: number };
+  control: Camera;
+  prefs: RenderingPreferences;
+  reduced: boolean;
+  power: boolean;
+  cap: Tier;
+  update: (groups: Cluster[]) => void;
+  downgrade: (tier: Tier) => void;
+  debug?: { utc?: number; mesh?: Tier; stats: (s: string) => void };
+}
+export default function Surface(props: SurfaceProps) {
+  const current = useRef(props);
+  current.current = props;
+  const stop = useRef<() => void>(() => {});
+  const transitionEnd = useRef(0);
+  const wake = useRef<() => void>(() => {});
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    const timer = setTimeout(() => {
+      if (!ready.current) current.current.onFail?.();
+    }, 15000);
+
+    return () => {
+      live.current = false;
+      clearTimeout(timer);
+      stop.current();
+    };
+  }, []);
+  const ready = useRef(false);
+  useEffect(() => {
+    transitionEnd.current = performance.now() + 850;
+    wake.current();
+  }, [props.theme, props.prefs, props.data, props.reduced, props.debug]);
+  async function init(gl: ExpoWebGLRenderingContext) {
+    if (!live.current) return;
+    stop.current();
+    let dead = false,
+      raf = 0,
+      timer: ReturnType<typeof setTimeout> | undefined,
+      scene: ReturnType<typeof createScene> | undefined;
+    stop.current = () => {
+      dead = true;
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      scene?.release();
+      scene = undefined;
+    };
+    const start = performance.now(),
+      p = current.current;
+    const fail = (e: unknown) => {
+      if (dead) return;
+      if (__DEV__) console.warn('Wave GPU', String(e));
+      stop.current();
+      p.onFail?.(String(e));
+    };
+    try {
+      const max = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      if (max < 1024) throw Error('texture size');
+      const tier = Math.min(p.cap, choose(p.quality, totalMemory, gl.drawingBufferWidth, max, p.power)) as Tier;
+      const hd = max >= 8192 && !!totalMemory && totalMemory > 7e9 && p.quality === 'high';
+      const { images, original } = await loadMaps(tier, hd);
+      if (dead) return;
+      const loaded = performance.now();
+      scene = createScene(gl, images, tier, original);
+      const monitor = new Monitor();
+      let last = 0,
+        info = 0,
+        check = 0,
+        first = 0,
+        dirty = true;
+      function request() {
+        clearTimeout(timer);
+        if (!dead && !raf) raf = requestAnimationFrame(frame);
+      }
+      wake.current = () => {
+        dirty = true;
+        request();
+      };
+      function frame() {
+        raf = 0;
+        if (dead || !scene) return;
+        try {
+          const now = performance.now(),
+            ms = now - last;
+          const { control: c, reduced, prefs, rotating, power, debug, update } = current.current;
+          const active = c.touching || !!c.target || Math.abs(c.vx) + Math.abs(c.vy) > 0.15;
+          const fps = active ? [30, 60, 60][tier]! : power ? 2 : current.current.data ? 30 : tier === 0 ? 8 : 15;
+          if (!dirty && ms < 1000 / fps - 2) {
+            raf = requestAnimationFrame(frame);
+            return;
+          }
+          c.step(Math.min(0.08, ms / 1000), reduced, rotating ? (prefs.rotationSpeed ?? 0.65) : 0);
+          const groups = scene.draw({
+            camera: c.view,
+            prefs,
+            theme: current.current.theme,
+            size: p.size,
+            viewport: p.viewport,
+            utc: debug?.utc ?? Date.now(),
+            reduced,
+            data: current.current.data,
+            mesh: debug?.mesh,
+          });
+          if (now - check > 2000 || !first) {
+            check = now;
+            if (gl.isContextLost() || gl.getError()) throw Error('draw failed');
+          }
+          gl.endFrameEXP();
+          if (!first) {
+            first = performance.now() - start;
+            ready.current = true;
+            p.onReady?.();
+          }
+          if (now - info > 65 || dirty) {
+            update(groups);
+            info = now;
+            if (__DEV__ && debug)
+              debug.stats(
+                `${c.view.latitude.toFixed(2)}° ${c.view.longitude.toFixed(2)}° ×${c.view.zoom.toFixed(2)} · ${1024 << tier}px · ${(scene.textureBytes / 1048576).toFixed(1)} MiB mip estimate · ${scene.layers.count} points · ${(1000 / (monitor.avg || ms)).toFixed(1)} fps · avg ${monitor.avg.toFixed(1)} p95 ${monitor.p95.toFixed(1)} ms · assets ${Math.round(loaded - start)} first ${Math.round(first)} ms`,
+              );
+          }
+          if (monitor.record(ms, active && ms < 1000) && p.quality === 'auto') {
+            stop.current();
+            p.downgrade(tier);
+            return;
+          }
+          last = now;
+          dirty = false;
+          if (
+            (reduced ||
+              (!rotating && !current.current.data && (tier === 0 || prefs.cloudMotion === false || prefs.clouds === false))) &&
+            !active &&
+            (reduced || now > transitionEnd.current)
+          )
+            timer = setTimeout(request, 15000);
+          else if (!active && fps <= 15) timer = setTimeout(request, 1000 / fps - 12);
+          else request();
+        } catch (e) {
+          fail(e);
+        }
+      }
+      p.control.wake = () => {
+        if (!raf) request();
+      };
+      request();
+    } catch (e) {
+      fail(e);
+    }
+  }
+  return <GLView msaaSamples={0} style={StyleSheet.absoluteFill} onContextCreate={init} />;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#16614A"/><stop offset="1" stop-color="#05261D"/></linearGradient>
+    <clipPath id="sq"><rect x="40" y="40" width="320" height="320" rx="72"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)"><image href="noor-icon.svg" x="40" y="40" width="320" height="320"/></g>
+  <text x="430" y="252" font-family="Georgia, 'Times New Roman', serif" font-size="168" letter-spacing="34" fill="#0E4A3A">NOOR</text>
+  <text x="436" y="322" font-family="Avenir Next, Helvetica, sans-serif" font-size="38" letter-spacing="14" fill="#B88A45">QURAN · PRAYER · LIGHT</text>
+</svg>

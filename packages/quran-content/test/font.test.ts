@@ -2,9 +2,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { QURAN_FONT, parseTanzilText } from '../src';
+import { IMMERSIVE_NASKH_FONT, QURAN_FONT, parseTanzilText } from '../src';
 
-const font = readFileSync(new URL('../fonts/AmiriQuran.ttf', import.meta.url));
+const fonts = [
+  { file: 'AmiriQuran.ttf', sha256: QURAN_FONT.sha256 },
+  { file: 'NotoNaskhArabic.ttf', sha256: IMMERSIVE_NASKH_FONT.sha256 },
+];
 const verses = parseTanzilText(readFileSync(new URL('../data/quran-uthmani.txt', import.meta.url), 'utf8'));
 
 /** Code points the font maps, read from its Unicode cmap (formats 4 and 12). */
@@ -44,9 +47,10 @@ function coverage(data: Buffer): Set<number> {
   return mapped;
 }
 
-describe('Quran font', () => {
+describe.each(fonts)('Quran font $file', ({ file, sha256 }) => {
+  const font = readFileSync(new URL(`../fonts/${file}`, import.meta.url));
   it('is the verified file', () => {
-    expect(createHash('sha256').update(font).digest('hex')).toBe(QURAN_FONT.sha256);
+    expect(createHash('sha256').update(font).digest('hex')).toBe(sha256);
   });
 
   it('has a glyph for every character in the Quran text', () => {

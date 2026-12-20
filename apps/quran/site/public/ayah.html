@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Open in NOOR — Your Intelligent Quran Companion</title>
+  <meta name="description" content="Read, listen, and reflect on this ayah in NOOR." />
+  <meta name="theme-color" content="#06231c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="/" aria-label="NOOR home">
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <span>NOOR</span>
+    </a>
+    <a class="btn btn-gold btn-sm" href="#store-actions" id="nav-cta">Get the app</a>
+  </header>
+  <main>
+    <section class="legal-hero" style="min-height:82vh;display:grid;place-items:center;align-content:center;text-align:center;padding:96px 20px 48px">
+      <p class="arabic-xl" lang="ar" dir="rtl" aria-hidden="true">نُور</p>
+      <h1 id="ayah-heading" style="margin-bottom:12px">Open this ayah in NOOR</h1>
+      <p id="ayah-subtitle" style="max-width:460px;margin:0 auto 28px;opacity:0.86">
+        If NOOR is installed on your device, it will open automatically. Otherwise, download NOOR free to read, listen, and reflect.
+      </p>
+      <div id="store-actions" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
+        <a class="btn btn-gold" id="open-app-btn" href="noor://">Open in NOOR</a>
+        <a class="btn" id="store-btn" href="https://play.google.com/store/apps/details?id=app.noor.muslim" style="border:1px solid rgba(226,198,143,0.4)">Download NOOR</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px">
+        <a id="ios-link" href="https://apps.apple.com/app/noor-quran/id0000000000" style="font-size:0.9rem;opacity:0.8">App Store (iOS)</a>
+        <span aria-hidden="true" style="opacity:0.4">·</span>
+        <a id="android-link" href="https://play.google.com/store/apps/details?id=app.noor.muslim" style="font-size:0.9rem;opacity:0.8">Google Play (Android)</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>NOOR</span></a>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of use</a>
+      </nav>
+      <p>© <span id="year">2026</span> NOOR. Made with care.</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var IOS_STORE = 'https://apps.apple.com/app/noor-quran/id0000000000';
+      var ANDROID_STORE = 'https://play.google.com/store/apps/details?id=app.noor.muslim';
+      var path = window.location.pathname.replace(/\/+$/, '');
+      var params = new URLSearchParams(window.location.search);
+      var surah = Number(params.get('surah')) || 0;
+      var ayah = Number(params.get('ayah')) || 0;
+
+      var ayahMatch = path.match(/^\/ayah\/(\d+)(?:\/(\d+))?$/);
+      var surahMatch = path.match(/^\/surah\/(\d+)$/);
+      if (ayahMatch) {
+        surah = Number(ayahMatch[1]);
+        ayah = Number(ayahMatch[2] || 1);
+      } else if (surahMatch) {
+        surah = Number(surahMatch[1]);
+        ayah = Number(params.get('ayah') || 1);
+      }
+
+      var deepLink = surah >= 1 && surah <= 114
+        ? 'noor://surah/' + surah + (ayah >= 1 ? '?ayah=' + ayah : '')
+        : 'noor://';
+
+      var openBtn = document.getElementById('open-app-btn');
+      var storeBtn = document.getElementById('store-btn');
+      var heading = document.getElementById('ayah-heading');
+      if (surah >= 1 && surah <= 114) {
+        heading.textContent = ayah >= 1
+          ? 'Open Surah ' + surah + ', Ayah ' + ayah + ' in NOOR'
+          : 'Open Surah ' + surah + ' in NOOR';
+      }
+      openBtn.setAttribute('href', deepLink);
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+      var storeUrl = isIOS ? IOS_STORE : isAndroid ? ANDROID_STORE : '/#download';
+
+      if (isIOS) {
+        storeBtn.textContent = 'Download on the App Store';
+        storeBtn.setAttribute('href', IOS_STORE);
+      } else if (isAndroid) {
+        storeBtn.textContent = 'Get it on Google Play';
+        storeBtn.setAttribute('href', ANDROID_STORE);
+      } else {
+        storeBtn.textContent = 'Learn more about NOOR';
+        storeBtn.setAttribute('href', '/#download');
+      }
+
+      // Attempt to open the app on mobile; if it is not installed, fall back to the store.
+      if (isIOS || isAndroid) {
+        var leftPage = false;
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) leftPage = true;
+        });
+        window.location.href = deepLink;
+        setTimeout(function () {
+          if (!leftPage && !document.hidden) {
+            window.location.href = storeUrl;
+          }
+        }, 1600);
+      }
+    })();
+  </script>
+</body>
+</html>

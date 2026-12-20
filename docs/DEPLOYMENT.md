@@ -84,10 +84,10 @@ Set `API_URL`. No hosting target is configured yet; choose Vercel or Workers (Op
 ## Mobile
 
 Run `pnpm --filter @noor/mobile ios` or `android`. Store builds need Apple and
-Google accounts and EAS or local signing. Bundle ID and package are `app.noor.mobile`: confirm you control
+Google accounts and EAS or local signing. Bundle ID and package are `app.alnoor.mobile`: confirm you control
 the name before publishing.
 
-Set `EXPO_PUBLIC_API_URL` (see `apps/mobile/.env.example`) to the deployed API before building the app.
+Set `EXPO_PUBLIC_API_URL` (see `apps/quran/mobile/.env.example`) to the deployed API before building the app.
 Without it the app cannot download translations or play recitation.
 
 ## Subscriptions

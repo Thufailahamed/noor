@@ -1,0 +1,446 @@
+{
+  "generatedAt": "2026-12-18T09:11:20.637Z",
+  "photographyLicense": "Pexels License",
+  "assets": [
+    {
+      "key": "fitness.hero",
+      "file": "assets/fitness/heroes/full-body-strength.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/heroes/full-body-strength.webp",
+      "width": 900,
+      "height": 1120,
+      "format": "webp",
+      "bytes": 19800,
+      "source": {
+        "provider": "Pexels",
+        "id": 30284373,
+        "title": "Man lifting weights in black gym attire",
+        "author": "Foad Shariyati",
+        "page": "https://www.pexels.com/photo/30284373/",
+        "imageUrl": "https://images.pexels.com/photos/30284373/pexels-photo-30284373.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "fitness.today",
+      "file": "assets/fitness/heroes/todays-workout.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/heroes/todays-workout.webp",
+      "width": 1200,
+      "height": 720,
+      "format": "webp",
+      "bytes": 168364,
+      "source": {
+        "provider": "Pexels",
+        "id": 30932855,
+        "title": "Trail Runner in Mountainous Landscape",
+        "author": "Alin Serban",
+        "page": "https://www.pexels.com/photo/30932855/",
+        "imageUrl": "https://images.pexels.com/photos/30932855/pexels-photo-30932855.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "fitness.paywall",
+      "file": "assets/fitness/heroes/woman-hijab-strength.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/heroes/woman-hijab-strength.webp",
+      "width": 900,
+      "height": 1120,
+      "format": "webp",
+      "bytes": 28230,
+      "source": {
+        "provider": "Pexels",
+        "id": 7690850,
+        "title": "Woman in Black Hijab Lifting Dumbbells",
+        "author": "cottonbro studio",
+        "page": "https://www.pexels.com/photo/7690850/",
+        "imageUrl": "https://images.pexels.com/photos/7690850/pexels-photo-7690850.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.upper",
+      "file": "assets/fitness/strength/upper-body-power.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/strength/upper-body-power.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 10792,
+      "source": {
+        "provider": "Pexels",
+        "id": 13916678,
+        "title": "Man Doing Push-ups at the Gym",
+        "author": "Arne Bogaerts",
+        "page": "https://www.pexels.com/photo/13916678/",
+        "imageUrl": "https://images.pexels.com/photos/13916678/pexels-photo-13916678.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.lower",
+      "file": "assets/fitness/strength/lower-body-strength.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/strength/lower-body-strength.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 14540,
+      "source": {
+        "provider": "Pexels",
+        "id": 31849595,
+        "title": "Athletic Man Lifting Dumbbell in Gym",
+        "author": "Foad Shariyati",
+        "page": "https://www.pexels.com/photo/31849595/",
+        "imageUrl": "https://images.pexels.com/photos/31849595/pexels-photo-31849595.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.core",
+      "file": "assets/fitness/strength/core-builder.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/strength/core-builder.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 23522,
+      "source": {
+        "provider": "Pexels",
+        "id": 15144758,
+        "title": "Man Doing a Push Up in a Gym",
+        "author": "Krzysztof Biernat",
+        "page": "https://www.pexels.com/photo/15144758/",
+        "imageUrl": "https://images.pexels.com/photos/15144758/pexels-photo-15144758.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.mobility",
+      "file": "assets/fitness/mobility/mobility-flow.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/mobility/mobility-flow.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 21446,
+      "source": {
+        "provider": "Pexels",
+        "id": 7670095,
+        "title": "Woman Stretching on Yoga Mat",
+        "author": "Polina Tankilevitch",
+        "page": "https://www.pexels.com/photo/7670095/",
+        "imageUrl": "https://images.pexels.com/photos/7670095/pexels-photo-7670095.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.cardio",
+      "file": "assets/fitness/cardio/trail-runner.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/cardio/trail-runner.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 26432,
+      "source": {
+        "provider": "Pexels",
+        "id": 33944102,
+        "title": "Young Man Trail Running in Mountain Landscape",
+        "author": "Stephen Leonardi",
+        "page": "https://www.pexels.com/photo/33944102/",
+        "imageUrl": "https://images.pexels.com/photos/33944102/pexels-photo-33944102.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.home",
+      "file": "assets/fitness/home/home-workout.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/home/home-workout.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 26956,
+      "source": {
+        "provider": "Pexels",
+        "id": 8770666,
+        "title": "Woman in Hijab during Workout with Dumbbells",
+        "author": "Gustavo Fring",
+        "page": "https://www.pexels.com/photo/8770666/",
+        "imageUrl": "https://images.pexels.com/photos/8770666/pexels-photo-8770666.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "workout.women",
+      "file": "assets/fitness/women/core-plank.webp",
+      "mobileFile": "apps/mobile/assets/images/fitness/women/core-plank.webp",
+      "width": 720,
+      "height": 480,
+      "format": "webp",
+      "bytes": 19606,
+      "source": {
+        "provider": "Pexels",
+        "id": 4162487,
+        "title": "Woman Doing a Plank",
+        "author": "Ivan S",
+        "page": "https://www.pexels.com/photo/4162487/",
+        "imageUrl": "https://images.pexels.com/photos/4162487/pexels-photo-4162487.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.chicken_biryani",
+      "file": "assets/nutrition/lunch/chicken-biryani.webp",
+      "mobileFile": "apps/mobile/assets/images/food/lunch/chicken-biryani.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 105730,
+      "source": {
+        "provider": "Pexels",
+        "id": 12737817,
+        "title": "Top View of a Chicken Biryani Dish",
+        "author": "dhiraj jain",
+        "page": "https://www.pexels.com/photo/12737817/",
+        "imageUrl": "https://images.pexels.com/photos/12737817/pexels-photo-12737817.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.chicken_mandi",
+      "file": "assets/nutrition/lunch/chicken-mandi.webp",
+      "mobileFile": "apps/mobile/assets/images/food/lunch/chicken-mandi.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 144060,
+      "source": {
+        "provider": "Pexels",
+        "id": 12737656,
+        "title": "Biryani Rice in a Bowl",
+        "author": "dhiraj jain",
+        "page": "https://www.pexels.com/photo/12737656/",
+        "imageUrl": "https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.rice_curry",
+      "file": "assets/nutrition/regional/spiced-rice-bowl.webp",
+      "mobileFile": "apps/mobile/assets/images/food/regional/spiced-rice-bowl.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 41948,
+      "source": {
+        "provider": "Pexels",
+        "id": 29631417,
+        "title": "Delicious Spicy Tandoori Chicken Biryani Bowl",
+        "author": "Kunal Lakhotia",
+        "page": "https://www.pexels.com/photo/29631417/",
+        "imageUrl": "https://images.pexels.com/photos/29631417/pexels-photo-29631417.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.oats_dates",
+      "file": "assets/nutrition/breakfast/oats-dates.webp",
+      "mobileFile": "apps/mobile/assets/images/food/breakfast/oats-dates.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 92370,
+      "source": {
+        "provider": "Pexels",
+        "id": 7167847,
+        "title": "Close-Up Shot of a Bowl of Delicious Oatmeal",
+        "author": "eat kubba",
+        "page": "https://www.pexels.com/photo/7167847/",
+        "imageUrl": "https://images.pexels.com/photos/7167847/pexels-photo-7167847.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.greek_yogurt",
+      "file": "assets/nutrition/breakfast/greek-yogurt.webp",
+      "mobileFile": "apps/mobile/assets/images/food/breakfast/greek-yogurt.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 58298,
+      "source": {
+        "provider": "Pexels",
+        "id": 29516115,
+        "title": "Delicious Greek Yogurt with Fresh Fruits and Honey",
+        "author": "Enisa Halidi",
+        "page": "https://www.pexels.com/photo/29516115/",
+        "imageUrl": "https://images.pexels.com/photos/29516115/pexels-photo-29516115.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.eggs_avocado",
+      "file": "assets/nutrition/breakfast/eggs-avocado.webp",
+      "mobileFile": "apps/mobile/assets/images/food/breakfast/eggs-avocado.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 64878,
+      "source": {
+        "provider": "Pexels",
+        "id": 7936674,
+        "title": "Avocado Toast Topped with Boiled Eggs",
+        "author": "Nicola Barts",
+        "page": "https://www.pexels.com/photo/7936674/",
+        "imageUrl": "https://images.pexels.com/photos/7936674/pexels-photo-7936674.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.dates",
+      "file": "assets/nutrition/snacks/dates-bowl.webp",
+      "mobileFile": "apps/mobile/assets/images/food/snacks/dates-bowl.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 57354,
+      "source": {
+        "provider": "Pexels",
+        "id": 40209706,
+        "title": "Bowl of Fresh Medjool Dates on Wooden Surface",
+        "author": "Jahra Tasfia Reza",
+        "page": "https://www.pexels.com/photo/40209706/",
+        "imageUrl": "https://images.pexels.com/photos/40209706/pexels-photo-40209706.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.fruit_bowl",
+      "file": "assets/nutrition/snacks/fruit-bowl.webp",
+      "mobileFile": "apps/mobile/assets/images/food/snacks/fruit-bowl.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 55438,
+      "source": {
+        "provider": "Pexels",
+        "id": 1546896,
+        "title": "Assorted Fruits on Bowl",
+        "author": "Josh Sorenson",
+        "page": "https://www.pexels.com/photo/1546896/",
+        "imageUrl": "https://images.pexels.com/photos/1546896/pexels-photo-1546896.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.grilled_salmon",
+      "file": "assets/nutrition/dinner/grilled-salmon.webp",
+      "mobileFile": "apps/mobile/assets/images/food/dinner/grilled-salmon.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 113432,
+      "source": {
+        "provider": "Pexels",
+        "id": 30674445,
+        "title": "Delicious Salmon with Rice and Vegetables",
+        "author": "Oleksandr Plakhota",
+        "page": "https://www.pexels.com/photo/30674445/",
+        "imageUrl": "https://images.pexels.com/photos/30674445/pexels-photo-30674445.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.grilled_chicken",
+      "file": "assets/nutrition/dinner/grilled-chicken.webp",
+      "mobileFile": "apps/mobile/assets/images/food/dinner/grilled-chicken.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 40510,
+      "source": {
+        "provider": "Pexels",
+        "id": 1247677,
+        "title": "Grilled Chicken with Vegetables",
+        "author": "Valeria Boltneva",
+        "page": "https://www.pexels.com/photo/1247677/",
+        "imageUrl": "https://images.pexels.com/photos/1247677/pexels-photo-1247677.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.chicken_salad",
+      "file": "assets/nutrition/dinner/chicken-salad.webp",
+      "mobileFile": "apps/mobile/assets/images/food/dinner/chicken-salad.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 74994,
+      "source": {
+        "provider": "Pexels",
+        "id": 27969809,
+        "title": "A bowl of salad with chicken, vegetables and dressing",
+        "author": "Valeria Boltneva",
+        "page": "https://www.pexels.com/photo/27969809/",
+        "imageUrl": "https://images.pexels.com/photos/27969809/pexels-photo-27969809.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    },
+    {
+      "key": "food.chicken_shawarma",
+      "file": "assets/nutrition/regional/chicken-shawarma.webp",
+      "mobileFile": "apps/mobile/assets/images/food/regional/chicken-shawarma.webp",
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "bytes": 60666,
+      "source": {
+        "provider": "Pexels",
+        "id": 28897047,
+        "title": "Delicious Shawarma Wraps with Fresh Ingredients",
+        "author": "Ahmed Kh. Jami",
+        "page": "https://www.pexels.com/photo/28897047/",
+        "imageUrl": "https://images.pexels.com/photos/28897047/pexels-photo-28897047.jpeg",
+        "license": "Pexels License (free for commercial and non-commercial use, modification permitted, attribution not required)",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "usage": "Decorative UI photography. Individuals depicted are models and do not endorse Sunnah Fit. Nutrition values are demonstration estimates independent of the photographs."
+    }
+  ]
+}

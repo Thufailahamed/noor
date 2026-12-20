@@ -20,7 +20,7 @@ from ads the reader chooses to watch, not from interruptions.
 | Interstitial | end of a Hifz review, after saving a reflection | Highest eCPM per view; at a natural pause |
 | Rewarded | Settings, "Quiet time": one video hides ads for 2 h (stacks to 6 h) | Highest eCPM; every view is a choice, and it adds views from the readers who dislike ads most |
 
-Pacing lives in `apps/mobile/src/ads/policy.ts` (tested in `apps/mobile/test/policy.test.ts`):
+Pacing lives in `apps/quran/mobile/src/ads/policy.ts` (tested in `apps/quran/mobile/test/policy.test.ts`):
 a full screen ad follows every 2nd natural break, at least 5 minutes apart, at most 4 a day.
 
 Not used, on purpose: app open ads (they land on a Quran at launch), interstitials on navigation, banners over text.
@@ -41,7 +41,7 @@ after the first ad. Roll back a change that moves retention down more than reven
 1. Create the app (iOS, Android) and three units (native, interstitial, rewarded) per platform in AdMob.
 2. In AdMob, Privacy & messaging: create the GDPR message, the US states message, and the iOS IDFA explainer
    (this triggers the ATT prompt).
-3. Fill `apps/mobile/.env` from `.env.example`. Set `EXPO_PUBLIC_ADMOB_LIVE=1` for release builds only.
+3. Fill `apps/quran/mobile/.env` from `.env.example`. Set `EXPO_PUBLIC_ADMOB_LIVE=1` for release builds only.
 4. Rebuild the native app (`expo run:ios` / `expo run:android`); AdMob does not run in Expo Go.
 5. Host `app-ads.txt` on the developer website listed in the store pages.
 6. Update the privacy policy and store data safety forms: advertising id and coarse usage data go to Google.

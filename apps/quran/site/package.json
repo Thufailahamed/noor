@@ -1,0 +1,10 @@
+{
+  "name": "@noor/site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NOOR marketing website, served as static assets on Cloudflare.",
+  "scripts": {
+    "dev": "../../../workers/api/node_modules/.bin/wrangler dev --port 8790",
+    "deploy": "../../../workers/api/node_modules/.bin/wrangler deploy"
+  }
+}

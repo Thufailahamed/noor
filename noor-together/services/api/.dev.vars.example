@@ -1,0 +1,25 @@
+# Copy to .dev.vars (git ignored). For staging and production: wrangler secret put <NAME> --env <env>
+# Every value is optional locally. A blank provider is reported as unavailable, never faked.
+
+# Google Cloud: OAuth "Web application" client. Add the redirect URI to its authorized redirects.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8791/api/v1/auth/google/callback
+
+# Apple: the iOS bundle identifier that identity tokens are issued for.
+APPLE_BUNDLE_ID=
+
+# Transactional email (Resend). Local and test write codes to the dev_outbox table and the console.
+RESEND_API_KEY=
+EMAIL_FROM=
+
+# RevenueCat: the full Authorization header value configured on the webhook,
+# and a JSON map of store product ids to plus_month or plus_year.
+REVENUECAT_WEBHOOK_AUTH=
+REVENUECAT_PRODUCTS=
+# Optional: Quran Foundation Content API credentials for licensed recitation metadata/audio and tafsir.
+# Without these, /deen/quran/reciters and /deen/quran/audio report available:false honestly.
+QF_CLIENT_ID=
+QF_CLIENT_SECRET=
+QF_ENVIRONMENT=prelive
+QF_SCOPE=content

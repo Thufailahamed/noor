@@ -1,0 +1,19 @@
+# Sign in and visit every tab. Needs an existing, onboarded local test account:
+#   maestro test -e EMAIL=... -e PASSWORD=... .maestro/tabs.yaml
+appId: app.noor.together
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- tapOn: "I have an account"
+- tapOn: "Email"
+- inputText: ${EMAIL}
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn: "Sign in"
+- tapOn: "Connect"
+- tapOn: "Play"
+- tapOn: "Journey"
+- tapOn: "Profile"
+- assertVisible: "Sign out"

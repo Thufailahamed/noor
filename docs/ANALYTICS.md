@@ -38,7 +38,7 @@ To add one: add the name there, document it below, and only then send it.
 | `ramadan_checked_in` | `items` (how many of the four were ticked) | The first tick of the day on the Ramadan check-in |
 | `share_card_shared` | `kind` (`ayah`, `reflection`), `theme`, `format` | A share card image is sent to the share sheet |
 
-Most events come from changes to the saved guest data (`apps/mobile/src/analytics/diff.ts`), so the store
+Most events come from changes to the saved guest data (`apps/quran/mobile/src/analytics/diff.ts`), so the store
 knows nothing about analytics.
 
 ## Reader control
@@ -69,3 +69,12 @@ Runs `database/queries/analytics.sql` against production D1: retention cohorts (
 with sessions and goal completion, DAU/MAU, feature reach, and week-2 return by first-day action.
 
 Targets to watch first: day 1 above 40%, day 7 above 20%, day 30 above 10%, DAU/MAU above 20%.
+
+
+### Immersive
+
+Immersive records `immersive_opened` with the playback mode, `immersive_theme_applied` and
+`immersive_theme_downloaded` with the collection, and `immersive_journey_started` with a
+boolean for reviewed or user-built sessions. A saved journey reaching its end records
+`immersive_journey_completed` without a journey ID. These use the existing analytics consent and batching.
+Listening position, ayah selection, AI queries, journey titles, and private notes are excluded.

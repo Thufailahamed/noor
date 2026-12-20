@@ -23,19 +23,6 @@ export const tafsirSchema = z.object({
 });
 export type Tafsir = z.infer<typeof tafsirSchema>;
 
-/** An AI explanation of one ayah, drawn from one tafsir. Every paragraph carries words copied from it. */
-export const explanationSchema = z.object({
-  /** "insufficient": the commentary does not support an explanation, so none is given. */
-  status: z.enum(['answered', 'insufficient']),
-  paragraphs: z.array(z.object({ text: z.string().min(1), quote: z.string().min(1) })),
-  /** True when the commentary was too long and only its beginning was used. */
-  partial: z.boolean(),
-  sourceId: z.number().int().positive(),
-  sourceName: z.string(),
-  verses: z.array(z.string()),
-});
-export type Explanation = z.infer<typeof explanationSchema>;
-
 const BLOCK_TAGS = /^(p|div|br|li|ul|ol|blockquote|table|tr|h[1-6])$/;
 const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
