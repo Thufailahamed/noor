@@ -23,7 +23,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { Animated, AppState, Easing, Image, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+ 
 const atlas = require('../../assets/bloom-v1.png');
 const sheets = {
   snow: atlas,

@@ -174,7 +174,7 @@ export function lifeCelebrationRoutes(app: Hono<AppEnv>) {
     const env = c.env; const userId = c.get('userId'); const row = await loadCelebration(env, c.req.param('id')!, c.get('coupleId'), userId);
     if ((row.surprise || row.visibility === 'private') && row.owner_id !== userId) throw new ApiError(403, 'forbidden', 'Only the owner can edit this private celebration');
     if (input.baseVersion !== undefined && input.baseVersion !== row.version) throw new ApiError(409, 'version_conflict', 'This celebration changed on another device');
-    let surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
+    const surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
     let visibility = input.visibility ?? row.visibility;
     if (surprise) visibility = 'private';
     if (row.surprise && !surprise && visibility === 'shared') visibility = 'private';
@@ -323,7 +323,7 @@ export function lifeCelebrationRoutes(app: Hono<AppEnv>) {
     const visible = row.surprise ? row.owner_id === userId : (row.visibility === 'shared' || row.owner_id === userId);
     if (!visible) throw notFound();
     if ((row.surprise || row.visibility !== 'shared') && row.owner_id !== userId) throw new ApiError(403, 'forbidden', 'Only the owner can edit this anniversary plan');
-    let surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
+    const surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
     let visibility = input.visibility ?? row.visibility;
     if (surprise) visibility = 'private';
     await run(env, `UPDATE anniversary_plans SET title=?, anniversary_date=?, visibility=?, surprise=?, private_notes=?, reservation_notes=?, surprise_notes=?, countdown_enabled=?, reminder_days_before=?, updated_at=? WHERE id=?`,
@@ -389,7 +389,7 @@ export function lifeCelebrationRoutes(app: Hono<AppEnv>) {
     const input = await readBody(c, lifeGiftUpdateSchema);
     const env = c.env; const userId = c.get('userId'); const row = await loadGift(env, c.req.param('id')!, c.get('coupleId'), userId);
     if ((row.surprise || row.visibility !== 'shared') && row.owner_id !== userId) throw new ApiError(403, 'forbidden', 'Only the owner can edit this private gift idea');
-    let surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
+    const surprise = input.surprise === undefined ? Boolean(row.surprise) : input.surprise;
     let visibility = input.visibility ?? row.visibility;
     if (surprise) visibility = 'private';
     await run(env, `UPDATE gift_ideas SET recipient_kind=?, recipient_label=?, recipient_contact_id=?, celebration_id=?, occasion=?, title=?, description=?, product_url=?, estimated_budget_minor=?, currency=?, purchase_status=?, purchase_price_minor=?, delivery_notes=?, wrapping_task=?, wrapping_done=?, personal_message=?, visibility=?, surprise=?, notes=?, updated_at=?, version=version+1 WHERE id=?`,

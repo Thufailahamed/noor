@@ -725,7 +725,7 @@ export function calculateDebtRepaymentSchedule(input: { principalMinor: number; 
     m++;
     const opening = balance;
     const interest = monthlyBp > 0 ? mulRatio(balance, monthlyBp, 10_000) : 0;
-    let payment = Math.min(input.monthlyPaymentMinor, opening + interest);
+    const payment = Math.min(input.monthlyPaymentMinor, opening + interest);
     if (interest > 0 && input.monthlyPaymentMinor <= interest && m === 1) { neverRepaid = true; break; }
     const principal = payment - interest;
     balance = Math.max(0, opening - principal);

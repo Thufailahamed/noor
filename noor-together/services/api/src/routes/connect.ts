@@ -244,9 +244,9 @@ export function connectRoutes(app: Hono<AppEnv>) {
     const options = safeJson<string[]>(q?.choice_options, []);
     const rules = safeJson<{ mode?: string; requireText?: boolean }>(q?.completion_rules, {});
     let body = input.body ?? '';
-    let mediaId: string | null = input.mediaId ?? null;
-    let drawingId: string | null = input.drawingId ?? null;
-    let choice: string | null = input.choice ?? null;
+    const mediaId: string | null = input.mediaId ?? null;
+    const drawingId: string | null = input.drawingId ?? null;
+    const choice: string | null = input.choice ?? null;
     if (interaction === 'choice' && choice) {
       if (options.length && !options.includes(choice)) throw new ApiError(400, 'validation_failed', 'Choose one of the available options');
       body = body || choice;

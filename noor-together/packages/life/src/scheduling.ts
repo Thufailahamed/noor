@@ -287,7 +287,7 @@ export function suggestSchedule(input: SuggestScheduleInput): ScheduleSuggestion
       continue;
     }
     const deps = task.dependsOn ?? [];
-    let depReady = true; let latest = task.latestEnd ?? task.dueAt ?? null;
+    let depReady = true; const latest = task.latestEnd ?? task.dueAt ?? null;
     let earliestForTask = Math.max(task.earliestStart ?? 0, earliest);
     for (const depId of deps) {
       const d = placed.get(depId);

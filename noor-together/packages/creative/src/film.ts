@@ -1131,7 +1131,7 @@ export function composeFilm(input: FilmCompositionInput, options: { allowFallbac
   const variation = Math.max(0, Math.round(input.variation ?? 0));
   const aspect = input.aspectRatio ?? template.aspect;
   const dims = filmDimensions(aspect, '1080p');
-  let scenes: FilmScene[] = [];
+  const scenes: FilmScene[] = [];
   const chaptersOut: Array<{ key: FilmChapterKey; label: string; sceneIds: string[] }> = [];
   const usedItemIds = new Set<string>();
   const chapterLabel = (c: FilmChapterDef) => input.chapterLabels?.[c.key]?.trim() || c.label;

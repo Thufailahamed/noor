@@ -22,9 +22,9 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 
 // Metro needs literal asset references.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+ 
 const atlas = require('../../assets/hearth-v1.png');
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+ 
 const shell = require('../../assets/salon-v1.png');
 const fill = StyleSheet.absoluteFill;
 const floor = '627,605 1227,905 627,1205 27,905';

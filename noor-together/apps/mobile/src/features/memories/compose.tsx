@@ -118,7 +118,7 @@ export function MemoryComposeScreen() {
       } catch { /* ignore corrupt local draft */ }
     });
     return () => { active = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [draftKey, editing]);
 
   // Autosave local draft for create (text + uploaded media references only, never binary media).

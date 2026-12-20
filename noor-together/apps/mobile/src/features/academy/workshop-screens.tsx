@@ -136,7 +136,7 @@ function WorkshopRun({ runId }: { runId: string }) {
 
   useEffect(() => {
     if (run) setStepIndex(Math.min(run.currentStep, Math.max(0, run.steps.length - 1)));
-  }, [run?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [run?.id]);
 
   if (q.isLoading) return <Loading layout="cards" />;
   if (q.isError || !run) return <ErrorState message={errorText(q.error)} onRetry={() => void q.refetch()} />;

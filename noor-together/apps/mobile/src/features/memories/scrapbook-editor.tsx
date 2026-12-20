@@ -182,7 +182,7 @@ export function ScrapbookEditorScreen() {
       if (restored) toast({ message: 'Restored your unsaved draft for this page from this device.', tone: 'info' });
     })();
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [book.data, pageId, draftKey]);
 
   const localSave = useCallback(async () => {
@@ -196,7 +196,7 @@ export function ScrapbookEditorScreen() {
     const localTimer = setTimeout(() => { void localSave(); }, 450);
     const saveTimer = setTimeout(() => { void saveNow(false); }, 1700);
     return () => { clearTimeout(localTimer); clearTimeout(saveTimer); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [doc, dirty, pageId, preview]);
 
   const refreshFromServer = async () => {

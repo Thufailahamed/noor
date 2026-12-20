@@ -112,7 +112,7 @@ export async function createTransactionCore(env: Env, ctx: { userId: string; par
     const event = await first<{ id: string }>(env, 'SELECT id FROM calendar_events WHERE id=? AND couple_id=? AND deleted_at IS NULL', input.calendarEventId, coupleId);
     if (!event) throw new ApiError(400, 'validation_failed', 'That calendar event is not available');
   }
-  let rateSnapshotId: string | null = input.exchangeRateSnapshotId ?? null;
+  const rateSnapshotId: string | null = input.exchangeRateSnapshotId ?? null;
   let rateSnapshotRow: RateRow | null = null;
   if (rateSnapshotId) {
     rateSnapshotRow = await first<RateRow>(env, 'SELECT * FROM exchange_rate_snapshots WHERE id=? AND (couple_id=? OR couple_id IS NULL)', rateSnapshotId, coupleId);

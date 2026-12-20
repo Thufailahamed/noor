@@ -276,7 +276,7 @@ function DreamElement({ el, selected, canvasWidth, canvasHeight, linkedSavings, 
       const ny = Math.max(0, Math.min(1 - el.height, start.current.y + gesture.dy / canvasHeight));
       onMove(Math.round(nx * 1000) / 1000, Math.round(ny * 1000) / 1000);
     },
-  }), [canvasWidth, canvasHeight, el.id, el.x, el.y, el.width, el.height]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [canvasWidth, canvasHeight, el.id, el.x, el.y, el.width, el.height]);
   return (
     <View {...pan.panHandlers} style={[styles.element, { left: `${el.x * 100}%`, top: `${el.y * 100}%`, width: `${el.width * 100}%`, height: `${el.height * 100}%`, borderColor: selected ? c.pal.primary : c.line, backgroundColor: el.kind === 'text' ? '#FFFDF9' : c.soft }]}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${el.kind} element ${el.title ?? ''}`} onPress={onSelect} style={{ flex: 1, padding: 6 }}>

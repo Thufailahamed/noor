@@ -274,7 +274,7 @@ export function aggregateIngredients(lines: IngredientLine[], options: { allowDe
     const separated: IncompatibleMerge['keptSeparate'] = [];
     let totalInPrimaryBase = 0;
     const conversions: AggregatedIngredient['conversions'] = [];
-    let primaryDimension = primary.resolved?.dimension ?? null;
+    const primaryDimension = primary.resolved?.dimension ?? null;
     // Determine whether all groups can be bridged by density. If a group's dimension differs and no density exists, keep separate.
     const density = densityFor(bucket.name);
     let useDensity = false;
