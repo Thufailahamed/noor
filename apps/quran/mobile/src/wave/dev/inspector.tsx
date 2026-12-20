@@ -13,6 +13,7 @@ import { DEFAULT_PRAYER_SETTINGS, GRID } from '@noor/lifestyle';
 import { prayerDiagnostics } from '../prayer/diagnostics';
 import { clearFieldCache, fieldCacheStats } from '../prayer/engine';
 import { useStore } from '../../store';
+import { PresenceDiagnostics } from './presence-diagnostics';
 export type Inspection = { utc?: number; mesh?: Tier; prefs?: Partial<RenderingPreferences>; data?: GlobeData };
 export function Inspector({ apply, camera, stats }: { apply: (v?: Inspection) => void; camera: Camera; stats: string }) {
   const [date, time] = useState(new Date().toISOString()),
@@ -32,6 +33,7 @@ export function Inspector({ apply, camera, stats }: { apply: (v?: Inspection) =>
       <Text style={{ color: 'orange' }}>NOOR_WAVE_DEVELOPMENT_FIXTURES · Samples only</Text>
       <Text style={{ color: 'white' }}>{stats}</Text>
       <PrayerDiagnostics point={point} utc={utc} />
+      <PresenceDiagnostics apply={apply} />
       <TextInput value={date} onChangeText={time} style={{ color: 'white', padding: 8 }} />
       <TextInput value={coords} onChangeText={set} style={{ color: 'white', padding: 8 }} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>

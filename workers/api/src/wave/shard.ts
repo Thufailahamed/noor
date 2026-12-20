@@ -162,6 +162,9 @@ export class PresenceShard extends DurableObject<Env> {
     super(ctx, env);
     void ctx.blockConcurrencyWhile(async () => {
       this.name = (await ctx.storage.get<{ map: number; index: number }>('meta:name')) ?? null;
+      // Operations counters survive the object being evicted and restarted.
+      const saved = await ctx.storage.get<ShardMetrics>('meta:metrics');
+      if (saved) this.metrics = { ...this.metrics, ...saved };
       const stored = await ctx.storage.list<StoredSession>({ prefix: 's:' });
       for (const s of stored.values()) this.index({ ...s, storedLease: s.leaseUntil });
     });
@@ -406,6 +409,8 @@ export class PresenceShard extends DurableObject<Env> {
         await parent.report(shardName(this.name.map, this.name.index), { seq, at: now, counts, metrics: { ...this.metrics }, reporters: 1, degraded: 0 }, group);
         this.lastReport = { seq, at: now, empty: counts.sessions === 0 };
         this.dirty = false;
+        // One small write per report (at most one per flush interval), never per join or heartbeat.
+        await this.ctx.storage.put('meta:metrics', this.metrics);
       } catch (error) {
         // Try again on the next alarm. Counts are absolute, so a lost report is simply replaced.
         console.error(JSON.stringify({ event: 'wave_report_failed', shard: shardName(this.name.map, this.name.index), error: String(error) }));
