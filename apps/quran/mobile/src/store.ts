@@ -1,5 +1,20 @@
 /** Guest data. Lives on the device in SQLite and works without an account or a network. */
-import { DEFAULT_PRAYER_ALERTS, DEFAULT_PRAYER_SETTINGS, normaliseEntry, type FastEntry, type FastLog, type PrayerAlertSettings, type PrayerSettings, type Salah } from '@noor/lifestyle';
+import {
+  DEFAULT_ADHKAR,
+  DEFAULT_FRIDAY,
+  DEFAULT_POST_SALAH,
+  DEFAULT_PRAYER_ALERTS,
+  DEFAULT_PRAYER_SETTINGS,
+  normaliseEntry,
+  type AdhkarPreferences,
+  type FastEntry,
+  type FastLog,
+  type FridayPreferences,
+  type PostSalahPreferences,
+  type PrayerAlertSettings,
+  type PrayerSettings,
+  type Salah,
+} from '@noor/lifestyle';
 import {
   addHifz,
   hifzKey,
@@ -180,6 +195,16 @@ export interface ReminderSettings {
   iftar: boolean;
   adhkar: boolean;
   fasting: boolean;
+  /** When the morning and evening adhkar windows run and when their reminders come. App settings, not rulings. */
+  adhkarTimes: AdhkarPreferences;
+  /** A reminder as the last third of the night begins, `minutes` after its start (0 = at its start). */
+  lastThird: { enabled: boolean; minutes: number };
+  /** Surah Al-Kahf on Friday, by the place's own Thursday Maghrib and Friday morning. */
+  kahf: FridayPreferences;
+  /** A gentle reminder some minutes after each prayer time; the person starts any remembrance themselves. */
+  postSalah: PostSalahPreferences;
+  /** Optional reminder this many minutes before Fajr in Ramadan; 0 for none. A reminder, not a fasting rule. */
+  suhoorPrecaution: number;
 }
 
 /** Sounds an adhan alert can play; see src/adhan-sounds.ts. */
@@ -208,6 +233,11 @@ export const DEFAULT_REMINDERS: ReminderSettings = {
   iftar: false,
   adhkar: false,
   fasting: false,
+  adhkarTimes: DEFAULT_ADHKAR,
+  lastThird: { enabled: false, minutes: 0 },
+  kahf: DEFAULT_FRIDAY,
+  postSalah: DEFAULT_POST_SALAH,
+  suhoorPrecaution: 0,
 };
 
 type Settable =
@@ -777,6 +807,12 @@ export const useStore = create<State>()(
             ...current.reminders,
             ...p.reminders,
             reading: { ...current.reminders.reading, ...p.reminders?.reading },
+            adhkarTimes: { ...current.reminders.adhkarTimes, ...p.reminders?.adhkarTimes },
+            lastThird: { ...current.reminders.lastThird, ...p.reminders?.lastThird },
+            kahf: { ...current.reminders.kahf, ...p.reminders?.kahf },
+            postSalah: { ...current.reminders.postSalah, ...p.reminders?.postSalah },
+            suhoorPrecaution:
+              typeof p.reminders?.suhoorPrecaution === 'number' ? Math.max(0, Math.min(60, p.reminders.suhoorPrecaution)) : 0,
           },
           adhan: mergeAdhan(current.adhan, p.adhan, (p.reminders as { prayers?: Partial<Record<Salah, boolean>> } | undefined)?.prayers),
           prayer: {

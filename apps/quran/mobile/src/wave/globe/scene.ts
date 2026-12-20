@@ -141,6 +141,24 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
       gl.uniform1i(earth.loc(['surface', 'lights', 'clouds'][i]!), i);
     });
     if (gl.getError()) throw Error('texture upload');
+    // Two textures for the calculated prayer field: the newest and the one it fades from.
+    const fields = [gl.createTexture()!, gl.createTexture()!];
+    fields.forEach((t, i) => {
+      dispose.push(() => gl.deleteTexture(t));
+      gl.activeTexture(gl.TEXTURE3 + i);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(earth.loc(i ? 'field1' : 'field0'), 3 + i);
+    });
+    let fieldVersion = -1,
+      newest = 0,
+      fadeStart = 0,
+      fieldBytes = 0;
+    const FADE_MS = 1100;
     const layers = new Layers();
     let previous: GlobeTheme | undefined,
       target: number[] = [];
@@ -221,6 +239,25 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
         tier,
       );
       earth.float('drift', reduced || prefs.cloudMotion === false ? 0 : (utc % 18000000) / 18000000);
+      const field = data?.field;
+      if (field && field.version !== fieldVersion && field.pixels.length === field.width * field.height * 4) {
+        const first = fieldVersion < 0;
+        newest = first ? 0 : 1 - newest;
+        gl.activeTexture(gl.TEXTURE3 + newest);
+        gl.bindTexture(gl.TEXTURE_2D, fields[newest]!);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, field.width, field.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, field.pixels);
+        if (first) {
+          // Both start the same, so the first picture does not fade in from nothing.
+          gl.activeTexture(gl.TEXTURE4);
+          gl.bindTexture(gl.TEXTURE_2D, fields[1]!);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, field.width, field.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, field.pixels);
+        }
+        fieldBytes = field.pixels.length * 2;
+        fieldVersion = field.version;
+        fadeStart = first || reduced ? -Infinity : performance.now();
+      }
+      const fade = Math.min(1, (performance.now() - fadeStart) / FADE_MS);
+      gl.uniform3f(earth.loc('fieldMix'), newest === 1 ? fade : 1 - fade, field ? Math.max(0, Math.min(1, field.strength)) : 0, 0);
       gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
       gl.disable(gl.CULL_FACE);
       if (data) {
@@ -245,7 +282,16 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
       }
       return layers.groups;
     }
-    return { release, draw, layers, textureBytes };
+    return {
+      release,
+      draw,
+      layers,
+      get textureBytes() {
+        return textureBytes + fieldBytes;
+      },
+      /** True while one prayer field is fading into the next, so the loop keeps drawing. */
+      fading: () => performance.now() - fadeStart < FADE_MS,
+    };
   } catch (e) {
     release();
     throw e;

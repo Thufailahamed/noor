@@ -356,3 +356,54 @@ export interface SubscriptionEntitlement {
   premium: boolean;
   source: 'existing-subscription' | 'none';
 }
+
+// ------------------------------------------------------- global prayer view
+
+/** What the globe shows of the calculated prayer times. 'auto' lets the app choose; 'none' is the natural Earth. */
+export type PrayerLayerChoice =
+  | 'auto'
+  | 'all'
+  | 'fajr'
+  | 'sunrise'
+  | 'dhuhr'
+  | 'asr'
+  | 'maghrib'
+  | 'isha'
+  | 'lastThird'
+  | 'morning'
+  | 'evening'
+  | 'suhoor'
+  | 'iftar'
+  | 'none';
+
+/** The calculation profile of the global picture. Kept apart from the person's own prayer settings. */
+export interface GlobalProfilePreference {
+  /** 'reference': one profile for the whole Earth (Muslim World League). 'mine': the person's own method. 'chosen': another method. */
+  mode: 'reference' | 'mine' | 'chosen';
+  method: import('@noor/lifestyle').GlobalProfile['method'];
+  madhab: import('@noor/lifestyle').Madhhab;
+  highLatitude: import('@noor/lifestyle').HighLatitude;
+}
+
+export interface GlobalPrayerPreferences {
+  layer: PrayerLayerChoice;
+  /** 0.2 to 1. */
+  intensity: number;
+  /** Lines where a prayer time has just begun. */
+  boundaries: boolean;
+  /** Coloured regions inside a window. */
+  regions: boolean;
+  /** Shade regions whose prayer time is approaching. */
+  upcoming: boolean;
+  /** Turn the Earth to the selected prayer's boundary. */
+  autoFocus: boolean;
+  /** Minutes before a prayer time that count as approaching. */
+  approachMinutes: 10 | 15 | 20 | 30;
+  profile: GlobalProfilePreference;
+}
+
+/** Cities kept for the prayer explorer, by world city id. Stays on the device. */
+export interface ExplorerCities {
+  favorites: string[];
+  recent: string[];
+}

@@ -1,0 +1,122 @@
+{
+  "all-prayers": {
+    "fieldMs": 30,
+    "composeMs": 85.39999999990687,
+    "firstDrawMs": 10,
+    "drawMedianMs": 0.39999999990686774,
+    "drawP95Ms": 0.8000000002793968,
+    "overlays": 5,
+    "points": 94,
+    "cities": {
+      "inside": 162,
+      "approaching": 0,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "maghrib-layer": {
+    "fieldMs": 18.299999999813735,
+    "composeMs": 13.100000000093132,
+    "firstDrawMs": 0.7999999998137355,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.19999999972060323,
+    "overlays": 2,
+    "points": 12,
+    "cities": {
+      "inside": 166,
+      "approaching": 88,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "fajr-layer": {
+    "fieldMs": 11.799999999813735,
+    "composeMs": 14.100000000093132,
+    "firstDrawMs": 0.6999999997206032,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.10000000009313226,
+    "overlays": 2,
+    "points": 54,
+    "cities": {
+      "inside": 258,
+      "approaching": 32,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "last-third": {
+    "fieldMs": 12,
+    "composeMs": 10.700000000186265,
+    "firstDrawMs": 0.6000000000931323,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.19999999972060323,
+    "overlays": 2,
+    "points": 53,
+    "cities": {
+      "inside": 657,
+      "approaching": 43,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "polar-december": {
+    "fieldMs": 13.399999999906868,
+    "composeMs": 49,
+    "firstDrawMs": 1.3999999999068677,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.20000000018626451,
+    "overlays": 5,
+    "points": 107,
+    "cities": {
+      "inside": 239,
+      "approaching": 0,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "isha-antimeridian": {
+    "fieldMs": 12.5,
+    "composeMs": 9.399999999906868,
+    "firstDrawMs": 0.7000000001862645,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.20000000018626451,
+    "overlays": 2,
+    "points": 51,
+    "cities": {
+      "inside": 441,
+      "approaching": 0,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "natural-earth": {
+    "fieldMs": 12.899999999906868,
+    "composeMs": 0.10000000009313226,
+    "firstDrawMs": 0.09999999962747097,
+    "drawMedianMs": 0,
+    "drawP95Ms": 0.10000000009313226,
+    "overlays": 0,
+    "points": 0,
+    "cities": {
+      "inside": 0,
+      "approaching": 0,
+      "total": 2222
+    },
+    "cells": 64800
+  },
+  "all-medium-grid": {
+    "fieldMs": 5.5,
+    "composeMs": 16.199999999720603,
+    "firstDrawMs": 0.7000000001862645,
+    "drawMedianMs": 0.10000000009313226,
+    "drawP95Ms": 0.20000000018626451,
+    "overlays": 5,
+    "points": 99,
+    "cities": {
+      "inside": 163,
+      "approaching": 0,
+      "total": 2222
+    },
+    "cells": 28800
+  }
+}

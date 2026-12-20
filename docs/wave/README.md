@@ -11,6 +11,9 @@ works on the device alone. Nothing is shared with anyone yet, and the interface 
 | [PRIVACY.md](PRIVACY.md) | What is kept, what may ever be sent, what never is |
 | [RELIGIOUS_REVIEW.md](RELIGIOUS_REVIEW.md) | How wording and times are reviewed, and what is waiting |
 | [PHASE_2_RENDERER.md](PHASE_2_RENDERER.md) | Living Earth renderer, integration and testing |
+| [PHASE_3_PRAYER_INTELLIGENCE.md](PHASE_3_PRAYER_INTELLIGENCE.md) | Global prayer intelligence: engine, field, boundaries, rendering, time, reminders |
+| [PRAYER_METHODS.md](PRAYER_METHODS.md) · [PRAYER_VALIDATION.md](PRAYER_VALIDATION.md) | Methods with sources; validation results |
+| [PHASE_3_REPORT.md](PHASE_3_REPORT.md) | Phase 3 delivery report |
 
 ## Architecture
 
@@ -68,6 +71,10 @@ Wave is a sixth tab between Quran and Journey. The other five are unchanged.
 | `/wave/seasons`, `/wave/seasons/[id]` | Seasons |
 | `/wave/journey`, `history`, `journal`, `period` | Private history, reflections and intentions, looking back |
 | `/wave/themes` | Seven globe themes |
+| `/wave/prayer` | Global prayer explorer: layers, legend, explored time, local card |
+| `/wave/prayer/cities`, `/wave/prayer/city?id=` | City explorer: search 2,264 places offline, favourites, recents, one city's times |
+| `/wave/prayer/tahajjud` | Tahajjud sanctuary: the night here, the last third across the Earth |
+| `/wave/prayer/about`, `/wave/prayer/settings` | How it works; the globe's method, layers and worship reminders |
 | `/wave/settings`, `notifications`, `location`, `privacy` | Settings |
 
 `waveScreen` wraps each screen: with Wave off it leads to `/home`, and a failure inside shows a message without
@@ -94,9 +101,9 @@ Types are in `src/wave/types.ts`. Service contracts, with what each may send and
 
 | State | Flags |
 | --- | --- |
-| on | `wave`, `advancedGlobe`, `worshipWaves`, `quranIntegration`, `seasons`, `journey` |
+| on | `wave`, `advancedGlobe`, `worshipWaves`, `quranIntegration`, `seasons`, `journey`, `globalPrayer` |
 | preview | `duaRipples`, `lanternCircles`, `premiumThemes` |
-| off | `globalPrayer`, `realtimePresence`, `liveActivities`, `ongoingNotifications`, `subscription`, `rewardedAds` |
+| off | `realtimePresence`, `liveActivities`, `ongoingNotifications`, `subscription`, `rewardedAds` |
 
 `EXPO_PUBLIC_WAVE=0` turns everything off: no tab, routes, reminders or reader line.
 
@@ -112,7 +119,8 @@ node scripts/check-wave-bundle.mjs <export directory>
 
 ## Testing
 
-`test/wave.test.ts` covers flags, catalogue, both languages, schedules, reminders, sessions, storage, circles, privacy,
+`test/prayer-intel.test.ts` covers the prayer picture, explored time, places, worship reminders, settings and strings;
+`packages/lifestyle/test/intel.test.ts` the engine against an independent calculator. `test/wave.test.ts` covers flags, catalogue, both languages, schedules, reminders, sessions, storage, circles, privacy,
 services, duas, seasons, contrast and the globe's arithmetic. From `apps/quran/mobile`:
 
 ```bash
@@ -133,6 +141,6 @@ Results of the Phase 1 checks are in [../DEVELOPMENT_STATUS.md](../DEVELOPMENT_S
 
 ## Remaining phases
 
-3 prayer bands around the Earth · 4 anonymous presence · 5 deeper Quran link · 6 session polish ·
+~~3 prayer bands around the Earth~~ (done: [Phase 3](PHASE_3_PRAYER_INTELLIGENCE.md)) · 4 anonymous presence · 5 deeper Quran link · 6 session polish ·
 7 Dua Ripples · 8 Lantern Circles · 9 Live Activities and ongoing notifications · 10 seasons · 11 premium themes ·
 12 subscriptions · 13 hardening · 14 release. The flags and contracts above mark where each one connects.

@@ -13,6 +13,10 @@ import { useWave } from '../store';
 import { daylight, solarEvents } from './sun';
 import { W, Row, WaveButton } from '../ui';
 import { Sheet } from '../../reader-ui';
+import { PlaceDetails, ProfileLine } from '../prayer/components';
+import { useGlobalProfile } from '../prayer/engine';
+import { placeReport } from '../prayer/place';
+import { DEFAULT_PRAYER_SETTINGS } from '@noor/lifestyle';
 
 import { useIsFocused } from 'expo-router';
 import {
@@ -118,6 +122,8 @@ export const LivingGlobe = memo(function LivingGlobe({
   viewport,
   hidden = false,
   onMode,
+  clock: time,
+  focusTo,
 }: {
   ref?: Ref<GlobeHandle>;
   size: number;
@@ -130,6 +136,10 @@ export const LivingGlobe = memo(function LivingGlobe({
   debug?: SurfaceProps['debug'];
   hidden?: boolean;
   onMode?: (gpu: boolean) => void;
+  /** Explored time for the globe and its sheet. Live time when absent. */
+  clock?: SurfaceProps['clock'];
+  /** A place to turn to and open, such as a city chosen elsewhere. */
+  focusTo?: { latitude: number; longitude: number; name: string; tz?: string; country?: string; key: number } | null;
 }) {
   const t = useT(),
     focused = useIsFocused(),
@@ -245,7 +255,22 @@ export const LivingGlobe = memo(function LivingGlobe({
     [c, size, reduced, lock, onPick, offsetX, offsetY],
   );
   useEffect(() => () => input.dispose(), [input]);
-  const utc = debug?.utc ?? Date.now();
+  const utc = debug?.utc ?? time?.now() ?? Date.now();
+  const prayerOn = waveEnabled('globalPrayer');
+  const { profile, custom } = useGlobalProfile();
+  // The sheet's times use the globe's own method, so they agree with the picture behind it.
+  // Recomputed once a minute of globe time, not on every clock tick.
+  const minute = Math.floor(utc / 60_000);
+  const report = useMemo(
+    () => (prayerOn && selection ? placeReport(selection, minute * 60_000, { ...DEFAULT_PRAYER_SETTINGS, ...profile, custom }) : null),
+    [prayerOn, selection, profile, custom, minute],
+  );
+  useEffect(() => {
+    if (!focusTo) return;
+    const place = { latitude: focusTo.latitude, longitude: focusTo.longitude, name: focusTo.name, tz: focusTo.tz, country: focusTo.country };
+    select(place);
+    c.focus(place, Math.max(c.view.zoom, 2));
+  }, [focusTo, c]);
   // Called by the renderer on every frame. It must stay cheap and must not set React state.
   const update = (g: Cluster[]) => {
     groups.current = g;
@@ -314,6 +339,7 @@ export const LivingGlobe = memo(function LivingGlobe({
               power={power}
               data={data}
               debug={debug}
+              clock={time}
               onReady={() => setReady(true)}
               onFail={fail}
               downgrade={(tier) => (tier === 0 ? retry(2) : setCap((tier - 1) as Tier))}
@@ -402,6 +428,16 @@ export const LivingGlobe = memo(function LivingGlobe({
                 {t('waveSunTimes')} ↑ {clock.format(events.rise)} ↓ {clock.format(events.set)}
               </W>
             )}
+            {report ? (
+              <View style={{ gap: 8 }}>
+                <W as="card">{t('gpThisPlace')}</W>
+                <PlaceDetails report={report} utc={utc} />
+                <ProfileLine />
+                <W as="meta" color="#8794A6">
+                  {t('gpNoPresence')}
+                </W>
+              </View>
+            ) : null}
             {selection.approximate && utc < (data?.expiresAt ?? 0) && (
               <W as="support">≈ {selection.approximate.toLocaleString(language)}</W>
             )}

@@ -73,3 +73,47 @@ export function jdnToDay(jdn: number): string {
   const year = 100 * b + d - 4800 + Math.floor(m / 10);
   return makeDay(year, month, date);
 }
+
+/** Minutes the zone is ahead of UTC at an instant, or null when the zone is unknown. */
+export function zoneOffsetMinutes(instant: Date, timeZone: string): number | null {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+    }).formatToParts(instant);
+    const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+    const local = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute'), get('second'));
+    if (!Number.isFinite(local)) return null;
+    return Math.round((local - Math.floor(instant.getTime() / 1000) * 1000) / 60_000);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The instant of a wall-clock time ("HH:MM") on a day in a zone. Across a daylight saving gap the later
+ * clock wins, so 02:30 on a spring-forward night becomes 03:30; in a repeated hour the first one is taken.
+ */
+export function zonedInstant(day: string, hhmm: string, timeZone: string): Date | null {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hhmm);
+  if (!m || !isDay(day)) return null;
+  const { year, month, date } = parseDay(day);
+  const wall = Date.UTC(year, month - 1, date, Number(m[1]), Number(m[2]));
+  // Try the zone's offsets on either side of the moment; keep those that read back as this wall time.
+  const offsets = new Set<number>();
+  for (const probe of [wall - 86_400_000, wall, wall + 86_400_000]) {
+    const o = zoneOffsetMinutes(new Date(probe), timeZone);
+    if (o === null) return null;
+    offsets.add(o);
+  }
+  const candidates = [...offsets].map((o) => wall - o * 60_000);
+  const exact = candidates.filter((at) => zoneOffsetMinutes(new Date(at), timeZone) === (wall - at) / 60_000);
+  // A repeated hour has two answers: the first. A skipped hour has none: the time after the gap.
+  return new Date(exact.length ? Math.min(...exact) : Math.max(...candidates));
+}

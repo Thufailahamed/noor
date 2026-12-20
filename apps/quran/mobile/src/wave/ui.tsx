@@ -5,7 +5,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { fonts, radius, spacing } from '@noor/design-system';
 import { router, type Href } from 'expo-router';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -408,6 +408,7 @@ export function WavePage({
   tag,
   fallback = '/wave',
   footer,
+  bindLock,
 }: {
   title: string;
   lead?: string;
@@ -417,14 +418,19 @@ export function WavePage({
   tag?: string;
   fallback?: Href;
   footer?: ReactNode;
+  /** Receives a function that stops and restarts scrolling, for a globe or slider inside the page. */
+  bindLock?: { current: (locked: boolean) => void };
 }) {
   const t = useT();
   const insets = useSafeAreaInsets();
+  const [locked, setLocked] = useState(false);
+  if (bindLock) bindLock.current = setLocked;
   const { rtl } = useWaveDirection();
   const back = () => (router.canGoBack() ? router.back() : router.replace(fallback));
   return (
     <View style={{ flex: 1, backgroundColor: wave.space }}>
       <ScrollView
+        scrollEnabled={!locked}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}

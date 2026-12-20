@@ -189,6 +189,12 @@ export default function RootLayout() {
           <Stack.Screen name="wave/settings/location" />
           <Stack.Screen name="wave/settings/privacy" />
           <Stack.Screen name="wave/themes" />
+          <Stack.Screen name="wave/prayer/index" />
+          <Stack.Screen name="wave/prayer/cities" />
+          <Stack.Screen name="wave/prayer/city" />
+          <Stack.Screen name="wave/prayer/tahajjud" />
+          <Stack.Screen name="wave/prayer/about" />
+          <Stack.Screen name="wave/prayer/settings" />
         </Stack>
         <MiniPlayer />
         {onboarded ? <PremiumSheet /> : null}
