@@ -1,4 +1,5 @@
 /** The global prayer explorer: the Earth with its calculated prayer times, and time to move through. */
+import { spacing } from '@noor/design-system';
 import { worldCityById } from '@noor/lifestyle';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +8,7 @@ import { fill } from '../../../src/i18n-life';
 import { useStore, useT } from '../../../src/store';
 import { LivingGlobe } from '../../../src/wave/globe';
 import { Camera } from '../../../src/wave/globe/camera';
-import { useRendering, useStillness } from '../../../src/wave/hooks';
+import { digits, useRendering, useStillness } from '../../../src/wave/hooks';
 import { LayerChips, Legend, LocalPrayerCard, ProfileLine, TimeBar } from '../../../src/wave/prayer/components';
 import { useGlobalPrayerScene } from '../../../src/wave/prayer/engine';
 import { resolveLayer } from '../../../src/wave/prayer/scene';
@@ -15,10 +16,15 @@ import { exploredAt, useExploredTime, useGlobeTime } from '../../../src/wave/pra
 import { waveScreen } from '../../../src/wave/screen';
 import { useWave } from '../../../src/wave/store';
 import { wave } from '../../../src/wave/tokens';
-import { NavRow, Row, SectionTitle, W, WavePage } from '../../../src/wave/ui';
+import { NavRow, Row, useArabic, W, WavePage } from '../../../src/wave/ui';
+import { Eyebrow, IconTile, Panel, PanelHeader, PRAYER_TONE } from '../../../src/wave/prayer/surfaces';
+
+const HALO = 'radial-gradient(circle at 50% 50%, #D9B97826 0%, #7774D914 42%, #05081000 70%)';
 
 function Explorer() {
   const t = useT();
+  const arabic = useArabic();
+  const locale = useStore((s) => (s.language === 'ar' ? 'ar-EG' : 'en-GB'));
   const { width } = useWindowDimensions();
   const { prefs } = useRendering();
   const reduced = useStillness();
@@ -44,43 +50,55 @@ function Explorer() {
   const layer = resolveLayer(settings.layer);
   const counts = scene?.cities;
   return (
-    <WavePage title={t('gpExplorer')} lead={t('gpExplorerLead')} bindLock={scrollLock}>
-      <View style={{ alignItems: 'center' }}>
+    <WavePage title={t('gpExplorer')} lead={t('gpExplorerLead')} identity="salah" bindLock={scrollLock}>
+      <View style={{ alignItems: 'center', marginTop: -spacing.md }}>
+        <View pointerEvents="none" style={{ position: 'absolute', width: size * 1.3, height: size * 1.3, top: -size * 0.15, borderRadius: size, backgroundImage: HALO }} />
         <LivingGlobe size={size} prefs={prefs} control={control} data={data} clock={clock} focusTo={focusTo} lock={lock} />
+        <Row gap={8} style={{ marginTop: spacing.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <ProfileLine />
+          {computing ? (
+            <Row gap={6}>
+              <ActivityIndicator size="small" color={wave.secondary} />
+              <W as="meta" color={wave.muted}>
+                {t('gpComputing')}
+              </W>
+            </Row>
+          ) : null}
+        </Row>
       </View>
-      <Row style={{ justifyContent: 'space-between' }}>
-        <ProfileLine />
-        {computing ? (
-          <Row gap={6}>
-            <ActivityIndicator size="small" color={wave.secondary} />
-            <W as="meta" color={wave.muted}>
-              {t('gpComputing')}
+      <Panel>
+        <PanelHeader icon="layers-outline" title={t('gpLayerPanel')} />
+        <LayerChips value={settings.layer} onChange={(next) => useWave.getState().setGlobalPrayer({ layer: next })} />
+        {counts && layer !== 'none' ? (
+          <View accessibilityLiveRegion="polite" style={{ gap: 4 }}>
+            <Row gap={6} style={{ alignItems: 'flex-end' }}>
+              <W as="counter" color={wave.goldLight} style={{ fontSize: 34, lineHeight: 40 }}>
+                {digits(counts.inside.toLocaleString(locale), arabic)}
+              </W>
+              <W as="support" color={wave.muted} style={{ marginBottom: 6 }}>
+                {`/ ${digits(counts.total.toLocaleString(locale), arabic)}`}
+              </W>
+            </Row>
+            <W as="support" color={wave.secondary}>
+              {layer === 'all'
+                ? fill(t('gpCountFresh'), { n: counts.inside, total: counts.total })
+                : fill(t('gpCountInside'), { n: counts.inside, total: counts.total }) +
+                  (view.upcoming && counts.approaching ? ' ' + fill(t('gpCountApproach'), { n: counts.approaching, m: view.approachMinutes }) : '')}
             </W>
-          </Row>
+          </View>
         ) : null}
-      </Row>
-      <LayerChips value={settings.layer} onChange={(next) => useWave.getState().setGlobalPrayer({ layer: next })} />
-      {counts && layer !== 'none' ? (
-        <W as="support" color={wave.secondary} accessibilityLiveRegion="polite">
-          {layer === 'all'
-            ? fill(t('gpCountFresh'), { n: counts.inside, total: counts.total })
-            : fill(t('gpCountInside'), { n: counts.inside, total: counts.total }) +
-              (view.upcoming && counts.approaching ? ' ' + fill(t('gpCountApproach'), { n: counts.approaching, m: view.approachMinutes }) : '')}
-        </W>
-      ) : null}
+      </Panel>
       <TimeBar utc={utc} exploring={exploring} playing={playing} lock={lock} />
       <Legend layer={settings.layer} />
-      {place ? (
-        <View style={{ borderTopWidth: 1, borderTopColor: wave.border, paddingTop: 12 }}>
-          <LocalPrayerCard />
-        </View>
-      ) : null}
-      <View>
-        <SectionTitle>{t('waveExplore')}</SectionTitle>
-        <NavRow icon="search-outline" title={t('gpCities')} detail={t('gpCitiesDetail')} onPress={() => router.push('/wave/prayer/cities')} />
-        <NavRow icon="moon-outline" title={t('gpTahajjud')} detail={t('gpTahajjudDetail')} onPress={() => router.push('/wave/prayer/tahajjud')} />
-        <NavRow icon="help-circle-outline" title={t('gpAbout')} detail={t('gpAboutDetail')} onPress={() => router.push('/wave/prayer/about')} />
-        <NavRow icon="options-outline" title={t('gpSettings')} detail={t('gpSettingsDetail')} onPress={() => router.push('/wave/prayer/settings')} last />
+      {place ? <LocalPrayerCard /> : null}
+      <View style={{ gap: spacing.sm }}>
+        <Eyebrow icon="compass-outline">{t('waveExplore')}</Eyebrow>
+        <Panel padding={6} gap={0} style={{ paddingHorizontal: 14 }}>
+          <NavRow lead={<IconTile icon="search-outline" />} title={t('gpCities')} detail={t('gpCitiesDetail')} onPress={() => router.push('/wave/prayer/cities')} />
+          <NavRow lead={<IconTile icon="moon-outline" color={PRAYER_TONE.lastThird} />} title={t('gpTahajjud')} detail={t('gpTahajjudDetail')} onPress={() => router.push('/wave/prayer/tahajjud')} />
+          <NavRow lead={<IconTile icon="help-circle-outline" color={wave.emerald} />} title={t('gpAbout')} detail={t('gpAboutDetail')} onPress={() => router.push('/wave/prayer/about')} />
+          <NavRow lead={<IconTile icon="options-outline" color={wave.secondary} />} title={t('gpSettings')} detail={t('gpSettingsDetail')} onPress={() => router.push('/wave/prayer/settings')} last />
+        </Panel>
       </View>
     </WavePage>
   );
