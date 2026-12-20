@@ -24,8 +24,9 @@ export class Camera {
     const k = 125 / (size * this.view.zoom);
     this.view.zoom = clamp(this.view.zoom * ratio, 1, 5);
     this.move(-dx * k, dy * k);
-    this.vx = clamp((-dx * k) / dt, -95, 95);
-    this.vy = clamp((dy * k) / dt, -80, 80);
+    // Blend with the last few moves: one jittery touch sample no longer decides how hard the Earth is flung.
+    this.vx = clamp(this.vx * 0.35 + ((-dx * k) / dt) * 0.65, -95, 95);
+    this.vy = clamp(this.vy * 0.35 + ((dy * k) / dt) * 0.65, -80, 80);
   }
   move(dx: number, dy: number) {
     this.view.longitude = wrap(this.view.longitude + dx);

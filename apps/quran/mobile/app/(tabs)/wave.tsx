@@ -1,8 +1,8 @@
 /** The Living Globe: NOOR Wave's first screen. */
 import { spacing } from '@noor/design-system';
 import { router, type Href } from 'expo-router';
-import { useRef, useState, useMemo } from 'react';
-import { Modal, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { memo, useCallback, useRef, useState, useMemo, type ReactNode } from 'react';
+import { Modal, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { placeDay, prayerLabel, useFormatTime, useNow, usePrayerWindow } from '../../src/life';
 import { countdownText } from '../../src/life-ui';
@@ -72,8 +72,11 @@ function Globe() {
         place ? { latitude: Math.round(place.latitude), longitude: Math.round(place.longitude) } : { latitude: 18, longitude: 39.8 },
       ),
   );
-  const [locked, lock] = useState(false),
-    [offscreen, hide] = useState(false),
+  // Touching the globe only has to stop the page scrolling. Keeping that state inside LockableScroll means a touch
+  // no longer re-renders this whole screen (and the globe with it) just as the drag begins.
+  const scrollLock = useRef<(value: boolean) => void>(() => {});
+  const lock = useCallback((value: boolean) => scrollLock.current(value), []);
+  const [offscreen, hide] = useState(false),
     [gpu, mode] = useState(false);
   const [inspection, inspect] = useState<Inspection>();
   const stats = useRef('');
@@ -91,7 +94,11 @@ function Globe() {
   );
   const renderPrefs = useMemo(() => ({ ...prefs, ...inspection?.prefs }), [prefs, inspection]);
   const [tools, showTools] = useState(false);
-  const shared = { control, prefs: renderPrefs, debug, lock, data: inspection?.data, onMode: mode };
+  // Stable, so the once-a-second clock on this screen does not re-render the globe.
+  const shared = useMemo(
+    () => ({ control, prefs: renderPrefs, debug, lock, data: inspection?.data, onMode: mode }),
+    [control, renderPrefs, debug, lock, inspection?.data],
+  );
   const globe = useRef<GlobeHandle>(null);
   const [full, setFull] = useState(false);
   const [layers, setLayers] = useState(false);
@@ -231,8 +238,8 @@ function Globe() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.background[0] }}>
-      <ScrollView
-        scrollEnabled={!locked}
+      <LockableScroll
+        bind={scrollLock}
         scrollEventThrottle={160}
         onScroll={(e) => hide(e.nativeEvent.contentOffset.y > stage + insets.top + 100)}
         showsVerticalScrollIndicator={false}
@@ -321,7 +328,7 @@ function Globe() {
             ))}
           </View>
         </View>
-      </ScrollView>
+      </LockableScroll>
 
       <Modal
         visible={full}
@@ -366,6 +373,20 @@ function Globe() {
     </View>
   );
 }
+
+const LockableScroll = memo(function LockableScroll({
+  bind,
+  children,
+  ...rest
+}: ScrollViewProps & { bind: { current: (value: boolean) => void }; children: ReactNode }) {
+  const [locked, setLocked] = useState(false);
+  bind.current = setLocked;
+  return (
+    <ScrollView {...rest} scrollEnabled={!locked}>
+      {children}
+    </ScrollView>
+  );
+});
 
 export default waveScreen(Globe);
 

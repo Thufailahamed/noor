@@ -29,8 +29,22 @@ export const storage = async () => {
   const info = await fs.getInfoAsync(path);
   return info.exists ? info.size : 0;
 };
-export const clearHD = () => fs.deleteAsync(path, { idempotent: true });
+export const clearHD = () => {
+  checked.delete(path);
+  return fs.deleteAsync(path, { idempotent: true });
+};
+/**
+ * Files already checked in this session. Hashing several megabytes of JPEG on every mount was the slowest part of
+ * showing the globe again after a tab switch; a file that passed once is not re-read until the app restarts.
+ */
+const checked = new Set<string>();
 async function valid(uri: string) {
+  if (checked.has(uri)) return true;
+  const ok = await hashMatches(uri);
+  if (ok) checked.add(uri);
+  return ok;
+}
+async function hashMatches(uri: string) {
   const hash = await digest(CryptoDigestAlgorithm.SHA256, await new File(uri).bytes());
   return (
     Array.from(new Uint8Array(hash), (v) => v.toString(16).padStart(2, '0')).join('') ===
@@ -62,9 +76,11 @@ export async function loadMaps(t: Tier, hd: boolean) {
       }
       const a = await Asset.fromModule(id).downloadAsync();
       if (!a.localUri) throw Error('missing texture');
+      if (checked.has(a.localUri)) return { localUri: a.localUri };
       const info = await fs.getInfoAsync(a.localUri, { md5: true });
       const key = (['day', 'city', 'cloud'][i] + '-' + (1024 << t)) as keyof typeof hashes;
       if (!info.exists || !info.size || (info.md5 && info.md5 !== hashes[key])) throw Error('damaged texture');
+      checked.add(a.localUri);
       return { localUri: a.localUri };
     }),
   );

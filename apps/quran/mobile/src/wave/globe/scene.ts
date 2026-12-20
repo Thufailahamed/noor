@@ -145,7 +145,9 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
     let previous: GlobeTheme | undefined,
       target: number[] = [];
     let values: number[] | undefined,
-      last = 0;
+      last = 0,
+      uploaded = -1;
+    const matrix = new Float32Array(9);
     function draw({ camera, theme, prefs, utc, reduced, size, data, mesh: override, viewport }: Frame) {
       const axes = basis(camera),
         [r, u, eye] = axes,
@@ -153,7 +155,7 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
       const width = viewport?.width ?? size,
         height = viewport?.height ?? size;
       const setZoom = (program: typeof earth) => gl.uniform2f(program.loc('zoom'), (zoom * size) / width, (zoom * size) / height);
-      const matrix = new Float32Array([r[0], u[0], eye[0], r[1], u[1], eye[1], r[2], u[2], eye[2]]);
+      matrix.set([r[0], u[0], eye[0], r[1], u[1], eye[1], r[2], u[2], eye[2]]);
       const sun = normal(subsolar(utc));
       if (theme !== previous) {
         previous = theme;
@@ -227,7 +229,11 @@ export function createScene(gl: WebGL2RenderingContext, images: TexImageSource[]
           marks.use();
           gl.enable(gl.BLEND);
           gl.bindBuffer(gl.ARRAY_BUFFER, dots);
-          gl.bufferData(gl.ARRAY_BUFFER, points, gl.DYNAMIC_DRAW);
+          // Only send the points when they changed. Most frames are a camera move, which needs no new data.
+          if (uploaded !== layers.version) {
+            gl.bufferData(gl.ARRAY_BUFFER, points, gl.DYNAMIC_DRAW);
+            uploaded = layers.version;
+          }
           marks.attr('position', 4, 9, 0);
           marks.attr('color', 4, 9, 4);
           marks.attr('ring', 1, 9, 8);

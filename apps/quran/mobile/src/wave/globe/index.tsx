@@ -2,7 +2,8 @@ import { useLowPowerMode } from 'expo-battery';
 import { waveEnabled } from '../flags';
 import { Camera } from './camera';
 import { gestures } from './gestures';
-import { atlas, cityIndex, labels, type Place } from './places';
+import { atlas, cityIndex, type Place } from './places';
+import { GlobeLabels, type LabelHandle } from './labels';
 import { distance, project, pick, type Geo } from './geo';
 import type { Tier } from './quality';
 import type { SurfaceProps } from './surface';
@@ -12,7 +13,6 @@ import { useWave } from '../store';
 import { daylight, solarEvents } from './sun';
 import { W, Row, WaveButton } from '../ui';
 import { Sheet } from '../../reader-ui';
-import type { GlobeCamera } from './contract';
 
 import { useIsFocused } from 'expo-router';
 import {
@@ -29,7 +29,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import { Animated, AppState, Image, StyleSheet, View, Text, Pressable, TextInput } from 'react-native';
+import { Animated, AppState, Image, StyleSheet, View, Pressable, TextInput } from 'react-native';
 import { useReduceMotion } from '../../immersive/backdrop';
 import { useStore, useT } from '../../store';
 import { themeById } from '../themes';
@@ -106,7 +106,7 @@ class Boundary extends Component<{ children: ReactNode; fail: () => void }> {
 }
 const neutral = { latitude: 18, longitude: 39.8 };
 const noop = () => {};
-export function LivingGlobe({
+export const LivingGlobe = memo(function LivingGlobe({
   ref,
   size,
   prefs,
@@ -165,19 +165,32 @@ export function LivingGlobe({
   const [selection, select] = useState<Place | null>(null);
   const [query, search] = useState('');
 
-  const [view, setView] = useState<GlobeCamera>({ ...c.view });
   const groups = useRef<Cluster[]>([]);
+  const names = useRef<LabelHandle>(null);
   const theme = themeById(prefs.theme);
   const active = focused && foreground && !hidden && !suspended;
+  // Keep the GPU surface (and its decoded textures) for a while after the globe leaves view: switching tabs or
+  // scrolling back then shows the Earth at once instead of reloading every texture. In the background, or when
+  // suspended, it goes right away.
+  const [warm, setWarm] = useState(active);
+  useEffect(() => {
+    if (active) {
+      setWarm(true);
+      return;
+    }
+    const timer = setTimeout(() => setWarm(false), 20000);
+    return () => clearTimeout(timer);
+  }, [active]);
   const gpu = !still && waveEnabled('advancedGlobe') && attempt < 2 && prefs.quality !== 'still';
   const width = viewport?.width ?? size,
     height = viewport?.height ?? size,
     offsetX = (width - size) / 2,
     offsetY = (height - size) / 2;
-  const key = [size, width, height, prefs.quality, attempt, power, cap, active].join('-');
+  const mounted = gpu && foreground && !suspended && (active || warm);
+  const key = [size, width, height, prefs.quality, attempt, power, cap].join('-');
   useEffect(() => {
     setReady(false);
-  }, [key]);
+  }, [key, mounted]);
   useEffect(() => onMode?.(gpu && ready), [gpu, ready, onMode]);
   useEffect(() => {
     const sub = AppState.addEventListener('memoryWarning', () => {
@@ -233,15 +246,10 @@ export function LivingGlobe({
   );
   useEffect(() => () => input.dispose(), [input]);
   const utc = debug?.utc ?? Date.now();
+  // Called by the renderer on every frame. It must stay cheap and must not set React state.
   const update = (g: Cluster[]) => {
     groups.current = g;
-    if (prefs.labels !== false)
-      setView((prev) =>
-        Math.abs(prev.longitude - c.view.longitude) + Math.abs(prev.latitude - c.view.latitude) + Math.abs(prev.zoom - c.view.zoom) >
-        0.015
-          ? { ...c.view }
-          : prev,
-      );
+    names.current?.show(c.view);
   };
   const events = useMemo(() => (selection?.tz ? solarEvents(selection, debug?.utc ?? Date.now()) : null), [selection, debug?.utc]);
   const clock = useMemo(() => {
@@ -266,10 +274,10 @@ export function LivingGlobe({
             .flatMap((o) => o.path.slice(0, 40).map((p) => ({ ...p, color: o.color ?? theme.accent }))),
         ]
       : [];
-  const names =
-    prefs.labels === false
-      ? []
-      : labels(selection ? [{ ...selection, local: true }, ...places] : places, visible ? view : fallback, size);
+  const labelled = useMemo(() => (selection ? [{ ...selection, local: true }, ...places] : places), [selection, places]);
+  useEffect(() => {
+    if (!visible) names.current?.show(fallback);
+  });
   return (
     <View style={{ width, height }}>
       {!visible && (
@@ -289,7 +297,7 @@ export function LivingGlobe({
           <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.surfaceTint }]} />
         </View>
       )}
-      {active && gpu && (
+      {mounted && (
         <Boundary key={key} fail={fail}>
           <Suspense fallback={null}>
             <Renderer
@@ -335,28 +343,7 @@ export function LivingGlobe({
             />
           ) : null;
         })}
-        {names.map((l) => (
-          <View
-            key={l.text}
-            style={{ position: 'absolute', left: l.x - 52, top: l.y - 3, width: 104, alignItems: 'center', opacity: l.opacity }}
-          >
-            <View style={{ backgroundColor: l.place.local ? theme.accent : '#fff', width: 6, height: 6, borderRadius: 4 }} />
-            <Text
-              numberOfLines={1}
-              style={{
-                fontSize: 11,
-                color: 'white',
-                textShadowColor: 'black',
-                textShadowRadius: 4,
-                backgroundColor: '#05091577',
-                paddingHorizontal: 5,
-                borderRadius: 8,
-              }}
-            >
-              {l.text}
-            </Text>
-          </View>
-        ))}
+        {prefs.labels !== false && <GlobeLabels ref={names} places={labelled} size={size} theme={theme} />}
       </View>
       {visible ? (
         <View
@@ -456,7 +443,7 @@ export function LivingGlobe({
       </Sheet>
     </View>
   );
-}
+});
 
 export function SkyTransition({ sky, reduced }: { sky: string; reduced: boolean }) {
   const previous = useRef(sky);
