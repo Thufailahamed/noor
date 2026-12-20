@@ -44,6 +44,11 @@ export default function Surface(props: SurfaceProps) {
     transitionEnd.current = performance.now() + 850;
     wake.current();
   }, [props.theme, props.prefs, props.data, props.reduced, props.debug]);
+  // The host keeps this surface (and its textures) alive while the tab is out of view, so coming back is instant.
+  // While inactive the loop stops completely; this starts it again.
+  useEffect(() => {
+    if (props.active) wake.current();
+  }, [props.active]);
   async function init(gl: ExpoWebGLRenderingContext) {
     if (!live.current) return;
     stop.current();
@@ -92,12 +97,19 @@ export default function Surface(props: SurfaceProps) {
       function frame() {
         raf = 0;
         if (dead || !scene) return;
+        // Hidden or in the background: draw nothing and schedule nothing. The first frame still draws so the host
+        // knows the surface works.
+        if (!current.current.active && first) {
+          clearTimeout(timer);
+          return;
+        }
         try {
           const now = performance.now(),
             ms = now - last;
           const { control: c, reduced, prefs, rotating, power, debug, update } = current.current;
           const active = c.touching || !!c.target || Math.abs(c.vx) + Math.abs(c.vy) > 0.15;
-          const fps = active ? [30, 60, 60][tier]! : power ? 2 : current.current.data ? 30 : tier === 0 ? 8 : 15;
+          // A finger on the Earth always gets 60 fps: the tier only changes texture and mesh detail.
+          const fps = active ? 60 : power ? 2 : current.current.data ? 30 : tier === 0 ? 8 : 15;
           if (!dirty && ms < 1000 / fps - 2) {
             raf = requestAnimationFrame(frame);
             return;
@@ -124,8 +136,9 @@ export default function Surface(props: SurfaceProps) {
             ready.current = true;
             p.onReady?.();
           }
+          // Every frame: the labels follow the Earth on the UI thread, without a React render.
+          update(groups);
           if (now - info > 65 || dirty) {
-            update(groups);
             info = now;
             if (__DEV__ && debug)
               debug.stats(

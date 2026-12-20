@@ -1,5 +1,5 @@
 import { CITIES } from '@noor/lifestyle';
-import { project, type Geo } from './geo';
+import { basis, dot, fit, normal, type Geo } from './geo';
 import type { GlobeCamera } from './contract';
 import type { RegionBucket } from '../types';
 export type Place = Geo & { name: string; country?: string; tz?: string; local?: boolean; approximate?: number };
@@ -53,8 +53,15 @@ export function center(region: RegionBucket) {
 export function labels(places: Place[], c: GlobeCamera, size: number) {
   if (c.zoom <= 1.15) places = places.filter((p) => p.local);
   const result: { x: number; y: number; opacity: number; place: Place; text: string }[] = [];
+  // Runs on every frame the Earth moves, so the camera's axes are worked out once rather than once per city.
+  const [r, u, f] = basis(c),
+    k = fit * c.zoom;
   for (const place of places) {
-    const { x, y, z, visible } = project(place, c, size);
+    const p = normal(place),
+      z = dot(f, p),
+      x = ((1 + k * dot(r, p)) * size) / 2,
+      y = ((1 - k * dot(u, p)) * size) / 2,
+      visible = z > 0 && x >= 0 && y >= 0 && x <= size && y <= size;
     if (
       !visible ||
       z < 0.18 ||

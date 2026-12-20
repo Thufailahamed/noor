@@ -1,6 +1,6 @@
 import { add, angle, geo, normal, route, scale, clamp, type Vec, type Geo } from './geo';
 import { cityIndex, center, type Place } from './places';
-import type { Beacon, GlobeData, PrayerGeometry } from './contract';
+import type { Beacon, GlobeData, PrayerBand, PrayerGeometry } from './contract';
 import type { GlobeTheme } from '../types';
 export const rgb = (hex: string): Vec => [
   parseInt(hex.slice(1, 3), 16) / 255,
@@ -49,7 +49,7 @@ export function cluster(data: GlobeData, zoom: number): Cluster[] {
   }
   return [...groups.values()];
 }
-type Dot = (v: Vec, size: number, color: Vec, alpha: number, ring?: number) => void;
+type Dot = (x: number, y: number, z: number, size: number, color: Vec, alpha: number, ring?: number) => void;
 function stroke(points: readonly Geo[], fn: (p: Vec, t: number) => void) {
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1]!,
@@ -59,13 +59,19 @@ function stroke(points: readonly Geo[], fn: (p: Vec, t: number) => void) {
     for (let j = 0; j <= steps; j++) fn(at(j / steps), (i - 1 + j / steps) / (points.length - 1));
   }
 }
-// Fill convex cells supplied by the prayer engine with spherical strips.
-function geometry(o: PrayerGeometry, dot: Dot, time: number, reduced: boolean) {
-  if (time < (o.start ?? -Infinity) || time >= (o.end ?? Infinity)) return;
-  const c = rgb(o.color ?? prayer[o.kind]),
-    w = o.width ?? (o.shape === 'band' ? 22 : 5);
-  const a =
-    (o.opacity ?? 0.46) * (reduced ? 1 : Math.min(1, (time - (o.start ?? -Infinity)) / 650, ((o.end ?? Infinity) - time) / 650));
+/** Where an overlay's dots sit on the sphere. It never changes, so it is worked out once per overlay, not every frame. */
+interface Shape {
+  /** x, y, z of each fill dot. */
+  fill: Float32Array;
+  /** x, y, z and the distance along the path (0 to 1) of each line dot. */
+  line: Float32Array;
+}
+const shapes = new WeakMap<PrayerGeometry, Shape>();
+function shape(o: PrayerGeometry): Shape {
+  const known = shapes.get(o);
+  if (known) return known;
+  const fill: number[] = [],
+    line: number[] = [];
   const path = o.path;
   if (o.shape === 'polygon' && path.length > 2) {
     const p = path[0]!;
@@ -73,14 +79,43 @@ function geometry(o: PrayerGeometry, dot: Dot, time: number, reduced: boolean) {
       const l = route(p, path[i - 1]!),
         r = route(p, path[i]!);
       const steps = Math.min(180, Math.ceil(Math.max(angle(normal(p), l(1)), angle(normal(p), r(1))) * 90));
-      for (let j = 1; j <= steps; j++) stroke([geo(l(j / steps)), geo(r(j / steps))], (v) => dot(v, 7, c, a * 0.12));
+      for (let j = 1; j <= steps; j++) stroke([geo(l(j / steps)), geo(r(j / steps))], (v) => fill.push(v[0], v[1], v[2]));
     }
   }
-  stroke(o.shape === 'polygon' && path.length ? [...path, path[0]!] : path, (p, t) => {
-    const gradient = o.travelSeconds && !reduced ? 0.55 + 0.45 * Math.cos(6.283 * (t - time / (1000 * o.travelSeconds))) : 1;
-    dot(p, w * 2, c, a * 0.14 * gradient);
-    dot(p, w, c, a * gradient);
-  });
+  stroke(o.shape === 'polygon' && path.length ? [...path, path[0]!] : path, (v, t) => line.push(v[0], v[1], v[2], t));
+  const made = { fill: Float32Array.from(fill), line: Float32Array.from(line) };
+  shapes.set(o, made);
+  return made;
+}
+// Fill convex cells supplied by the prayer engine with spherical strips.
+function geometry(o: PrayerGeometry, dot: Dot, time: number, reduced: boolean) {
+  if (time < (o.start ?? -Infinity) || time >= (o.end ?? Infinity)) return;
+  const c = rgb(o.color ?? prayer[o.kind]),
+    w = o.width ?? (o.shape === 'band' ? 22 : 5);
+  const a =
+    (o.opacity ?? 0.46) * (reduced ? 1 : Math.min(1, (time - (o.start ?? -Infinity)) / 650, ((o.end ?? Infinity) - time) / 650));
+  const { fill, line } = shape(o);
+  for (let i = 0; i < fill.length; i += 3) dot(fill[i]!, fill[i + 1]!, fill[i + 2]!, 7, c, a * 0.12);
+  const travel = o.travelSeconds && !reduced ? time / (1000 * o.travelSeconds) : null;
+  for (let i = 0; i < line.length; i += 4) {
+    const x = line[i]!,
+      y = line[i + 1]!,
+      z = line[i + 2]!;
+    const gradient = travel === null ? 1 : 0.55 + 0.45 * Math.cos(6.283 * (line[i + 3]! - travel));
+    dot(x, y, z, w * 2, c, a * 0.14 * gradient);
+    dot(x, y, z, w, c, a * gradient);
+  }
+}
+/** A prayer band as a curve along its two edges. Kept per band so the path is not rebuilt every frame. */
+const bands = new WeakMap<PrayerBand, PrayerGeometry>();
+function band(b: PrayerBand): PrayerGeometry {
+  let g = bands.get(b);
+  if (!g) {
+    const path = Array.from({ length: 61 }, (_, i) => ({ latitude: i * 3 - 90, longitude: b.west }));
+    g = { kind: b.prayer, path: [...path, ...path.reverse().map((p) => ({ ...p, longitude: b.east }))], shape: 'curve' };
+    bands.set(b, g);
+  }
+  return g;
 }
 export class Layers {
   data?: GlobeData;
@@ -90,21 +125,44 @@ export class Layers {
   private colors = new Map<string, Vec>();
   points = new Float32Array(9 * 256);
   count = 0;
+  /** Bumped whenever points changes, so the renderer uploads it to the GPU only then. */
+  version = 0;
+  private built?: { data: GlobeData; time: number; zoom: number; reduced: boolean; theme: GlobeTheme; low: boolean };
   build(data: GlobeData, time: number, zoom: number, reduced: boolean, theme: GlobeTheme, low: boolean) {
+    // Pulses and fades read well at 30 updates a second. Rebuilding on every 60 Hz frame only burned the JS thread.
+    const b = this.built;
+    if (
+      b &&
+      b.data === data &&
+      b.zoom === zoom &&
+      b.reduced === reduced &&
+      b.theme === theme &&
+      b.low === low &&
+      time >= b.time &&
+      time - b.time < 33
+    )
+      return this.points.subarray(0, this.count * 9);
+    this.built = { data, time, zoom, reduced, theme, low };
+    this.version++;
     this.count = 0;
-    const dot: Dot = (v, size, c, a, ring = 0) => {
+    const dot: Dot = (x, y, z, size, c, a, ring = 0) => {
       if (this.count >= 120000) return;
       if (this.count * 9 === this.points.length) {
         const next = new Float32Array(this.points.length * 2);
         next.set(this.points);
         this.points = next;
       }
-      const index = this.count++ * 9;
-      this.points.set(v, index);
-      this.points[index + 3] = size;
-      this.points.set(c, index + 4);
-      this.points[index + 7] = a;
-      this.points[index + 8] = ring;
+      const p = this.points,
+        index = this.count++ * 9;
+      p[index] = x;
+      p[index + 1] = y;
+      p[index + 2] = z;
+      p[index + 3] = size;
+      p[index + 4] = c[0];
+      p[index + 5] = c[1];
+      p[index + 6] = c[2];
+      p[index + 7] = a;
+      p[index + 8] = ring;
     };
     if (data !== this.data) {
       this.data = data;
@@ -114,15 +172,7 @@ export class Layers {
     const blend = clamp((zoom - 1.8) / 0.4, 0, 1);
     this.groups = time < (data.expiresAt ?? 0) ? (blend < 0.5 ? this.wide : this.near) : [];
     for (const o of data.overlays ?? []) geometry(o, dot, time, reduced);
-    for (const b of data.prayerBands ?? []) {
-      const path = Array.from({ length: 61 }, (_, i) => ({ latitude: i * 3 - 90, longitude: b.west }));
-      geometry(
-        { kind: b.prayer, path: [...path, ...path.reverse().map((p) => ({ ...p, longitude: b.east }))], shape: 'curve' },
-        dot,
-        time,
-        reduced,
-      );
-    }
+    for (const b of data.prayerBands ?? []) geometry(band(b), dot, time, reduced);
     for (const [groups, weight] of [
       [this.wide, 1 - blend],
       [this.near, blend],
@@ -142,9 +192,9 @@ export class Layers {
           reduced || low || b.animated === false ? 1 : 0.83 + 0.17 * Math.sin((time * 0.00628) / Math.max(3, b.period ?? 6));
         const a = (b.opacity ?? 1) * pulse * weight * Math.min(1, ((data.expiresAt ?? 0) - time) / 1000);
         const size = (b.size ?? clamp(5 + Math.log2(g.approximate), 7, 22)) * Math.sqrt(zoom);
-        if (!low) dot(p, size * 2.7, color, a * 0.35);
-        dot(p, size, color, a, 1);
-        dot(p, size * 0.6, color, a);
+        if (!low) dot(p[0], p[1], p[2], size * 2.7, color, a * 0.35);
+        dot(p[0], p[1], p[2], size, color, a, 1);
+        dot(p[0], p[1], p[2], size * 0.6, color, a);
       }
     }
     for (const arc of (data.duaArcs ?? []).slice(0, 12)) {
@@ -153,18 +203,18 @@ export class Layers {
       const c = rgb(arc.color ?? events[arc.kind ?? 'send']),
         at = route(center(arc.from), center(arc.to));
       const a = Math.min(1, t * 8, (1 - t) * 5);
-      dot(at(0), 18, c, a * 0.65);
+      const from = at(0);
+      dot(from[0], from[1], from[2], 18, c, a * 0.65);
       const head = reduced ? 1 : Math.min(1, t * 1.4);
       for (let j = 0; j <= 240 * head; j++) {
         const u = j / 240;
-        dot(
-          scale(at(u), 1 + clamp(arc.height ?? 0.16, 0, 0.35) * Math.sin(u * Math.PI)),
-          4,
-          c,
-          a * (0.14 + 0.75 * Math.exp((u - head) * 24)),
-        );
+        const v = scale(at(u), 1 + clamp(arc.height ?? 0.16, 0, 0.35) * Math.sin(u * Math.PI));
+        dot(v[0], v[1], v[2], 4, c, a * (0.14 + 0.75 * Math.exp((u - head) * 24)));
       }
-      if (head === 1) dot(at(1), reduced ? 15 : 8 + 80 * (t - 0.71), c, a, 1);
+      if (head === 1) {
+        const to = at(1);
+        dot(to[0], to[1], to[2], reduced ? 15 : 8 + 80 * (t - 0.71), c, a, 1);
+      }
     }
     return this.points.subarray(0, this.count * 9);
   }

@@ -1,11 +1,14 @@
 import { PanResponder, type GestureResponderEvent } from 'react-native';
 import type { Camera } from './camera';
-import { pick, type Geo } from './geo';
+import { clamp, pick, type Geo } from './geo';
 function read(e: GestureResponderEvent) {
   const [a, b] = e.nativeEvent.touches;
   const x = a?.pageX ?? 0,
     y = a?.pageY ?? 0;
-  return { x, y, d: b ? Math.hypot(x - b.pageX, y - b.pageY) : 0, t: Date.now() };
+  // The touch's own timestamp is when the finger moved, not when JavaScript got round to reading it.
+  const t = e.nativeEvent.timestamp;
+  const at = Date.now();
+  return { x, y, d: b ? Math.hypot(x - b.pageX, y - b.pageY) : 0, t: Number.isFinite(t) && t > 0 ? t : at, at };
 }
 export function gestures(
   c: Camera,
@@ -25,7 +28,8 @@ export function gestures(
   function end() {
     lock(false);
     c.touching = false;
-    if (reduced || Date.now() - prev.t > 100) c.stop();
+    // A finger that stopped before lifting leaves the Earth still; a flick keeps it spinning.
+    if (reduced || (prev && Date.now() - prev.at > 100)) c.stop();
     c.wake();
   }
   const responder = PanResponder.create({
@@ -48,7 +52,7 @@ export function gestures(
         dy = v.y - prev.y;
       distance += Math.hypot(dx, dy) + Math.abs(v.d - prev.d);
       if (v.d && prev.d) c.drag(0, 0, v.d / prev.d, size, 0.02);
-      else if (!v.d && !prev.d) c.drag(dx, dy, 1, size, Math.max(0.012, (v.t - prev.t) / 1000));
+      else if (!v.d && !prev.d) c.drag(dx, dy, 1, size, clamp((v.t - prev.t) / 1000, 0.008, 0.1));
       prev = v;
       c.wake();
     },
