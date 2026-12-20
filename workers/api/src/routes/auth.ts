@@ -20,6 +20,7 @@ import { createSession, requireUser, revokeFamily, rotateSession } from '../auth
 import type { AppEnv } from '../env';
 import { exportCircles, leaveAllCircles } from './circles';
 import { googleAuth, googleProof, redeemGoogle } from './google-auth';
+import { revokeAccountPresence } from './wave';
 import { ApiError, clientIp, rateLimit, readBody } from '../http';
 
 export const auth = new Hono<AppEnv>();
@@ -154,6 +155,8 @@ auth.delete('/me', requireUser, limitByIp, async (c) => {
   }
   // Circles this account owns pass to another member first, so a family's circle outlives one account.
   await leaveAllCircles(c.env.DB, id);
+  // Public Wave sessions end now rather than at their lease; the identities go with the account below.
+  await revokeAccountPresence(c.env, id).catch(() => undefined);
   // Foreign keys cascade to all personal data.
   await db.batch([
     db.delete(users).where(eq(users.id, id)),

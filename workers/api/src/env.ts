@@ -1,3 +1,8 @@
+import type { PresenceAggregator } from './wave/aggregator';
+import type { PresenceHub } from './wave/hub';
+import type { PresenceShard } from './wave/shard';
+import type { ParticipationClaims } from './wave/tokens';
+
 export interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
@@ -24,9 +29,22 @@ export interface Env {
   REVENUECAT_PRODUCTS?: string;
   REVENUECAT_WEBHOOK_AUTH?: string;
   REVENUECAT_SANDBOX_REVIEW_USER_ID?: string;
+  // NOOR Wave presence (Phase 4)
+  PRESENCE_SHARD: DurableObjectNamespace<PresenceShard>;
+  PRESENCE_AGGREGATOR: DurableObjectNamespace<PresenceAggregator>;
+  PRESENCE_HUB: DurableObjectNamespace<PresenceHub>;
+  WAVE_LIMITER: RateLimiter;
+  /** "off" turns shared presence off everywhere without a deploy of the app. */
+  WAVE_PRESENCE?: string;
+  /** HMAC key for participation tokens, at least 32 characters. Required outside local and test. */
+  WAVE_TOKEN_SECRET?: string;
+  /** Bearer token for /api/v1/wave/admin/*. Unset means those routes do not exist. */
+  WAVE_ADMIN_TOKEN?: string;
+  /** Lets load tests mint synthetic identities. Refused in production whatever its value. */
+  WAVE_SYNTHETIC_KEY?: string;
 }
 
 export type AppEnv = {
   Bindings: Env;
-  Variables: { requestId: string; userId: string; sessionFamilyId: string };
+  Variables: { requestId: string; userId: string; sessionFamilyId: string; claims: ParticipationClaims };
 };
