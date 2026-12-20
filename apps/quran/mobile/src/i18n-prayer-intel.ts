@@ -225,6 +225,20 @@ export const prayerIntelEn = {
 
   // Dev
   gpDiagnostics: 'Prayer diagnostics',
+  // Premium layout
+  gpNowBadge: 'Now',
+  gpLayerPanel: 'What the globe shows',
+  gpTimePanel: 'Time on the globe',
+  gpStillness: 'Stillness',
+  gpNightArc: 'Tonight',
+  gpAboutT1: 'Times from the sun',
+  gpAboutT2: 'Methods',
+  gpAboutT3: 'Lines on the globe',
+  gpAboutT4: 'Near the poles',
+  gpAboutT5: 'App windows',
+  gpAboutT6: 'Private and offline',
+  gpAboutT7: 'Checked',
+  gpAboutLegends: 'Reading the colours',
 } as const;
 
 export const prayerIntelAr: Record<keyof typeof prayerIntelEn, string> = {
@@ -433,4 +447,17 @@ export const prayerIntelAr: Record<keyof typeof prayerIntelEn, string> = {
   notifPrecautionBody: 'يدخل الفجر الساعة {time}.',
 
   gpDiagnostics: 'تشخيص الصلاة',
+  gpNowBadge: 'الآن',
+  gpLayerPanel: 'ما تعرضه الكرة الأرضية',
+  gpTimePanel: 'الوقت على الكرة الأرضية',
+  gpStillness: 'السكينة',
+  gpNightArc: 'الليلة',
+  gpAboutT1: 'أوقات من الشمس',
+  gpAboutT2: 'طرق الحساب',
+  gpAboutT3: 'الخطوط على الكرة',
+  gpAboutT4: 'قرب القطبين',
+  gpAboutT5: 'فترات التطبيق',
+  gpAboutT6: 'خاص ودون اتصال',
+  gpAboutT7: 'مُتحقَّق منه',
+  gpAboutLegends: 'قراءة الألوان',
 };

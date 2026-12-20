@@ -154,7 +154,7 @@ function Globe() {
             {prayerOn ? (
               <View style={{ gap: 10, paddingBottom: 8 }}>
                 <LayerChips value={layer} onChange={(next) => useWave.getState().setGlobalPrayer({ layer: next })} />
-                <Legend layer={layer} />
+                <Legend layer={layer} framed={false} />
                 <WaveButton
                   kind="secondary"
                   label={t('gpSettings')}

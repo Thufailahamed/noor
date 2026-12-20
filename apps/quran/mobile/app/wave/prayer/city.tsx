@@ -1,17 +1,19 @@
 /** One city's prayer times: today, tomorrow, the prayer now, the night, and how they were found. */
+import { spacing } from '@noor/design-system';
 import { addDays, cityLabel, METHOD_INFO, worldCityById, zonedInstant } from '@noor/lifestyle';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { fill } from '../../../src/i18n-life';
-import { setPlace, useHijri, isRamadanDay, useNow } from '../../../src/life';
+import { isRamadanDay, setPlace, useHijri, useNow } from '../../../src/life';
 import { useStore, useT } from '../../../src/store';
 import { PlaceDetails } from '../../../src/wave/prayer/components';
 import { placeReport } from '../../../src/wave/prayer/place';
+import { Badge, Footnote, Panel, PanelHeader, PRAYER_TONE } from '../../../src/wave/prayer/surfaces';
 import { waveScreen } from '../../../src/wave/screen';
 import { useWave } from '../../../src/wave/store';
 import { wave } from '../../../src/wave/tokens';
-import { Notice, SectionTitle, W, WaveButton, WaveIconButton, WavePage } from '../../../src/wave/ui';
+import { Notice, WaveButton, WaveIconButton, WavePage } from '../../../src/wave/ui';
 
 function City() {
   const t = useT();
@@ -44,10 +46,12 @@ function City() {
       </WavePage>
     );
   }
+  const glow = report.current ? PRAYER_TONE[report.current.name] : wave.gold;
   return (
     <WavePage
       title={city.name}
       lead={cityLabel(city)}
+      identity="salah"
       fallback="/wave/prayer/cities"
       trailing={
         <WaveIconButton
@@ -58,31 +62,35 @@ function City() {
         />
       }
     >
-      <SectionTitle>{t('gpToday')}</SectionTitle>
-      <PlaceDetails report={report} utc={now.getTime()} />
+      <Panel glow={glow}>
+        <PanelHeader icon="today-outline" title={t('gpToday')} trailing={<Badge label={city.tz.split('/').pop()!.replace(/_/g, ' ')} color={wave.secondary} icon="time-outline" />} />
+        <PlaceDetails report={report} utc={now.getTime()} />
+      </Panel>
       {tomorrow?.times ? (
-        <View>
-          <SectionTitle>{t('gpTomorrow')}</SectionTitle>
+        <Panel glow={wave.indigo}>
+          <PanelHeader icon="calendar-outline" color={wave.secondary} title={t('gpTomorrow')} />
           <PlaceDetails report={{ ...tomorrow, current: null, next: null, night: null }} utc={now.getTime()} />
-        </View>
+        </Panel>
       ) : null}
-      <W as="meta" color={wave.muted}>
+      <Footnote icon="compass-outline">
         {`${fill(t('gpCalculatedWith'), { method: METHOD_INFO[prayer.method].name })} · ${t(prayer.madhab === 'hanafi' ? 'prayerAsrHanafi' : 'prayerAsrStandard')} · ${city.tz}`}
-      </W>
-      <WaveButton icon="globe-outline" label={t('gpShowOnGlobe')} onPress={() => router.push({ pathname: '/wave/prayer', params: { city: city.id } })} />
-      <WaveButton
-        kind="secondary"
-        icon="location-outline"
-        label={t('gpUseAsMine')}
-        onPress={() => {
-          setPlace({ name: city.name, country: city.country, cc: city.cc, latitude: city.lat, longitude: city.lng, tz: city.tz, source: 'city' });
-          setSaved(true);
-        }}
-      />
+      </Footnote>
+      <View style={{ gap: spacing.sm }}>
+        <WaveButton icon="globe-outline" label={t('gpShowOnGlobe')} onPress={() => router.push({ pathname: '/wave/prayer', params: { city: city.id } })} />
+        <WaveButton
+          kind="secondary"
+          icon="location-outline"
+          label={t('gpUseAsMine')}
+          onPress={() => {
+            setPlace({ name: city.name, country: city.country, cc: city.cc, latitude: city.lat, longitude: city.lng, tz: city.tz, source: 'city' });
+            setSaved(true);
+          }}
+        />
+      </View>
       {saved ? (
-        <W as="support" color={wave.emerald} accessibilityLiveRegion="polite">
-          {fill(t('gpUsedAsMine'), { city: city.name })}
-        </W>
+        <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
+          <Badge label={fill(t('gpUsedAsMine'), { city: city.name })} color={wave.emerald} icon="checkmark-circle" />
+        </View>
       ) : null}
     </WavePage>
   );
