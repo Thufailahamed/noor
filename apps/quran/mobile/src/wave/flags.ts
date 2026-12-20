@@ -29,7 +29,7 @@ export type WaveFlag =
 export const WAVE_FLAGS: Readonly<Record<WaveFlag, FlagState>> = {
   wave: 'on',
   advancedGlobe: 'on',
-  globalPrayer: 'off', // Phase 3
+  globalPrayer: 'on', // Phase 3
   realtimePresence: 'off', // Phase 4
   worshipWaves: 'on',
   quranIntegration: 'on',

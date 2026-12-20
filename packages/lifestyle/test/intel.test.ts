@@ -57,13 +57,11 @@ import {
   zonedInstant,
   zoneOffsetMinutes,
   type Coords,
-  type DayTimes,
   type MethodId,
   type PrayerSettings,
 } from '../src';
 
 const require = createRequire(import.meta.url);
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const PrayTimes = require('praytimes') as new (method?: string) => {
   setMethod(m: string): void;
   adjust(p: Record<string, unknown>): void;

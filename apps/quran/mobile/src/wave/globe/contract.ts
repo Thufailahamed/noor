@@ -7,7 +7,16 @@ import type { Salah } from '@noor/lifestyle';
 import type { DuaRipple, GlobeTheme, RegionBucket, RegionalPresence, RenderingQuality } from '../types';
 
 export type GlobeLayer =
-  'surface' | 'day-night' | 'clouds' | 'atmosphere' | 'city-lights' | 'stars' | 'prayer-bands' | 'beacons' | 'dua-arcs';
+  | 'surface'
+  | 'day-night'
+  | 'clouds'
+  | 'atmosphere'
+  | 'city-lights'
+  | 'stars'
+  | 'prayer-bands'
+  | 'prayer-field'
+  | 'beacons'
+  | 'dua-arcs';
 
 /** What one renderer can draw. The interface offers a layer only when it is here. */
 export interface GlobeCapabilities {
@@ -64,7 +73,24 @@ export interface Beacon extends RegionalPresence {
   visible?: boolean;
   animated?: boolean;
 }
+/**
+ * Calculated prayer conditions over the whole Earth, as an equirectangular colour image: column 0 at 180° W,
+ * row 0 at the north pole, premultiplied RGBA. The renderer drapes it over the surface and fades between
+ * versions. It carries no person and no position of a person.
+ */
+export interface PrayerFieldTexture {
+  width: number;
+  height: number;
+  pixels: Uint8Array;
+  /** Changes whenever the pixels do. */
+  version: number;
+  /** 0 hides it. */
+  strength: number;
+}
+
 export interface GlobeData {
+  /** Calculated prayer regions. Separate from `beacons`, which are anonymous participation (Phase 4). */
+  field?: PrayerFieldTexture;
   overlays?: readonly PrayerGeometry[];
   windows?: readonly (import('../types').PrayerWindow & { region: RegionBucket })[];
   threshold?: number;
@@ -102,7 +128,7 @@ export interface GlobeRendererProps {
 export const HOME_LONGITUDE = 39.8;
 
 export const EARTH_CAPABILITIES: GlobeCapabilities = {
-  layers: ['surface', 'day-night', 'clouds', 'atmosphere', 'city-lights', 'stars', 'prayer-bands', 'beacons', 'dua-arcs'],
+  layers: ['surface', 'day-night', 'clouds', 'atmosphere', 'city-lights', 'stars', 'prayer-bands', 'prayer-field', 'beacons', 'dua-arcs'],
   zoom: true,
   liveDaylight: true,
 };

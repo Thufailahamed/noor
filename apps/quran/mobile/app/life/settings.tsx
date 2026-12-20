@@ -2,6 +2,8 @@ import { withJourneyTheme, JourneyPage, JourneyCard } from '../../src/journey-ui
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { fonts, radius, spacing } from '@noor/design-system';
 import {
+  clampCustom,
+  DEFAULT_CUSTOM_METHOD,
   DEFAULT_PRAYER_SETTINGS,
   METHOD_INFO,
   METHODS,
@@ -270,6 +272,39 @@ function PrayerSettingsScreen() {
         })}
       </JourneyCard>
 
+      {prayer.method === 'Custom' ? (
+        <JourneyCard title={t('gpCustomAngles')}>
+          {(
+            [
+              { key: 'fajrAngle', label: 'gpFajrAngle', min: 10, max: 22, step: 0.5, unit: '°' },
+              { key: 'ishaAngle', label: 'gpIshaAngle', min: 10, max: 22, step: 0.5, unit: '°' },
+              { key: 'ishaInterval', label: 'gpIshaInterval', min: 0, max: 180, step: 5, unit: ` ${t('minutesUnit')}` },
+              { key: 'maghribAngle', label: 'gpMaghribAngle', min: 0, max: 6, step: 0.5, unit: '°' },
+            ] as const
+          ).map((f) => {
+            const custom = prayer.custom ?? DEFAULT_CUSTOM_METHOD;
+            return (
+              <View key={f.key} style={{ flexDirection: row, alignItems: 'center', justifyContent: 'space-between' }}>
+                <T variant="label" style={{ flexShrink: 1 }}>
+                  {t(f.label)}
+                </T>
+                <Stepper
+                  label={t(f.label)}
+                  value={custom[f.key]}
+                  min={f.min}
+                  max={f.max}
+                  step={f.step}
+                  format={(n) => (f.key === 'ishaInterval' && n === 0 ? t('gpIshaIshaAngleShort') : `${n}${f.unit}`)}
+                  onChange={(n) => setPrayer({ custom: clampCustom({ ...custom, [f.key]: n }) })}
+                />
+              </View>
+            );
+          })}
+        </JourneyCard>
+      ) : null}
+
+      <ManualCard />
+
       <JourneyCard title={t('prayerAsr')}>
         <Chips<Madhhab>
           options={[
@@ -323,6 +358,72 @@ function PrayerSettingsScreen() {
         <Note>{t('prayerNote')}</Note>
       </Card>
     </JourneyPage>
+  );
+}
+
+const MANUAL_NAMES = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
+const HHMM = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+/** A mosque timetable entered by hand: it replaces the calculated times for the person's own place. */
+function ManualCard() {
+  const t = useT();
+  const { row, align } = useDirection();
+  const p = usePalette();
+  const place = useStore((s) => s.place);
+  const prayer = useStore((s) => s.prayer);
+  const update = useStore((s) => s.update);
+  const [draft, setDraft] = useState<Record<string, string>>(() => ({ ...prayer.manual?.times }));
+  const [invalid, setInvalid] = useState(false);
+  const on = !!prayer.manual?.enabled;
+  const save = () => {
+    const filled = MANUAL_NAMES.filter((n) => draft[n]?.trim());
+    const values = filled.map((n) => draft[n]!.trim());
+    const minutes = values.map((v) => (HHMM.test(v) ? Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) : NaN));
+    const ordered = minutes.every((m, i) => Number.isFinite(m) && (i === 0 || m > minutes[i - 1]!));
+    if (!filled.length || !ordered) {
+      setInvalid(true);
+      return;
+    }
+    setInvalid(false);
+    update({ prayer: { ...prayer, manual: { enabled: true, times: Object.fromEntries(filled.map((n, i) => [n, values[i]!])) } } });
+  };
+  return (
+    <JourneyCard title={t('gpManual')}>
+      <T variant="caption" secondary style={{ textAlign: align }}>
+        {t('gpManualBody')}
+      </T>
+      {!place?.tz ? (
+        <Note>{t('gpManualNeedsZone')}</Note>
+      ) : (
+        <>
+          {MANUAL_NAMES.map((name) => (
+            <View key={name} style={{ flexDirection: row, alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+              <T variant="label">{t(PRAYER_LABEL[name])}</T>
+              <TextInput
+                value={draft[name] ?? ''}
+                onChangeText={(v) => setDraft({ ...draft, [name]: v })}
+                placeholder="HH:MM"
+                placeholderTextColor={p.textSecondary}
+                accessibilityLabel={`${t(PRAYER_LABEL[name])} HH:MM`}
+                keyboardType="numbers-and-punctuation"
+                maxLength={5}
+                style={{ minWidth: 88, borderWidth: 1, borderColor: p.border, borderRadius: radius.md, paddingVertical: 8, paddingHorizontal: 12, color: p.text, fontFamily: fonts.medium, textAlign: 'center' }}
+              />
+            </View>
+          ))}
+          {invalid ? <Note icon="alert-circle-outline">{t('gpManualInvalid')}</Note> : null}
+          {on ? <Note icon="checkmark-circle-outline">{t('gpManualOn')}</Note> : null}
+          <Button label={t('gpManualSave')} onPress={save} />
+          {on ? (
+            <Button
+              label={t('gpManualClear')}
+              quiet
+              onPress={() => update({ prayer: { ...prayer, manual: { enabled: false, times: prayer.manual?.times ?? {} } } })}
+            />
+          ) : null}
+        </>
+      )}
+    </JourneyCard>
   );
 }
 

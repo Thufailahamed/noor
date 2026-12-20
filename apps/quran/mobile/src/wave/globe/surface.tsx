@@ -19,6 +19,15 @@ export interface SurfaceProps extends GlobeRendererProps {
   update: (groups: Cluster[]) => void;
   downgrade: (tier: Tier) => void;
   debug?: { utc?: number; mesh?: Tier; stats: (s: string) => void };
+  /** The globe's instant when it is not now (time exploration). `running` while time plays forward. */
+  clock?: { now(): number; running: boolean };
+}
+
+/** How often the picture changes by itself: arcs and markers pulse; prayer lines only drift slowly. */
+function motion(data: SurfaceProps['data']): 'fast' | 'slow' | 'none' {
+  if (!data) return 'none';
+  if (data.beacons?.length || data.duaArcs?.length || data.prayerBands?.length) return 'fast';
+  return data.overlays?.some((o) => o.travelSeconds) ? 'slow' : 'none';
 }
 export default function Surface(props: SurfaceProps) {
   const current = useRef(props);
@@ -43,7 +52,7 @@ export default function Surface(props: SurfaceProps) {
   useEffect(() => {
     transitionEnd.current = performance.now() + 850;
     wake.current();
-  }, [props.theme, props.prefs, props.data, props.reduced, props.debug]);
+  }, [props.theme, props.prefs, props.data, props.reduced, props.debug, props.clock]);
   // The host keeps this surface (and its textures) alive while the tab is out of view, so coming back is instant.
   // While inactive the loop stops completely; this starts it again.
   useEffect(() => {
@@ -106,10 +115,12 @@ export default function Surface(props: SurfaceProps) {
         try {
           const now = performance.now(),
             ms = now - last;
-          const { control: c, reduced, prefs, rotating, power, debug, update } = current.current;
+          const { control: c, reduced, prefs, rotating, power, debug, update, clock } = current.current;
           const active = c.touching || !!c.target || Math.abs(c.vx) + Math.abs(c.vy) > 0.15;
-          // A finger on the Earth always gets 60 fps: the tier only changes texture and mesh detail.
-          const fps = active ? 60 : power ? 2 : current.current.data ? 30 : tier === 0 ? 8 : 15;
+          const moving = motion(current.current.data);
+          // A finger on the Earth always gets 60 fps: the tier only changes texture and mesh detail. A prayer field
+          // fading into the next one gets 30; the slow drift of prayer lines needs no more than 12.
+          const fps = active ? 60 : power ? 2 : moving === 'fast' || scene.fading() || clock?.running ? 30 : moving === 'slow' ? 12 : tier === 0 ? 8 : 15;
           if (!dirty && ms < 1000 / fps - 2) {
             raf = requestAnimationFrame(frame);
             return;
@@ -121,7 +132,7 @@ export default function Surface(props: SurfaceProps) {
             theme: current.current.theme,
             size: p.size,
             viewport: p.viewport,
-            utc: debug?.utc ?? Date.now(),
+            utc: debug?.utc ?? clock?.now() ?? Date.now(),
             reduced,
             data: current.current.data,
             mesh: debug?.mesh,
@@ -154,7 +165,8 @@ export default function Surface(props: SurfaceProps) {
           dirty = false;
           if (
             (reduced ||
-              (!rotating && !current.current.data && (tier === 0 || prefs.cloudMotion === false || prefs.clouds === false))) &&
+              (!rotating && moving === 'none' && !clock?.running && (tier === 0 || prefs.cloudMotion === false || prefs.clouds === false))) &&
+            !scene.fading() &&
             !active &&
             (reduced || now > transitionEnd.current)
           )

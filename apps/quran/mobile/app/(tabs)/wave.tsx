@@ -2,7 +2,7 @@
 import { spacing } from '@noor/design-system';
 import { router, type Href } from 'expo-router';
 import { memo, useCallback, useRef, useState, useMemo, type ReactNode } from 'react';
-import { Modal, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { placeDay, prayerLabel, useFormatTime, useNow, usePrayerWindow } from '../../src/life';
 import { countdownText } from '../../src/life-ui';
@@ -37,12 +37,16 @@ import { Camera } from '../../src/wave/globe/camera';
 import type { Inspection } from '../../src/wave/dev/inspector';
 import { GLOBE_THEMES } from '../../src/wave/themes';
 import { Choices } from '../../src/wave/ui';
+import { LayerChips, Legend, LocalPrayerCard } from '../../src/wave/prayer/components';
+import { useGlobalPrayerScene } from '../../src/wave/prayer/engine';
 const Inspector = __DEV__
   ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro strips the fixture module from release builds.
     (require('../../src/wave/dev/inspector') as typeof import('../../src/wave/dev/inspector')).Inspector
   : null;
 
 const PLACES: readonly { flag: WaveFlag; icon: IconName; title: StringKey; detail: StringKey; href: Href }[] = [
+  { flag: 'globalPrayer', icon: 'globe-outline', title: 'gpExplorer', detail: 'gpExplorerDetail', href: '/wave/prayer' },
+  { flag: 'globalPrayer', icon: 'moon-outline', title: 'gpTahajjud', detail: 'gpTahajjudDetail', href: '/wave/prayer/tahajjud' },
   { flag: 'worshipWaves', icon: 'radio-outline', title: 'waveWaves', detail: 'waveWavesDetail', href: '/wave/waves' },
   { flag: 'lanternCircles', icon: 'bonfire-outline', title: 'waveCircles', detail: 'waveCirclesDetail', href: '/wave/circles' },
   { flag: 'duaRipples', icon: 'hand-left-outline', title: 'waveDuas', detail: 'waveDuasDetail', href: '/wave/duas' },
@@ -93,11 +97,21 @@ function Globe() {
     [inspection],
   );
   const renderPrefs = useMemo(() => ({ ...prefs, ...inspection?.prefs }), [prefs, inspection]);
+  // The calculated prayer layer, from live time only. A developer sample replaces it while one is shown.
+  const prayerOn = waveEnabled('globalPrayer');
+  const layer = useWave((s) => s.globalPrayer.layer);
+  const prayerScene = useGlobalPrayerScene({
+    utc: Math.floor(now.getTime() / 20_000) * 20_000,
+    reduced,
+    enabled: prayerOn && !inspection?.data && !offscreen,
+    low: prefs.quality === 'low',
+  });
+  const globeData = inspection?.data ?? prayerScene.data;
   const [tools, showTools] = useState(false);
   // Stable, so the once-a-second clock on this screen does not re-render the globe.
   const shared = useMemo(
-    () => ({ control, prefs: renderPrefs, debug, lock, data: inspection?.data, onMode: mode }),
-    [control, renderPrefs, debug, lock, inspection?.data],
+    () => ({ control, prefs: renderPrefs, debug, lock, data: globeData, onMode: mode }),
+    [control, renderPrefs, debug, lock, globeData],
   );
   const globe = useRef<GlobeHandle>(null);
   const [full, setFull] = useState(false);
@@ -136,6 +150,21 @@ function Globe() {
           </>
         ) : (
           <>
+            {prayerOn ? (
+              <View style={{ gap: 10, paddingBottom: 8 }}>
+                <LayerChips value={layer} onChange={(next) => useWave.getState().setGlobalPrayer({ layer: next })} />
+                <Legend layer={layer} />
+                <WaveButton
+                  kind="secondary"
+                  label={t('gpSettings')}
+                  onPress={() => {
+                    setLayers(false);
+                    setFull(false);
+                    router.push('/wave/prayer/settings');
+                  }}
+                />
+              </View>
+            ) : null}
             <SettingRow
               title={t('waveLayerTurn')}
               value={prefs.autoRotate}
@@ -292,7 +321,11 @@ function Globe() {
             now={now}
             onJoin={() => begin(lead.wave, lead.wave.defaultDuration)}
           />
-          {next ? (
+          {prayerOn && place && next ? (
+            <Pressable accessibilityRole="button" accessibilityHint={t('gpOpenExplorer')} onPress={() => router.push('/wave/prayer')}>
+              <LocalPrayerCard compact />
+            </Pressable>
+          ) : next ? (
             <Row style={{ justifyContent: 'space-between' }}>
               <View style={{ flex: 1 }}>
                 <W as="meta" color={wave.muted}>

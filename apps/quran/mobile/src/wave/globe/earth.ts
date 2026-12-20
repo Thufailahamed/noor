@@ -29,8 +29,8 @@ export const fragment = `
 precision highp float;
 varying vec3 N;
 varying vec2 uv;
-uniform sampler2D surface,lights,clouds;
-uniform vec3 sun,eye,air,tint,city;
+uniform sampler2D surface,lights,clouds,field0,field1;
+uniform vec3 sun,eye,air,tint,city,fieldMix;
 uniform vec4 grade,options;
 uniform float drift;
 void main(){
@@ -58,6 +58,11 @@ void main(){
  float cloud=texture2D(clouds,coord).r;
  if(options.w>1.5)color*=1.-.28*texture2D(clouds,coord+vec2(.0015,.0008)).r*day;
  color=mix(color,vec3(.038,.054,.09)+day*(.26+.78*lit)+warm*.17,cloud*.85);
+ }
+ if(fieldMix.y>0.){
+ // Calculated prayer regions, premultiplied: a light veil on the day side, a soft glow on the night side.
+ vec4 f=mix(texture2D(field0,uv),texture2D(field1,uv),fieldMix.x)*fieldMix.y;
+ color=color*(1.-f.a*.42)+f.rgb*(.42+.5*(1.-day));
  }
  float horizon=1.-mu;
  float depth=options.w<.5?horizon*horizon:1.-exp(-.095/max(.014,mu*mu+.01));

@@ -3,6 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { track } from '../../src/analytics/service';
 import { fonts, spacing } from '@noor/design-system';
 import { addDays, METHOD_INFO, SALAH } from '@noor/lifestyle';
+import { adjustedNames } from '../../src/wave/prayer/place';
 import { router } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { Pressable, View } from 'react-native';
@@ -12,6 +13,7 @@ import { LinkRow, Note, useDirection } from '../../src/kit';
 import {
   hijriLabel,
   placeDay,
+  PRAYER_LABEL,
   useFormatTime,
   useHijri,
   useHijriToday,
@@ -162,6 +164,12 @@ function Prayer() {
       {place.tz && DEVICE_ZONE && place.tz !== DEVICE_ZONE ? (
         <Note icon="globe-outline">{fill(t('prayerZoneNote'), { zone: place.tz })}</Note>
       ) : null}
+      {times?.polar ? (
+        <Note icon="sunny-outline">{t('gpBasisPolar')}</Note>
+      ) : adjustedNames(times).length ? (
+        <Note icon="compass-outline">{fill(t('gpBasisNotice'), { names: adjustedNames(times).map((n) => t(PRAYER_LABEL[n])).join(', ') })}</Note>
+      ) : null}
+      {prayer.manual?.enabled ? <Note icon="business-outline">{t('gpManualOn')}</Note> : null}
       <Note>{t('prayerNote')}</Note>
       <T variant="caption" secondary style={{ textAlign: align }}>
         {METHOD_INFO[prayer.method].detail}

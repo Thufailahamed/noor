@@ -9,6 +9,10 @@ import { GLOBE_THEMES } from '../themes';
 import type { RenderingPreferences } from '../types';
 import type { Camera } from '../globe/camera';
 import type { Tier } from '../globe/quality';
+import { DEFAULT_PRAYER_SETTINGS, GRID } from '@noor/lifestyle';
+import { prayerDiagnostics } from '../prayer/diagnostics';
+import { clearFieldCache, fieldCacheStats } from '../prayer/engine';
+import { useStore } from '../../store';
 export type Inspection = { utc?: number; mesh?: Tier; prefs?: Partial<RenderingPreferences>; data?: GlobeData };
 export function Inspector({ apply, camera, stats }: { apply: (v?: Inspection) => void; camera: Camera; stats: string }) {
   const [date, time] = useState(new Date().toISOString()),
@@ -27,6 +31,7 @@ export function Inspector({ apply, camera, stats }: { apply: (v?: Inspection) =>
     <View style={{ gap: 8 }}>
       <Text style={{ color: 'orange' }}>NOOR_WAVE_DEVELOPMENT_FIXTURES · Samples only</Text>
       <Text style={{ color: 'white' }}>{stats}</Text>
+      <PrayerDiagnostics point={point} utc={utc} />
       <TextInput value={date} onChangeText={time} style={{ color: 'white', padding: 8 }} />
       <TextInput value={coords} onChangeText={set} style={{ color: 'white', padding: 8 }} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
@@ -106,6 +111,37 @@ export function Inspector({ apply, camera, stats }: { apply: (v?: Inspection) =>
         )}
         {([0, 1, 2] as const).map((mesh) => button('mesh ' + mesh, () => apply({ mesh })))}
       </View>
+    </View>
+  );
+}
+
+function PrayerDiagnostics({ point, utc }: { point: { latitude: number; longitude: number }; utc: number }) {
+  const prayer = useStore((s) => s.prayer);
+  const [, refresh] = useState(0);
+  const cache = fieldCacheStats();
+  // The newest fine field of the reference profile, if one has been computed this session.
+  const field = cache.fields.find((f) => f.spec.cols === GRID.fine.cols) ?? cache.fields[0] ?? null;
+  const lines = prayerDiagnostics(point, utc, { ...DEFAULT_PRAYER_SETTINGS, ...prayer, manual: undefined }, field);
+  return (
+    <View style={{ gap: 2 }}>
+      <Text style={{ color: '#9A7CFF' }}>Prayer diagnostics</Text>
+      {lines.map((l) => (
+        <Text key={l} style={{ color: 'white', fontSize: 11 }}>
+          {l}
+        </Text>
+      ))}
+      <Text style={{ color: '#A4AFBE', fontSize: 11 }}>
+        {`field cache ${cache.entries}/${4} · hits ${cache.hits} · misses ${cache.misses} · last field ${cache.computeMs.toFixed(0)} ms · last picture ${cache.composeMs} ms`}
+      </Text>
+      <Pressable
+        onPress={() => {
+          clearFieldCache();
+          refresh((n) => n + 1);
+        }}
+        style={{ padding: 9, backgroundColor: '#152338', borderRadius: 8, alignSelf: 'flex-start' }}
+      >
+        <Text style={{ color: 'white' }}>Clear prayer field cache</Text>
+      </Pressable>
     </View>
   );
 }

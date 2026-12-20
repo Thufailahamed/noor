@@ -14,7 +14,9 @@ import { fill } from './i18n-life';
 import { strings, type StringKey } from './i18n';
 import { isDone, isDue } from './habits/engine';
 import { HABIT_LIBRARY } from './habits/library';
-import { hijriConverter, prayerLabel, timesFor } from './life';
+import { deviceZone, hijriConverter, prayerLabel, timesFor } from './life';
+import { dedupeReminders, planWorshipReminders, type WorshipReminder } from './worship-reminders';
+import { inQuietHours } from './wave/schedule';
 import { useStore } from './store';
 import { anyWaveReminder, waveReminderSignature, waveReminders } from './wave/reminders';
 import { useWave } from './wave/store';
@@ -155,6 +157,25 @@ export function prayerNotification(a: PlannedPrayerAlert, t: Translate, time: (d
   }
 }
 
+/** The notification for a worship reminder that follows prayer times. */
+export function worshipNotification(w: WorshipReminder, t: Translate, time: (d: Date) => string): Planned {
+  const base = { date: w.date, url: w.url, channel: w.channel };
+  switch (w.kind) {
+    case 'adhkar-morning':
+      return { ...base, title: t('notifMorningTitle'), body: t('notifAdhkarBody') };
+    case 'adhkar-evening':
+      return { ...base, title: t('notifEveningTitle'), body: t('notifAdhkarBody') };
+    case 'last-third':
+      return { ...base, title: t('notifLastThirdTitle'), body: t('notifLastThirdBody') };
+    case 'kahf':
+      return { ...base, title: t('notifKahfTitle'), body: t('notifKahfBody') };
+    case 'post-salah':
+      return { ...base, title: fill(t('notifPostSalahTitle'), { prayer: t((w.prayer ?? 'dhuhr') as StringKey) }), body: t('notifPostSalahBody') };
+    case 'suhoor-precaution':
+      return { ...base, title: t('notifPrecautionTitle'), body: fill(t('notifPrecautionBody'), { time: w.time ? time(w.time) : '' }) };
+  }
+}
+
 /** Prayer alerts from now, soonest first, for the next few days. */
 export function upcomingPrayerAlerts(now = new Date(), days = 4): PlannedPrayerAlert[] {
   const s = useStore.getState();
@@ -244,25 +265,27 @@ export function plannedReminders(now = new Date(), limit = LIMIT): Planned[] {
           });
         }
       }
-      if (r.adhkar && i < 4) {
-        // Morning adhkar belong between Fajr and sunrise; evening ones after Asr.
-        const morning = new Date(Math.min(times.fajr.getTime() + 20 * 60_000, (times.fajr.getTime() + times.sunrise.getTime()) / 2));
-        out.push({
-          date: morning,
-          title: t('notifMorningTitle'),
-          body: t('notifAdhkarBody'),
-          url: '/life/adhkar/morning',
-          channel: 'reading',
-        });
-        out.push({
-          date: new Date(times.asr.getTime() + 30 * 60_000),
-          title: t('notifEveningTitle'),
-          body: t('notifAdhkarBody'),
-          url: '/life/adhkar/evening',
-          channel: 'reading',
-        });
-      }
     }
+    // Adhkar windows, the last third of the night, Al-Kahf, after-prayer and the Ramadan pre-Fajr reminder.
+    const quiet = useWave.getState().notifications.quietHours;
+    const place = s.place;
+    for (const w of planWorshipReminders(
+      {
+        today,
+        timesOf: (day) => timesFor(place, day, convert),
+        isRamadan: (day) => convert(day).month === 9,
+        tz: place.tz,
+        adhkar: r.adhkar,
+        adhkarTimes: r.adhkarTimes,
+        lastThird: r.lastThird,
+        kahf: r.kahf,
+        postSalah: r.postSalah,
+        suhoorPrecaution: r.suhoorPrecaution,
+        inQuiet: quiet.enabled ? (d) => inQuietHours(d.getHours() * 60 + d.getMinutes(), quiet.from, quiet.to) : undefined,
+      },
+      now,
+    ))
+      out.push(worshipNotification(w, t, time));
   }
 
   if (r.fasting) {
@@ -303,8 +326,8 @@ export function plannedReminders(now = new Date(), limit = LIMIT): Planned[] {
       .sort((a, b) => a.date.getTime() - b.date.getTime())
       .slice(0, count);
   // NOOR Wave only uses the room that is left, so it can never push out an adhan or a reading reminder.
-  const own = next(out, limit);
-  return next([...own, ...next(waveReminders(now, t), limit - own.length)], limit);
+  const own = next(dedupeReminders(next(out, out.length)), limit);
+  return next(dedupeReminders([...own, ...next(waveReminders(now, t), limit - own.length)]), limit);
 }
 
 export const anyReminderOn = () => {
@@ -318,6 +341,10 @@ export const anyReminderOn = () => {
     r.iftar ||
     r.adhkar ||
     r.fasting ||
+    r.lastThird.enabled ||
+    r.kahf.enabled ||
+    r.postSalah.enabled ||
+    r.suhoorPrecaution > 0 ||
     anyWaveReminder()
   );
 };
@@ -420,6 +447,9 @@ function signature(): string {
     s.habits,
     s.habitLog[today],
     waveReminderSignature(),
+    // A new device zone (travel, or a daylight-saving change) moves every local time.
+    deviceZone(),
+    new Date().getTimezoneOffset(),
   ]);
 }
 

@@ -4,6 +4,7 @@
  */
 import { randomUUID } from 'expo-crypto';
 import Storage from 'expo-sqlite/kv-store';
+import { METHODS, type GlobalProfile } from '@noor/lifestyle';
 import { z } from 'zod';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
@@ -15,6 +16,8 @@ import { GLOBE_THEMES } from './themes';
 import type {
   CirclePreferences,
   CircleType,
+  ExplorerCities,
+  GlobalPrayerPreferences,
   DurationOption,
   JournalKind,
   LanternCircle,
@@ -31,6 +34,17 @@ export const DEFAULT_RENDERING: RenderingPreferences = { theme: 'natural', quali
 /** Everything that could share or keep something starts off. */
 export const DEFAULT_PRIVACY: WavePrivacyPreferences = { anonymousParticipation: false, shareRegion: false, receiveDuas: false, saveHistory: false, region: null };
 export const DEFAULT_NOTIFICATIONS: WaveNotificationPreferences = { waves: {}, sessionEnd: true, quietHours: { enabled: false, from: '22:00', to: '05:00' } };
+export const DEFAULT_GLOBAL_PRAYER: GlobalPrayerPreferences = {
+  layer: 'auto',
+  intensity: 0.75,
+  boundaries: true,
+  regions: true,
+  upcoming: true,
+  autoFocus: false,
+  approachMinutes: 20,
+  profile: { mode: 'reference', method: 'MuslimWorldLeague', madhab: 'shafi', highLatitude: 'auto' },
+};
+export const EXPLORER_LIMIT = 12;
 export const DEFAULT_CIRCLE: CirclePreferences = { shareSessions: true, fajrNudge: false, nudgeNotBefore: '04:30', muted: false, hidden: false };
 
 export const HISTORY_LIMIT = 1000;
@@ -71,6 +85,23 @@ const notificationSchema = z.object({
   sessionEnd: z.boolean(),
   quietHours: z.object({ enabled: z.boolean(), from: hhmm, to: hhmm }),
 });
+const globalPrayerSchema = z.object({
+  layer: z.enum(['auto', 'all', 'fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha', 'lastThird', 'morning', 'evening', 'suhoor', 'iftar', 'none']),
+  intensity: z.number().min(0.2).max(1),
+  boundaries: z.boolean(),
+  regions: z.boolean(),
+  upcoming: z.boolean(),
+  autoFocus: z.boolean(),
+  approachMinutes: z.union([z.literal(10), z.literal(15), z.literal(20), z.literal(30)]),
+  profile: z.object({
+    mode: z.enum(['reference', 'mine', 'chosen']),
+    method: z.enum(METHODS.filter((m) => m !== 'MoonsightingCommittee') as [GlobalProfile['method'], ...GlobalProfile['method'][]]),
+    madhab: z.enum(['shafi', 'hanafi']),
+    highLatitude: z.enum(['auto', 'middle', 'seventh', 'angle']),
+  }),
+});
+const cityIds = z.array(z.string().max(80)).transform((ids) => [...new Set(ids)].slice(0, EXPLORER_LIMIT));
+const explorerSchema = z.object({ favorites: cityIds, recent: cityIds });
 const recordSchema = z.object({ id: z.string(), waveId: z.custom<WaveId>(isWaveId), startedAt: z.number(), openMs: z.number().nonnegative() });
 const journalSchema = z.object({ id: z.string(), kind: z.enum(['reflection', 'intention']), text: z.string().max(JOURNAL_MAX), createdAt: z.number(), updatedAt: z.number() });
 const circleSchema = z.object({
@@ -104,6 +135,9 @@ interface WaveData {
   circles: CircleDraft[];
   /** Day each reader invitation was last dismissed, by wave. */
   dismissed: Partial<Record<WaveId, string>>;
+  /** How the globe shows calculated prayer times. */
+  globalPrayer: GlobalPrayerPreferences;
+  explorer: ExplorerCities;
 }
 
 interface WaveState extends WaveData {
@@ -112,6 +146,10 @@ interface WaveState extends WaveData {
   setNotifications(patch: Partial<WaveNotificationPreferences>): void;
   setReminder(id: WaveId, on: boolean): void;
   setHaptics(on: boolean): void;
+  setGlobalPrayer(patch: Partial<GlobalPrayerPreferences>): void;
+  /** Adds a city to the recent list, newest first. */
+  visitCity(id: string): void;
+  toggleFavorite(id: string): void;
   start(id: WaveId, minutes: DurationOption, now?: number): WaveSession;
   pause(now?: number): void;
   resume(now?: number): void;
@@ -140,6 +178,8 @@ const EMPTY: WaveData = {
   journal: [],
   circles: [],
   dismissed: {},
+  globalPrayer: DEFAULT_GLOBAL_PRAYER,
+  explorer: { favorites: [], recent: [] },
 };
 
 /** Adds a finished session to history, only if the person asked for history and it lasted long enough to mean something. */
@@ -174,6 +214,8 @@ export function mergeWave(saved: unknown): WaveData {
     journal: list(journalSchema, p.journal),
     circles: list(circleSchema, p.circles),
     dismissed: p.dismissed && typeof p.dismissed === 'object' ? (p.dismissed as WaveData['dismissed']) : {},
+    globalPrayer: over(globalPrayerSchema as z.ZodType<GlobalPrayerPreferences>, DEFAULT_GLOBAL_PRAYER, p.globalPrayer),
+    explorer: over(explorerSchema as z.ZodType<ExplorerCities>, EMPTY.explorer, p.explorer),
   };
 }
 
@@ -192,6 +234,14 @@ export const useWave = create<WaveState>()(
           return { notifications: { ...s.notifications, waves } };
         }),
       setHaptics: (haptics) => set({ haptics }),
+      setGlobalPrayer: (patch) => set((s) => ({ globalPrayer: { ...s.globalPrayer, ...patch } })),
+      visitCity: (id) => set((s) => ({ explorer: { ...s.explorer, recent: [id, ...s.explorer.recent.filter((r) => r !== id)].slice(0, EXPLORER_LIMIT) } })),
+      toggleFavorite: (id) =>
+        set((s) => {
+          const has = s.explorer.favorites.includes(id);
+          if (!has && s.explorer.favorites.length >= EXPLORER_LIMIT) return s;
+          return { explorer: { ...s.explorer, favorites: has ? s.explorer.favorites.filter((f) => f !== id) : [id, ...s.explorer.favorites] } };
+        }),
       start: (id, minutes, now = Date.now()) => {
         if (get().session) get().end(now);
         const session = beginSession(randomUUID(), id, minutes, now);
