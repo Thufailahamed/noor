@@ -2,7 +2,7 @@ import { CITIES } from '@noor/lifestyle';
 import { basis, dot, fit, normal, type Geo } from './geo';
 import type { GlobeCamera } from './contract';
 import type { RegionBucket } from '../types';
-export type Place = Geo & { name: string; country?: string; tz?: string; local?: boolean; approximate?: number };
+export type Place = Geo & { name: string; country?: string; cc?: string; tz?: string; local?: boolean; approximate?: number; region?: RegionBucket };
 const priority = [
   'Makkah',
   'Madinah',
@@ -22,9 +22,10 @@ const priority = [
   'Delhi',
 ];
 const rank = (s: string) => (priority.includes(s) ? priority.indexOf(s) : priority.length);
-export const atlas: Place[] = CITIES.map(({ name, country, lat, lng, tz }) => ({
+export const atlas: Place[] = CITIES.map(({ name, country, cc, lat, lng, tz }) => ({
   name,
   country,
+  cc,
   latitude: lat,
   longitude: lng,
   tz,

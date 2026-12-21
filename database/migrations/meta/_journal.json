@@ -71,6 +71,13 @@
       "when": 1797331755173,
       "tag": "0009_immersive_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797756206279,
+      "tag": "0010_wave_presence",
+      "breakpoints": true
     }
   ]
 }

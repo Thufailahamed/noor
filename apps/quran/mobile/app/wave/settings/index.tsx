@@ -9,6 +9,7 @@ import { waveScreen } from '../../../src/wave/screen';
 import { useWave } from '../../../src/wave/store';
 import { Choices, NavRow, SectionTitle, SettingRow, W, WavePage } from '../../../src/wave/ui';
 import { wave } from '../../../src/wave/tokens';
+import { usePresenceAvailable } from '../../../src/wave/presence';
 
 function Settings() {
   const t = useT();
@@ -18,7 +19,9 @@ function Settings() {
   const reminders = useWave((s) => Object.keys(s.notifications.waves).length);
   const haptics = useWave((s) => s.haptics);
   const reduceMotion = useWave((s) => s.rendering.reduceMotion);
-  const { setRendering, setHaptics } = useWave.getState();
+  const { setRendering, setHaptics, setPrivacy } = useWave.getState();
+  const privacy = useWave((s) => s.privacy);
+  const presenceOpen = usePresenceAvailable();
   return (
     <WavePage title={t('waveSettings')}>
       <View>
@@ -79,11 +82,21 @@ function Settings() {
         <SettingRow title={t('waveSetSound')} value={false} last />
       </View>
 
-      {/* Phase 4 gives these their switches, once there is a presence service to honour them. */}
+      {/* Live once the server has presence open; otherwise shown as not available, never as switches that do nothing. */}
       <View>
         <SectionTitle>{t('waveSetParticipation')}</SectionTitle>
-        <SettingRow title={t('waveSetAnonymous')} body={t('waveSetAnonymousBody')} value={false} />
-        <SettingRow title={t('waveSetRegion')} body={t('waveSetRegionBody')} value={false} />
+        <SettingRow
+          title={t('waveSetAnonymous')}
+          body={t('waveSetAnonymousBody')}
+          value={presenceOpen && privacy.anonymousParticipation}
+          onChange={presenceOpen ? (anonymousParticipation) => setPrivacy({ anonymousParticipation, ...(anonymousParticipation ? null : { shareRegion: false }) }) : undefined}
+        />
+        <SettingRow
+          title={t('waveSetRegion')}
+          body={t('waveSetRegionBody')}
+          value={presenceOpen && privacy.anonymousParticipation && privacy.shareRegion}
+          onChange={presenceOpen && privacy.anonymousParticipation ? (shareRegion) => setPrivacy({ shareRegion }) : undefined}
+        />
         <SettingRow title={t('waveSetReceive')} value={false} last />
       </View>
 

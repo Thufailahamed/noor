@@ -8,7 +8,8 @@ import { distance, project, pick, type Geo } from './geo';
 import type { Tier } from './quality';
 import type { SurfaceProps } from './surface';
 import { cluster, type Cluster } from './layers';
-import { REGION_LABEL } from '../regions';
+import { REGION_LABEL, regionOf } from '../regions';
+import { RegionPresence } from '../presence/components';
 import { useWave } from '../store';
 import { daylight, solarEvents } from './sun';
 import { W, Row, WaveButton } from '../ui';
@@ -18,7 +19,7 @@ import { useGlobalProfile } from '../prayer/engine';
 import { placeReport } from '../prayer/place';
 import { DEFAULT_PRAYER_SETTINGS } from '@noor/lifestyle';
 
-import { useIsFocused } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import {
   lazy,
   memo,
@@ -241,7 +242,7 @@ export const LivingGlobe = memo(function LivingGlobe({
       });
       const nearest = places.reduce((a, b) => (distance(p, a) < distance(p, b) ? a : b));
       const place = group
-        ? { ...group, name: group.name === group.beacon.region ? t(REGION_LABEL[group.beacon.region]) : group.name }
+        ? { ...group, region: group.beacon.region, name: group.name === group.beacon.region ? t(REGION_LABEL[group.beacon.region]) : group.name }
         : distance(p, nearest) < 750 / c.view.zoom
           ? nearest
           : { ...p, name: `${p.latitude.toFixed(1)}°, ${p.longitude.toFixed(1)}°` };
@@ -438,9 +439,15 @@ export const LivingGlobe = memo(function LivingGlobe({
                 </W>
               </View>
             ) : null}
-            {selection.approximate && utc < (data?.expiresAt ?? 0) && (
-              <W as="support">≈ {selection.approximate.toLocaleString(language)}</W>
-            )}
+            {!time && (selection.region ?? regionOf(selection.cc)) ? (
+              <RegionPresence
+                region={selection.region ?? regionOf(selection.cc)}
+                onFind={() => {
+                  select(null);
+                  router.push('/wave/waves');
+                }}
+              />
+            ) : null}
             {gpu && (
               <WaveButton
                 label={t('waveFocus')}

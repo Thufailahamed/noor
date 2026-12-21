@@ -8,6 +8,7 @@ import { premiumAr, premiumEn } from './i18n-premium';
 import { habitsAr, habitsEn } from './i18n-habits';
 import { waveAr, waveEn } from './i18n-wave';
 import { prayerIntelAr, prayerIntelEn } from './i18n-prayer-intel';
+import { presenceAr, presenceEn } from './i18n-presence';
 
 const en = {
   subscriptionTitle: 'NOOR Premium',
@@ -37,6 +38,7 @@ const en = {
   ...habitsEn,
   ...waveEn,
   ...prayerIntelEn,
+  ...presenceEn,
   home: 'Home',
   quran: 'Quran',
   learn: 'Learn',
@@ -383,6 +385,7 @@ const ar: Record<StringKey, string> = {
   ...habitsAr,
   ...waveAr,
   ...prayerIntelAr,
+  ...presenceAr,
   home: 'الرئيسية',
   quran: 'القرآن',
   learn: 'تعلّم',

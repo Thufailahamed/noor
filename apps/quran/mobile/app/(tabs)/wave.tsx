@@ -39,6 +39,19 @@ import { GLOBE_THEMES } from '../../src/wave/themes';
 import { Choices } from '../../src/wave/ui';
 import { LayerChips, Legend, LocalPrayerCard } from '../../src/wave/prayer/components';
 import { useGlobalPrayerScene } from '../../src/wave/prayer/engine';
+import { useParticipation, usePresenceView, type Freshness } from '../../src/wave/presence';
+import { PresenceLayerControls } from '../../src/wave/presence/components';
+import type { Beacon, GlobeData } from '../../src/wave/globe/contract';
+
+/**
+ * Adds participation beacons to the globe's data. The renderer fades beacons out at `expiresAt`, so an outdated
+ * picture disappears by itself at its maximum age even if nothing else changes.
+ */
+function withPresence(base: GlobeData | undefined, beacons: readonly Beacon[], freshness: Freshness | null, maxAgeMs = 10 * 60_000): GlobeData | undefined {
+  if (!beacons.length) return base;
+  const expiresAt = freshness === 'live' ? Date.now() + maxAgeMs : Date.now() + 60_000;
+  return { ...base, beacons, threshold: 20, expiresAt };
+}
 const Inspector = __DEV__
   ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro strips the fixture module from release builds.
     (require('../../src/wave/dev/inspector') as typeof import('../../src/wave/dev/inspector')).Inspector
@@ -107,7 +120,14 @@ function Globe() {
     enabled: prayerOn && !inspection?.data && !offscreen,
     low: prefs.quality === 'low',
   });
-  const globeData = inspection?.data ?? prayerScene.data;
+  // Live participation: real, privacy-filtered regional aggregates, kept apart from the calculated prayer layer.
+  const presence = usePresenceView({ live: !offscreen });
+  const globeData = useMemo(
+    () => inspection?.data ?? withPresence(presence.mode === 'presence' ? undefined : prayerScene.data, presence.beacons, presence.freshness, presence.config?.maxSnapshotAgeMs),
+    [inspection, prayerScene.data, presence.mode, presence.beacons, presence.freshness, presence.config],
+  );
+  const participation = useParticipation();
+  const counted = participation.state === 'active-foreground' || participation.state === 'active-screen-free' || participation.state === 'reconnecting';
   const [tools, showTools] = useState(false);
   // Stable, so the once-a-second clock on this screen does not re-render the globe.
   const shared = useMemo(
@@ -151,7 +171,8 @@ function Globe() {
           </>
         ) : (
           <>
-            {prayerOn ? (
+            <PresenceLayerControls />
+            {prayerOn && presence.mode !== 'presence' ? (
               <View style={{ gap: 10, paddingBottom: 8 }}>
                 <LayerChips value={layer} onChange={(next) => useWave.getState().setGlobalPrayer({ layer: next })} />
                 <Legend layer={layer} framed={false} />
@@ -298,9 +319,9 @@ function Globe() {
             <Row style={{ justifyContent: 'space-between', paddingHorizontal: spacing.md, paddingBottom: 12 }}>
               <View style={{ flex: 1, gap: 2 }}>
                 <Row gap={6}>
-                  <Glyph name={offline ? 'cloud-offline-outline' : 'lock-closed-outline'} size={13} color={wave.ivory} />
+                  <Glyph name={offline ? 'cloud-offline-outline' : counted ? 'globe-outline' : 'lock-closed-outline'} size={13} color={counted ? wave.goldLight : wave.ivory} />
                   <W as="meta" color={wave.ivory} style={{ flexShrink: 1 }}>
-                    {t(offline ? 'waveStatusOffline' : 'waveStatusPrivate')}
+                    {t(offline ? 'waveStatusOffline' : counted ? 'presenceCounted' : 'waveStatusPrivate')}
                   </W>
                 </Row>
                 <W as="meta" color={wave.secondary}>

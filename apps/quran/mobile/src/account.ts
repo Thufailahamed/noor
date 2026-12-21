@@ -131,6 +131,11 @@ export async function authed(method: string, path: string, body?: unknown, timeo
   return response;
 }
 
+/** The stored access token, without refreshing it. For services that fall back to anonymous use when it is stale. */
+export async function currentAccessToken(): Promise<string | undefined> {
+  return (await readTokens().catch(() => null))?.accessToken;
+}
+
 async function ok(response: Response): Promise<Response> {
   if (!response.ok) throw new AccountError(failureFor(response.status));
   return response;

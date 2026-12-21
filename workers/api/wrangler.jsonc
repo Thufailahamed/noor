@@ -9,7 +9,7 @@
   "triggers": { "crons": ["17 3 * * *"] },
 
   // Top level is local development. IDs here are placeholders that only Miniflare uses.
-  "vars": { "ENVIRONMENT": "local", "ALLOWED_ORIGINS": "http://localhost:3000", "QF_ENVIRONMENT": "prelive" },
+  "vars": { "ENVIRONMENT": "local", "ALLOWED_ORIGINS": "http://localhost:3000", "QF_ENVIRONMENT": "prelive", "WAVE_PRESENCE": "on" },
   "d1_databases": [
     {
       "binding": "DB",
@@ -20,16 +20,27 @@
   ],
   "kv_namespaces": [{ "binding": "CACHE", "id": "local-cache" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-local" }],
+  // NOOR Wave presence (docs/wave/PHASE_4_OPERATIONS.md). SQLite-backed Durable Objects; migrations are shared by
+  // every environment and must only ever be appended to.
+  "durable_objects": {
+    "bindings": [
+      { "name": "PRESENCE_SHARD", "class_name": "PresenceShard" },
+      { "name": "PRESENCE_AGGREGATOR", "class_name": "PresenceAggregator" },
+      { "name": "PRESENCE_HUB", "class_name": "PresenceHub" }
+    ]
+  },
+  "migrations": [{ "tag": "wave-presence-v1", "new_sqlite_classes": ["PresenceShard", "PresenceAggregator", "PresenceHub"] }],
   "ratelimits": [
     { "name": "AUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "API_LIMITER", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
+    { "name": "API_LIMITER", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } },
+    { "name": "WAVE_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
   ],
 
   // Before deploying, create the resources and paste their IDs (docs/DEPLOYMENT.md).
   // Wrangler does not inherit bindings or vars into environments, so each one repeats them.
   "env": {
     "staging": {
-      "vars": { "ENVIRONMENT": "staging", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "prelive" },
+      "vars": { "ENVIRONMENT": "staging", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "prelive", "WAVE_PRESENCE": "on" },
       "d1_databases": [
         {
           "binding": "DB",
@@ -42,11 +53,19 @@
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-staging" }],
       "ratelimits": [
         { "name": "AUTH_LIMITER", "namespace_id": "2001", "simple": { "limit": 10, "period": 60 } },
-        { "name": "API_LIMITER", "namespace_id": "2002", "simple": { "limit": 300, "period": 60 } }
-      ]
+        { "name": "API_LIMITER", "namespace_id": "2002", "simple": { "limit": 300, "period": 60 } },
+        { "name": "WAVE_LIMITER", "namespace_id": "2003", "simple": { "limit": 60, "period": 60 } }
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "PRESENCE_SHARD", "class_name": "PresenceShard" },
+          { "name": "PRESENCE_AGGREGATOR", "class_name": "PresenceAggregator" },
+          { "name": "PRESENCE_HUB", "class_name": "PresenceHub" }
+        ]
+      }
     },
     "production": {
-      "vars": { "ENVIRONMENT": "production", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "production" },
+      "vars": { "ENVIRONMENT": "production", "ALLOWED_ORIGINS": "", "QF_ENVIRONMENT": "production", "WAVE_PRESENCE": "off" },
       "d1_databases": [
         {
           "binding": "DB",
@@ -59,8 +78,16 @@
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "noor-media-production" }],
       "ratelimits": [
         { "name": "AUTH_LIMITER", "namespace_id": "3001", "simple": { "limit": 10, "period": 60 } },
-        { "name": "API_LIMITER", "namespace_id": "3002", "simple": { "limit": 300, "period": 60 } }
-      ]
+        { "name": "API_LIMITER", "namespace_id": "3002", "simple": { "limit": 300, "period": 60 } },
+        { "name": "WAVE_LIMITER", "namespace_id": "3003", "simple": { "limit": 60, "period": 60 } }
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "PRESENCE_SHARD", "class_name": "PresenceShard" },
+          { "name": "PRESENCE_AGGREGATOR", "class_name": "PresenceAggregator" },
+          { "name": "PRESENCE_HUB", "class_name": "PresenceHub" }
+        ]
+      }
     }
   }
 }

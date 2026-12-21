@@ -30,7 +30,7 @@ export const WAVE_FLAGS: Readonly<Record<WaveFlag, FlagState>> = {
   wave: 'on',
   advancedGlobe: 'on',
   globalPrayer: 'on', // Phase 3
-  realtimePresence: 'off', // Phase 4
+  realtimePresence: 'on', // Phase 4; the server's config can still switch it off
   worshipWaves: 'on',
   quranIntegration: 'on',
   duaRipples: 'preview', // Phase 7

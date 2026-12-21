@@ -1,8 +1,9 @@
 /** What Wave keeps, a copy of it, and its deletion. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Share, View } from 'react-native';
 import { useT } from '../../../src/store';
 import { exportText } from '../../../src/wave/export';
+import { forgetParticipation, identity, presenceBuilt } from '../../../src/wave/presence';
 import { useFill, useNumber } from '../../../src/wave/hooks';
 import { waveScreen } from '../../../src/wave/screen';
 import { useWave } from '../../../src/wave/store';
@@ -17,6 +18,11 @@ function Privacy() {
   const count = useWave((s) => s.history.length);
   const [asking, setAsking] = useState<'history' | 'all' | null>(null);
   const [note, setNote] = useState<'deleted' | 'failed' | null>(null);
+  const [forgot, setForgot] = useState<'done' | 'offline' | null>(null);
+  const [hasIdentity, setHasIdentity] = useState(false);
+  useEffect(() => {
+    void identity.exists().then(setHasIdentity);
+  }, [forgot]);
   const share = async () => {
     try {
       await Share.share({ message: exportText(useWave.getState(), new Date()) });
@@ -39,6 +45,22 @@ function Privacy() {
         <WaveButton kind="secondary" danger label={t('waveDeleteAll')} onPress={() => setAsking('all')} />
         <View accessibilityLiveRegion="polite">{note ? <Notice icon={note === 'deleted' ? 'checkmark-circle-outline' : 'alert-circle-outline'}>{t(note === 'deleted' ? 'waveDeleted' : 'waveExportFailed')}</Notice> : null}</View>
       </View>
+      {presenceBuilt() && (hasIdentity || forgot) ? (
+        <View style={{ gap: 10 }}>
+          <SectionTitle>{t('presenceSettingsLive')}</SectionTitle>
+          <W as="support" color={wave.secondary}>
+            {t('presenceForgetBody')}
+          </W>
+          <WaveButton
+            kind="secondary"
+            danger
+            label={t('presenceForget')}
+            disabled={!hasIdentity}
+            onPress={() => void forgetParticipation().then((r) => setForgot(r.ok ? 'done' : 'offline'))}
+          />
+          <View accessibilityLiveRegion="polite">{forgot ? <Notice icon="checkmark-circle-outline">{t(forgot === 'done' ? 'presenceForgotten' : 'presenceForgetFailed')}</Notice> : null}</View>
+        </View>
+      ) : null}
       <Confirm
         visible={asking !== null}
         danger

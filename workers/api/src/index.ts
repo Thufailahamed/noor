@@ -13,6 +13,11 @@ import { progress } from './routes/progress';
 import { quran } from './routes/quran';
 import { reader } from './routes/reader';
 import { subscriptions } from './routes/subscriptions';
+import { pruneParticipants, wave } from './routes/wave';
+
+export { PresenceAggregator } from './wave/aggregator';
+export { PresenceHub } from './wave/hub';
+export { PresenceShard } from './wave/shard';
 
 export const app = new Hono<AppEnv>();
 
@@ -21,12 +26,12 @@ app.use('*', async (c, next) => {
   const started = Date.now();
   await next();
   c.header('x-request-id', c.get('requestId'));
-  // Path only: query strings, bodies and user identifiers stay out of logs.
+  // Path only: query strings, bodies and user identifiers stay out of logs. Presence session ids are replaced too.
   console.log(
     JSON.stringify({
       requestId: c.get('requestId'),
       method: c.req.method,
-      path: c.req.path,
+      path: c.req.path.replace(/\/wave\/sessions\/[^/]+/, '/wave/sessions/:id'),
       status: c.res.status,
       ms: Date.now() - started,
     }),
@@ -37,7 +42,7 @@ app.use('*', (c, next) =>
   cors({
     origin: c.env.ALLOWED_ORIGINS.split(',').filter(Boolean),
     allowMethods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowHeaders: ['authorization', 'content-type'],
+    allowHeaders: ['authorization', 'content-type', 'x-wave-token'],
     maxAge: 600,
   })(c, next),
 );
@@ -76,6 +81,7 @@ app.route('/api/v1/progress', progress);
 app.route('/api/v1/quran', quran);
 app.route('/api/v1/reader', reader);
 app.route('/api/v1/subscriptions', subscriptions);
+app.route('/api/v1/wave', wave);
 
 app.notFound((c) =>
   c.json({ error: { code: 'not_found', message: 'Not found', requestId: c.get('requestId') } }, 404),
@@ -100,5 +106,6 @@ export default {
   // Daily housekeeping (wrangler.jsonc "triggers").
   scheduled: async (_controller, env, ctx) => {
     ctx.waitUntil(pruneAnalytics(env.DB));
+    ctx.waitUntil(pruneParticipants(env.DB));
   },
 } satisfies ExportedHandler<Env>;

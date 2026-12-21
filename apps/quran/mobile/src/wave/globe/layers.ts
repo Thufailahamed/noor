@@ -35,6 +35,8 @@ const prayer = {
 };
 const events = { send: '#ffdc92', receive: '#fcefd5', ameen: '#94e9ba', regional: '#89cff7', lantern: '#ffc275', seasonal: '#66dbad' };
 export type Cluster = Place & { beacon: Beacon; approximate: number; members: number };
+/** Regional beacons fade in and out over this long, never flashing. */
+const FADE_MS = 1600;
 export function cluster(data: GlobeData, zoom: number): Cluster[] {
   const groups = new Map<string, Cluster>();
   for (const b of data.beacons ?? []) {
@@ -123,6 +125,10 @@ export class Layers {
   wide: Cluster[] = [];
   near: Cluster[] = [];
   private colors = new Map<string, Vec>();
+  /** When each regional beacon first appeared, so it fades in rather than popping. */
+  private born = new Map<string, number>();
+  /** Beacons that just left the data, fading out from where they were. */
+  private leaving = new Map<string, { group: Cluster; from: number }>();
   points = new Float32Array(9 * 256);
   count = 0;
   /** Bumped whenever points changes, so the renderer uploads it to the GPU only then. */
@@ -165,9 +171,16 @@ export class Layers {
       p[index + 8] = ring;
     };
     if (data !== this.data) {
+      const before = new Map(this.wide.map((g) => [g.name, g]));
       this.data = data;
       this.wide = cluster(data, 1);
       this.near = cluster(data, 3);
+      const kept = new Set(this.wide.map((g) => g.name));
+      for (const [name, group] of before) if (!kept.has(name) && !reduced) this.leaving.set(name, { group, from: time });
+      for (const g of this.wide) {
+        this.leaving.delete(g.name);
+        if (!before.has(g.name)) this.born.set(g.name, time);
+      }
     }
     const blend = clamp((zoom - 1.8) / 0.4, 0, 1);
     this.groups = time < (data.expiresAt ?? 0) ? (blend < 0.5 ? this.wide : this.near) : [];
@@ -190,12 +203,24 @@ export class Layers {
         this.colors.set(g.name, color);
         const pulse =
           reduced || low || b.animated === false ? 1 : 0.83 + 0.17 * Math.sin((time * 0.00628) / Math.max(3, b.period ?? 6));
-        const a = (b.opacity ?? 1) * pulse * weight * Math.min(1, ((data.expiresAt ?? 0) - time) / 1000);
+        const appear = reduced ? 1 : clamp((time - (this.born.get(g.name) ?? 0)) / FADE_MS, 0, 1);
+        const a = (b.opacity ?? 1) * pulse * weight * appear * Math.min(1, ((data.expiresAt ?? 0) - time) / 1000);
         const size = (b.size ?? clamp(5 + Math.log2(g.approximate), 7, 22)) * Math.sqrt(zoom);
         if (!low) dot(p[0], p[1], p[2], size * 2.7, color, a * 0.35);
         dot(p[0], p[1], p[2], size, color, a, 1);
         dot(p[0], p[1], p[2], size * 0.6, color, a);
       }
+    }
+    for (const [name, { group, from }] of this.leaving) {
+      const left = 1 - (time - from) / FADE_MS;
+      if (left <= 0 || time < from) {
+        this.leaving.delete(name);
+        continue;
+      }
+      const p = normal(group),
+        color = this.colors.get(name) ?? rgb(palette[group.beacon.category ?? 'salah']);
+      const size = (group.beacon.size ?? clamp(5 + Math.log2(group.approximate), 7, 22)) * Math.sqrt(zoom);
+      dot(p[0], p[1], p[2], size, color, (group.beacon.opacity ?? 1) * left * left, 1);
     }
     for (const arc of (data.duaArcs ?? []).slice(0, 12)) {
       const t = (time - arc.start) / Math.max(1000, arc.duration ?? 6000);

@@ -568,3 +568,24 @@ export const immersiveUserPreferences = sqliteTable('immersive_user_preferences'
   preferences: text('preferences').notNull(),
   updatedAt: updatedAt(),
 });
+
+// NOOR Wave presence (Phase 4)
+
+/**
+ * Anonymous participation identities: one per app install that has chosen to join a public session. Holds no
+ * session, wave, place or time of worship. `user_id` is set only when the person was signed in when the identity
+ * was made, so that one account on several devices counts as one person. `last_used_at` is rounded to the day.
+ * Unused identities are deleted after 90 days (cron), and with the account.
+ */
+export const waveParticipants = sqliteTable(
+  'wave_participants',
+  {
+    id: id(),
+    credentialHash: text('credential_hash').notNull(),
+    userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+    lastUsedAt: integer('last_used_at').notNull(),
+    revokedAt: integer('revoked_at'),
+  },
+  (t) => [uniqueIndex('wave_participants_credential_idx').on(t.credentialHash), index('wave_participants_user_idx').on(t.userId), index('wave_participants_used_idx').on(t.lastUsedAt)],
+);

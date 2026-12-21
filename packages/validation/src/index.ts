@@ -235,3 +235,5 @@ export interface SessionTokens {
   refreshToken: string;
   refreshExpiresAt: number;
 }
+
+export * from './wave-presence';

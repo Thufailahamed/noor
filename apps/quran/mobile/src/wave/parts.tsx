@@ -4,31 +4,38 @@ import { spacing } from '@noor/design-system';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useFormatTime } from '../life';
 import { useT } from '../store';
 import { setWaveReminder } from './actions';
 import { waveById } from './catalog';
-import { useAvailabilityText, useClock, useFill, useNumber, useRemote, useSessionView, useWaveDirection } from './hooks';
+import { useAvailabilityText, useClock, useFill, useNumber, useSessionView, useWaveDirection } from './hooks';
+import { defaultVisibility, joinPublicly, usePresenceView, type Visibility } from './presence';
+import { PresenceCounter } from './presence/components';
 import { canJoin } from './schedule';
 import { isRunning } from './session';
-import { remote } from './services';
 import { useWave } from './store';
 import { IDENTITY, MIN_TOUCH, sky, wave } from './tokens';
 import type { DurationOption, WaveAvailability, WaveDefinition, WaveId } from './types';
-import { Confirm, IdentityMark, RegionPill, RemoteView, Row, W, WaveButton } from './ui';
+import { Confirm, IdentityMark, Row, W, WaveButton } from './ui';
+
+/** Starts the local session and, only if the person chose it, joins the anonymous count for it. */
+function start(target: WaveDefinition, minutes: DurationOption, visibility: Visibility) {
+  const session = useWave.getState().start(target.id, minutes);
+  if (visibility !== 'private') void joinPublicly({ wave: target.id, minutes, localSessionId: session.id, visibility });
+  return session;
+}
 
 /** Begins a wave, asking first when another session is open. */
 export function useBegin() {
   const t = useT();
   const say = useFill();
-  const [waiting, setWaiting] = useState<{ wave: WaveDefinition; minutes: DurationOption; then?: () => void } | null>(null);
+  const [waiting, setWaiting] = useState<{ wave: WaveDefinition; minutes: DurationOption; then?: () => void; visibility: Visibility } | null>(null);
   const session = useWave((s) => s.session);
-  const begin = (target: WaveDefinition, minutes: DurationOption, then: () => void = () => router.push('/wave/session')) => {
+  const begin = (target: WaveDefinition, minutes: DurationOption, then: () => void = () => router.push('/wave/session'), visibility: Visibility = defaultVisibility()) => {
     useWave.getState().settle();
     const current = useWave.getState().session;
-    if (current && current.endedAt === null) setWaiting({ wave: target, minutes, then });
+    if (current && current.endedAt === null) setWaiting({ wave: target, minutes, then, visibility });
     else {
-      useWave.getState().start(target.id, minutes);
+      start(target, minutes, visibility);
       then();
     }
   };
@@ -42,7 +49,7 @@ export function useBegin() {
       onClose={() => setWaiting(null)}
       onConfirm={() => {
         if (!waiting) return;
-        useWave.getState().start(waiting.wave.id, waiting.minutes);
+        start(waiting.wave, waiting.minutes, waiting.visibility);
         setWaiting(null);
         waiting.then?.();
       }}
@@ -134,30 +141,19 @@ export function FeaturedWave({ wave: w, availability, now, onJoin }: { wave: Wav
   );
 }
 
-/** The shared count. Without a server it says that plainly and shows no number. */
+/**
+ * The shared count: worldwide, or for one wave. Only rounded numbers the server published; a wave below its
+ * threshold shows the worldwide line instead of a small number.
+ */
 export function Presence({ waveId }: { waveId: WaveId | null }) {
-  const t = useT();
   const say = useFill();
   const number = useNumber();
-  const time = useFormatTime();
-  const value = useRemote(['presence', waveId], (o) => remote.snapshots.snapshot(waveId, o));
+  const { snapshot } = usePresenceView();
+  const forWave = waveId ? snapshot?.waves.find((w) => w.wave === waveId) : undefined;
   return (
-    <View style={{ gap: 6 }}>
-      <RemoteView value={value} unavailable={t('wavePresenceUnavailable')} lines={2}>
-        {(s) => (
-          <View style={{ gap: 10 }}>
-            <W as="card">{say('wavePresenceAbout', { count: number(s.approximateTotal) })}</W>
-            <W as="meta" color={wave.muted}>
-              {say('wavePresenceAsOf', { time: time(new Date(s.asOf)) })}
-            </W>
-            <Row gap={8} style={{ flexWrap: 'wrap' }}>
-              {s.regions.map((r) => (
-                <RegionPill key={r.region} region={r.region} value={number(r.approximate)} />
-              ))}
-            </Row>
-          </View>
-        )}
-      </RemoteView>
+    <View style={{ gap: 8 }}>
+      {forWave ? <W as="card">{say('presenceCount', { count: number(forWave.participants) })}</W> : null}
+      <PresenceCounter compact={Boolean(forWave)} />
     </View>
   );
 }

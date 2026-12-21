@@ -48,7 +48,9 @@ describe('flags', () => {
     }
   });
   it('never claims that a feature without a backend works', () => {
-    expect(resolveFlag('realtimePresence', undefined)).toBe('off');
+    // Phase 4 built the presence backend; the client still offers participation only once the
+    // server's /config says it is enabled (usePresenceAvailable), so this flag alone claims nothing.
+    expect(resolveFlag('realtimePresence', undefined)).toBe('on');
     expect(resolveFlag('subscription', undefined)).toBe('off');
     expect(resolveFlag('rewardedAds', undefined)).toBe('off');
     expect(resolveFlag('duaRipples', undefined)).toBe('preview');
@@ -323,7 +325,8 @@ describe('privacy', () => {
     expect(REGIONS).toHaveLength(14);
   });
   it('lets no service send a place, a time or writing', () => {
-    const allowed = ['wave-id', 'region-bucket', 'dua-template', 'circle-content', 'circle-name'];
+    // Phase 4: presence also sends how it may be counted and the chosen session length, needed for server-side expiry.
+    const allowed = ['wave-id', 'region-bucket', 'participation-mode', 'session-length', 'dua-template', 'circle-content', 'circle-name'];
     for (const p of Object.values(POLICIES)) for (const field of p.sends) expect(allowed).toContain(field);
     expect(POLICIES.presence.auth).toBe('none');
     expect(POLICIES.duas.auth).toBe('none');
